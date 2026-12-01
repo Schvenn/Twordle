@@ -14,8 +14,6 @@
 <style>
 body{background:#030010; color:white; font-family: "Segoe UI", "Inter", sans-serif; text-align:center; margin:0; padding:20px;}
 
-body{background:#333333 !important;}
-
 #title{margin:0; font-family:Consolas,Monaco,"Courier New",monospace; font-size:42px; font-weight:700; letter-spacing:4px; color:#ffffff;}
 
 @keyframes titleReveal{0%{opacity:0; transform:translateY(-100px);} 60%{opacity:1; transform:translateY(8px);} 65%{transform:translateY(3px);} 75%{transform:translateY(-3px);} 85%{transform:translateY(3px);} 100%{opacity:1; transform:translateY(0);}}
@@ -163,8 +161,7 @@ button:active,.key:active{transform:scale(0.95);}
 
 #footerArea{margin-top:20px; text-align:left; padding-bottom:20px; font-size:8px;}
 
-@media(max-width:1000px){#layout{grid-template-columns:minmax(0,1fr); gap:15px;} #statsPanel{order:2; width:auto;} #gamePanel{order:1; min-width:0;} #sidePanel{order:4; position:relative; width:100%;} #cheatPanel,#profilePanel{min-width:0;} .tile{width:48px; height:48px; font-size:26px;} .key{width:27px; padding:9px 0; margin:1px;} body{padding:5px;} #title{font-size:28px; letter-spacing:2px; line-height:16px;} #headerRow h1{margin:0 0 5px 0;} #message{margin-top:0px; margin-bottom:15px; min-height:24px;} #board .tile{width:min(8vw,34px); height:min(8vw,34px); font-size:min(6vw,24px);} .key{width:28px; height:28px; padding:1px 1px; font-size:24px;} .key.special{margin-top:5px; width:45px; line-height:28px;} #statsPanel{margin-top:35px;} input{width:120px; height:28px; font-size:26px; line-height:28px;} .customdictionaryword{grid-template-columns:80px 1fr; grid-template-areas: "word definition" "type example" "actions actions"; gap:4px 10px;} .customdictionarywordname{grid-area:word;} .customdictionarywordtype{grid-area:type;} .customdictionarydefinition{grid-area:definition;} .customdictionaryexample{grid-area:example;} .customdictionaryactions{grid-area:actions;} #customDictionaryList{max-height:45vh;}}
-
+@media(max-width:1000px){#headerRow, #layout{grid-template-columns:minmax(0,1fr); gap:15px;} #statsPanel{order:2; width:auto;} #gamePanel{order:1; min-width:0;} #sidePanel{order:4; position:relative; width:100%;} #cheatPanel,#profilePanel{min-width:0;} .tile{width:48px; height:48px; font-size:26px;} .key{width:27px; padding:9px 0; margin:1px;} body{padding:5px;} #title{font-size:28px; letter-spacing:2px; line-height:16px;} #headerRow h1{margin:0 0 5px 0;} #message{margin-top:0px; margin-bottom:15px; min-height:24px;} #board .tile{width:min(8vw,34px); height:min(8vw,34px); font-size:min(6vw,24px);} .key{width:28px; height:28px; padding:1px 1px; font-size:24px;} .key.special{margin-top:5px; width:45px; line-height:28px;} #statsPanel{margin-top:35px;} input{width:120px; height:28px; font-size:26px; line-height:28px;} .customdictionaryword{grid-template-columns:80px 1fr; grid-template-areas: "word definition" "type example" "actions actions"; gap:4px 10px;} .customdictionarywordname{grid-area:word;} .customdictionarywordtype{grid-area:type;} .customdictionarydefinition{grid-area:definition;} .customdictionaryexample{grid-area:example;} .customdictionaryactions{grid-area:actions;} #customDictionaryList{max-height:45vh;}}
 </style>
 
 </head>
