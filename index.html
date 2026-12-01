@@ -530,8 +530,7 @@ const audiocontext = new (window.AudioContext || window.webkitAudioContext)();
 const ismobile = navigator.maxTouchPoints > 0;
 
 // ------------------------ SIZING ----------------------------------------------------------------
-function updatescale(){setMessage(`Viewport: ${window.innerWidth} x ${window.innerHeight}`);
-const scale = Math.min(1, window.innerHeight / 890);
+function updatescale(){const scale = Math.min(1, window.innerHeight / 890);
 if(window.innerWidth <= 1000){return;}
 
 document.getElementById("headerRow").style.transform = `scale(${scale})`;
