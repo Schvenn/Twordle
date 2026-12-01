@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#121213">
 <title>Twordle</title>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e53935'/%3E%3Ctext x='50' y='40' font-family='Arial,sans-serif' font-size='60' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'%3ET%3C/text%3E%3Ctext x='50' y='60' font-family='Arial,sans-serif' font-size='60' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'%3EW%3C/text%3E%3C/svg%3E">
@@ -1590,7 +1592,6 @@ osc.stop(ctx.currentTime + 0.75);}
 
 function playClickSound(){beep(1200,0.01,"triangle");}
 
-
 // ------------------------ EVENT LISTENERS -------------------------------------------------------
 document.getElementById("guess").addEventListener("keydown",e=>{const input = e.target;
 if(input.value.length >= 5 && e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey){e.preventDefault();
@@ -1625,6 +1626,8 @@ window.addEventListener("resize", updatescale);
 
 
 // ------------------------ INITIALIZATION --------------------------------------------------------
+if("serviceWorker" in navigator){window.addEventListener("load", ()=>{navigator.serviceWorker.register("./sw.js");});}
+
 async function initialize(){const savedDictionary = localStorage.getItem("twordleDictionary") || "Twordle.txt";
 document
 .getElementById("dictionarySelect")
