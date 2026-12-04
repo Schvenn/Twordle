@@ -1202,7 +1202,7 @@ showaddword = true;
 pendinggameover = (invalidWords >= 5);
 
 if(invalidWords >= 5){showaddword = false;
-setMessage(`${guess.toUpperCase()} is not in this dictionary. If this word is valid, add it now.`, "warning");
+setMessage(`${guess.toUpperCase()} is not a recognized word. If this word is valid, add it now.`, "warning");
 showAddWordPopup(guess);
 return;};
 
@@ -1312,8 +1312,8 @@ const reduction = before - averageRemaining;
 const percent = before ? Math.round(reduction / before * 100) : 0;
 setMessage(`${guess.toUpperCase()} is expected to reduce ${before} possibilites to about ${averageRemaining} (↓${percent}%).`,"message");}
 
-function isValidWord(word) {word = word.toLowerCase();
-return dictionary.includes(word) || customdictionary[word];}
+function isValidWord(word){word = word.toLowerCase();
+return dictionary.includes(word) || customdictionary[word] || definitions[word]?.definition;}
 
 function wordMatchesBoard(word){for(const row of board){const test = scoreGuess(row.word.toLowerCase(), word);
 for(let i=0;i<5;i++){if(test[i] !== row.colors[i]){return false;}}}
