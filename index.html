@@ -607,8 +607,8 @@ function selectLearnWord(){const words = Object.keys(definitions);
 do {board.learnword = words[Math.floor(Math.random() * words.length)];}
 while (board.learnword === answer);}
 
-function showLearnWord(){showDefinition(board.learnword);}
-
+function showLearnWord(){if(!board.learnword) return;
+showDefinition(board.learnword);}
 
 // ------------------------ CUSTOM DICTIONARY -----------------------------------------------------
 function saveCustomDictionary(){updateCustomDictionary();}
@@ -1560,7 +1560,7 @@ async function initialize(){const savedDictionary = localStorage.getItem("twordl
 document.getElementById("dictionarySelect").value = savedDictionary;
 await loadDictionary(savedDictionary);
 await loadVersion();
-loadDefinitions();
+await loadDefinitions();
 
 loadStats();
 loadScores();
