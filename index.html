@@ -1240,7 +1240,7 @@ gameswon++;
 saveScores();
 
 sharetext = buildShareText(finalscore);
-setMessage(`Solved! You earned ${finalscore} points! ${definitionLink(answer)}<span class="definitionLink" onclick="showShare()"> 📤</span>`, "solved");
+setMessage(`Solved! You earned ${finalscore} points!<br>Lookup ${answer.toUpperCase()}${definitionLink(answer)} | Share Results <span class="definitionLink" onclick="showShare()">📤</span>`, "solved");
 
 document.getElementById("playagain").style.display = "inline-block";
 
