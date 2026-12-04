@@ -799,7 +799,9 @@ const popup=document.getElementById("scorePopup");
 popup.style.display=popup.style.display==="flex"?"none":"flex";}
 
 function showDefinition(word){playClickSound();
+console.log("word:", word);
 const entry = customdictionary[word.toLowerCase()] || definitions[word.toLowerCase()];
+console.log("entry:", entry);
 const definitionlink = document.getElementById("definitionLink");
 
 document.getElementById("definitionWord").textContent = word.toUpperCase();
