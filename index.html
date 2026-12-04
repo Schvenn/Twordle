@@ -603,9 +603,18 @@ html += `<div class="dictionaryword">
 document.getElementById("dictionaryList").innerHTML = html;
 toggleDictionary();}
 
-function selectLearnWord(){const words = Object.keys(definitions);
-do {board.learnword = words[Math.floor(Math.random() * words.length)];}
-while (board.learnword === answer);}
+function selectLearnWord(){
+    const words = Object.keys(definitions);
+
+    console.log("definitions count:", words.length);
+
+    do {
+        board.learnword = words[Math.floor(Math.random() * words.length)];
+    }
+    while(board.learnword === answer);
+
+    console.log("selected word:", board.learnword);
+}
 
 function showLearnWord(){
     console.log("learnword =", board.learnword);
