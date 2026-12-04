@@ -375,6 +375,15 @@ So, keep penalties in mind if you want to keep your average score up, because th
 </div>
 </div>
 
+<div id="learnWordPopup" class="popupOverlay" onclick="closeLearnWord(event)">
+<div class="popupContent"><div class="popupHeader"><span id="learnWordTitle"></span><span class="popupClose" onclick="hideLearnWord()">✕</span></div>
+<div id="learnWordType" class="wordType"></div>
+<div id="learnWordDefinition" class="wordDefinition"></div>
+<div id="learnWordExample" class="wordExample"></div>
+<div id="learnWordLookup" class="wordLookup"></div>
+</div>
+</div>
+
 <div id="layout">
 <div id="statsPanel">
 <div id="helpButton" onclick="toggleHelp()">Help ?</div> | <div id="soundButton" onclick="toggleSound()">🔊</div>| <div id="scoreButton" onclick="toggleScore()">🏆</div><br>
@@ -385,6 +394,8 @@ So, keep penalties in mind if you want to keep your average score up, because th
 
 <div class="sectionTitle">CURRENT WORD:</div>
 <div><span id="currentWord"></span></div>
+
+<div class="sectionTitle" onclick="showLearnWord()">Learn a word 🎓</div>
 
 <div class="sectionTitle" onclick="toggleSection(this,'statisticsSection')">▼ STATISTICS</div>
 <div id="statisticsSection">
@@ -600,6 +611,19 @@ html += `<div class="dictionaryword">
 
 document.getElementById("dictionaryList").innerHTML = html;
 toggleDictionary();}
+
+function selectLearnWord(){const words = Object.keys(definitions);
+do {board.learnword = words[Math.floor(Math.random() * words.length)];} while (board.learnword === answerWord);}
+
+function showLearnWord(){const entry = definitions[board.learnword];
+if (!entry) return;
+
+popup.innerHTML = `<div class="popupHeader">${board.learnword.toUpperCase()}<span onclick="closePopup()">X</span></div>
+<div class="wordType">${entry.type}</div>
+<div class="definition">${entry.definition}</div>
+<div class="example">${entry.example}</div>
+<div class="lookup">${definitionLink(board.learnword)}</div>`;}
+
 
 // ------------------------ CUSTOM DICTIONARY -----------------------------------------------------
 function saveCustomDictionary(){updateCustomDictionary();}
@@ -1357,6 +1381,12 @@ function showShare(){playClickSound();
 document.getElementById("shareText").value = sharetext;
 toggleShare();}
 
+async function copyShare(){try{await navigator.clipboard.writeText(sharetext);
+setMessage("Result copied to clipboard.","notice");
+beep(1000,0.03,"triangle");
+toggleShare();}
+catch(e){setMessage("Unable to copy result.","error");}}
+
 function newGame(){if(!firstload){let title = document.getElementById("title");
 title.classList.remove("titleReset");
 void title.offsetWidth;
@@ -1539,12 +1569,6 @@ const match = text.match(/cacheName\s*=\s*"twordle-v([^"]+)"/i);
 
 if(match){document.getElementById("versionLabel").textContent = `v${match[1]}`;}}
 catch(e){}}
-
-async function copyShare(){try{await navigator.clipboard.writeText(sharetext);
-setMessage("Result copied to clipboard.","notice");
-beep(1000,0.03,"triangle");
-toggleShare();}
-catch(e){setMessage("Unable to copy result.","error");}}
 
 async function initialize(){const savedDictionary = localStorage.getItem("twordleDictionary") || "Twordle.txt";
 document.getElementById("dictionarySelect").value = savedDictionary;
