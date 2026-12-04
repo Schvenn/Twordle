@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#121213">
+<meta name="theme-color" content="#030010">
 <title>Twordle</title>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e53935'/%3E%3Ctext x='50' y='40' font-family='Arial,sans-serif' font-size='60' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'%3ET%3C/text%3E%3Ctext x='50' y='60' font-family='Arial,sans-serif' font-size='60' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'%3EW%3C/text%3E%3C/svg%3E">
@@ -39,7 +39,8 @@ th{background:#227; font-weight:bold;}
 [id$="Popup"]{display:none; position:fixed; inset:0; background:rgba(0,0,0,.8); justify-content:center; align-items:center; box-sizing:border-box; z-index:1100; padding:5px;}
 [id$="Content"]{position:relative; background:#222; border:1px solid #555; border-radius:8px; padding:25px; max-width:400px; width:100%; max-height:85vh; overflow-y:auto; box-sizing:border-box; text-align:left; line-height:1.5;}
 #customDictionaryContent,#dictionaryContent{max-width:600px;}
-#helpContent h2,#scoreContent h2,#definitionContent h2,#customDictionaryContent h2,#dictionaryContent h2{text-align:center; margin-top:0;}
+#helpContent h2{padding-left:20px; text-align:left; margin-top:0;}
+#scoreContent h2,#definitionContent h2,#customDictionaryContent h2,#dictionaryContent h2{text-align:center; margin-top:0;}
 #helpContent button,#scoreContent button,#definitionContent button{position:absolute; top:10px; right:10px; padding:4px 9px;}
 #customDictionaryContent button.close,#dictionaryContent button.close{position:absolute; top:10px; right:10px;}
 #helpContent,#scoreContent{display:flex; flex-direction:column; padding:0;}
@@ -71,6 +72,8 @@ th{background:#227; font-weight:bold;}
 #saveGuess{background:#225555; border:1px solid #4466aa; border-radius:6px; color:#fff;}
 
 #dictionarySelect{margin-top:5px; margin-bottom:10px; padding:8px 8px; font-size:14px; font-weight:bold; cursor:pointer; background:#449; color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.4); border:1px solid rgba(255,255,255,.05); border-radius:8px; width:175px;}
+
+#shareText{width:100%;height:180px;background:#111;color:#fff;border:1px solid #555;padding:5px;box-sizing:border-box;}
 
 #newGame{color:#ffff00; cursor:pointer; font-size:16px; font-weight:bold; margin-top:10px;}
 
@@ -161,9 +164,7 @@ button:active,.key:active{transform:scale(0.95);}
 
 #footerArea{margin-top:20px; text-align:left; padding-bottom:20px; font-size:8px;}
 
-@media(max-width:1000px){body{padding:10px;} #headerRow{grid-template-columns:minmax(0,1fr);} #layout{grid-template-columns:minmax(0,1fr); gap:15px;} #statsPanel{order:2; width:auto;} #gamePanel{order:1; min-width:0;} #sidePanel{order:4; position:relative; width:100%;} #cheatPanel,#profilePanel{min-width:0;} .tile{width:48px; height:48px; font-size:26px;} .key{width:27px; padding:9px 0; margin:1px;}}
-
-@media(max-width:1000px) and (max-height:700px){body{padding:5px;} #title{font-size:28px; letter-spacing:2px; line-height:16px;} #headerRow h1{margin:0 0 5px 0;} #message{margin-top:0px; margin-bottom:15px; min-height:24px;} #board .tile{width:min(8vw,34px); height:min(8vw,34px); font-size:min(6vw,24px);} .key{width:28px; height:28px; padding:1px 1px; font-size:24px;} .key.special{margin-top:5px; width:45px; line-height:28px;} #statsPanel{margin-top:35px;} input{width:120px; height:28px; font-size:26px; line-height:28px;} .customdictionaryword{grid-template-columns:80px 1fr; grid-template-areas: "word definition" "type example" "actions actions"; gap:4px 10px;} .customdictionarywordname{grid-area:word;} .customdictionarywordtype{grid-area:type;} .customdictionarydefinition{grid-area:definition;} .customdictionaryexample{grid-area:example;} .customdictionaryactions{grid-area:actions;} #customDictionaryList{max-height:45vh;}}
+@media(max-width:1000px){#headerRow, #layout{grid-template-columns:minmax(0,1fr); gap:15px;} #statsPanel{order:2; width:auto;} #gamePanel{order:1; min-width:0;} #sidePanel{order:4; position:relative; width:100%;} #helpContent h2{padding-left:10px;} #cheatPanel,#profilePanel{min-width:0;} .tile{width:48px; height:48px; font-size:26px;} .key{width:27px; padding:9px 0; margin:1px;} body{padding:5px;} #title{font-size:28px; letter-spacing:2px; line-height:16px;} #headerRow h1{margin:0 0 5px 0;} #message{margin-top:0px; margin-bottom:15px; min-height:24px;} #board .tile{width:min(8vw,34px); height:min(8vw,34px); font-size:min(6vw,24px);} .key{width:28px; height:28px; padding:1px 1px; font-size:24px;} .key.special{margin-top:5px; width:45px; line-height:28px;} #statsPanel{margin-top:35px;} input{width:120px; height:28px; font-size:26px; line-height:28px;} .customdictionaryword{grid-template-columns:80px 1fr; grid-template-areas: "word definition" "type example" "actions actions"; gap:4px 10px;} .customdictionarywordname{grid-area:word;} .customdictionarywordtype{grid-area:type;} .customdictionarydefinition{grid-area:definition;} .customdictionaryexample{grid-area:example;} .customdictionaryactions{grid-area:actions;} #customDictionaryList{max-height:45vh;}}
 </style>
 
 </head>
@@ -179,7 +180,7 @@ button:active,.key:active{transform:scale(0.95);}
 <div id="helpContent">
 <div class="popupHeader">
 <button onclick="toggleHelp()">✕</button>
-<h2>How to Play Twordle</h2>
+<h2>How to Play Twordle <span id="versionLabel"></span></h2>
 </div>
 <div class="popupBody">
 <p>Guess the hidden five-letter word in six attempts.</p>
@@ -364,6 +365,16 @@ So, keep penalties in mind if you want to keep your average score up, because th
 </div>
 </div>
 
+<div id="sharePopup" onclick="if(event.target===this)toggleShare()">
+<div id="confirmContent">
+<h3>Share Result</h3>
+<textarea id="shareText"></textarea>
+<br><br>
+<button onclick="copyShare()">📋 Copy</button>
+<button onclick="toggleShare()">Close</button>
+</div>
+</div>
+
 <div id="layout">
 <div id="statsPanel">
 <div id="helpButton" onclick="toggleHelp()">Help ?</div> | <div id="soundButton" onclick="toggleSound()">🔊</div>| <div id="scoreButton" onclick="toggleScore()">🏆</div><br>
@@ -437,7 +448,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div class="sectionTitle" onclick="toggleSection(this,'dictionarySection')">► DICTIONARIES</div>
 <div id="dictionarySection" class="collapsed">
 <div><button id="editCustomDictionary" onclick="modifyCustomDictionary()">My Dictionary</button></div>
-<div><select id="dictionarySelect" onchange="confirmDictionaryChange()"><option value="Twordle.txt" selected>Standard Dictionary</option><option value="Basic.txt" selected>Basic Dictionary</option><option value="SOWPODS5.txt">SOWPODS Extreme</option></select></div>
+<div><select id="dictionarySelect" onchange="confirmDictionaryChange()"><option value="Twordle.txt" selected>Standard Dictionary</option><option value="SOWPODS5.txt">SOWPODS Extreme</option></select></div>
 <div><button onclick="viewDictionary()">Browse Dictionary</button></div>
 </div>
 </div>
@@ -499,6 +510,7 @@ let pendingcustomword = "";
 let pendingdeleteword = "";
 let soundenabled = true;
 let answer = "";
+let sharetext = "";
 let turn = 0;
 let board = [];
 let gameover = false;
@@ -545,18 +557,15 @@ document.getElementById("layout").style.transformOrigin = "top center";}
 async function loadDictionary(file){const response = await fetch(file);
 if(!response.ok){throw new Error(`Unable to load dictionary: ${file}`);}
 const text = await response.text();
-dictionary = text
-.split(/\r?\n/)
-.map(word => word.trim().toLowerCase())
-.filter(word => /^[a-z]{5}$/.test(word));
+dictionary = text.split(/\r?\n/).map(word => word.trim().toLowerCase()).filter(word => /^[a-z]{5}$/.test(word));
 currentDictionary = file;}
 
 async function changeDictionary(){const file = pendingDictionary;
 localStorage.setItem("twordleDictionary",file);
 await loadDictionary(file);
 newGame();
-const names = {"Twordle.txt":"Standard Dictionary [Default]", "Basic.txt":"Basic Dictionary", "SOWPODS5.txt":"SOWPODS Extreme"};
-setMessage(`${names[file] || "Custom"} dictionary loaded (${dictionary.length.toLocaleString()} words).`, "notice");
+setMessage(file === "Twordle.txt" ? `Standard dictionary loaded (${dictionary.length.toLocaleString()} words).` : `SOWPODS Extreme dictionary loaded (${dictionary.length.toLocaleString()} words).`,
+"notice");
 pendingDictionary = null;
 toggleDictionaryPopup();}
 
@@ -565,27 +574,19 @@ definitions = await response.json();}
 catch(e){console.error("Failed to load definitions.",e);definitions = {};}}
 
 function toggleDictionaryPopup(){const popup = document.getElementById("dictionaryPopup");
-popup.style.display = popup.style.display === "flex"
-? "none"
-: "flex";}
+popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
-function confirmDictionaryChange(){const selected = document
-.getElementById("dictionarySelect")
-.value;
+function confirmDictionaryChange(){const selected = document.getElementById("dictionarySelect").value;
 
 if(selected === currentDictionary){return;}
 pendingDictionary = selected;
 toggleDictionaryPopup();}
 
-function cancelDictionaryChange(){document
-.getElementById("dictionarySelect")
-.value = currentDictionary;
+function cancelDictionaryChange(){document.getElementById("dictionarySelect").value = currentDictionary;
 toggleDictionaryPopup();}
 
 function toggleDictionary(){const popup = document.getElementById("viewDictionaryPopup");
-popup.style.display = popup.style.display === "flex"
-? "none"
-: "flex";}
+popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
 function viewDictionary(){let html = "";
 const words = [...dictionary].sort();
@@ -614,9 +615,7 @@ function loadCustomDictionary(){let data = null;
 try {data = localStorage.getItem("twordleCustomDictionary");}
 catch(e){}
 
-if(!data){const cookie = document.cookie
-.split("; ")
-.find(row => row.startsWith("twordleCustomDictionary="));
+if(!data){const cookie = document.cookie.split("; ").find(row => row.startsWith("twordleCustomDictionary="));
 
 if(cookie){data = decodeURIComponent(cookie.substring("twordleCustomDictionary=".length));}}
 
@@ -651,9 +650,7 @@ document.getElementById("customWordText").value = "";
 lookup.href = `https://www.thefreedictionary.com`;
 lookup.textContent = "Look up definition ↗";}
 help.style.color = "#cccccc";
-document.getElementById("fifthinvalidword").style.display = pendinggameover
-? "block"
-: "none";
+document.getElementById("fifthinvalidword").style.display = pendinggameover ? "block" : "none";
 document.getElementById("addWordPopup").style.display = "flex";}
 
 function hideAddWordPopup(){confirmdefinitionoverride = false;
@@ -708,9 +705,7 @@ showaddword = false;
 pendingcustomword = "";
 hideAddWordPopup();
 
-setMessage(dictionary.includes(word)
-? `${word.toUpperCase()} definition saved.`
-: `${word.toUpperCase()} added to your custom dictionary.`,
+setMessage(dictionary.includes(word) ? `${word.toUpperCase()} definition saved.` : `${word.toUpperCase()} added to your custom dictionary.`,
 "notice");
 
 if(addwordfromdictionary){addwordfromdictionary = false;
@@ -721,9 +716,7 @@ function modifyCustomDictionary(){refreshCustomDictionary();
 toggleCustomDictionary();}
 
 function toggleCustomDictionary(){const popup = document.getElementById("customDictionaryPopup");
-popup.style.display = popup.style.display === "flex"
-? "none"
-: "flex";}
+popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
 function deleteCustomWord(word){pendingdeleteword = word;
 document.getElementById("deleteCustomWordLabel").textContent = word.toUpperCase();
@@ -745,9 +738,7 @@ html += `<br>`;}
 document.getElementById("customDictionaryList").innerHTML = html;}
 
 function toggleDeleteCustomWordPopup(){const popup = document.getElementById("deleteCustomWordPopup");
-popup.style.display = popup.style.display === "flex"
-? "none"
-: "flex";}
+popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
 function confirmDeleteCustomWord(){delete customdictionary[pendingdeleteword];
 updateCustomDictionary();
@@ -809,9 +800,7 @@ definitionlink.innerHTML = "";
 
 if(entry){document.getElementById("definitionType").textContent = entry.type || "";
 document.getElementById("definitionText").innerHTML = entry.definition || "Definition unavailable.";
-document.getElementById("definitionExample").textContent = entry.example
-? `Example: ${entry.example}`
-: "";
+document.getElementById("definitionExample").textContent = entry.example ? `Example: ${entry.example}` : "";
 definitionlink.innerHTML = `<hr><div class="definitionLookupRow"><a href="https://www.thefreedictionary.com/${word}" target="_blank" rel="noopener noreferrer">Look up ${word.toUpperCase()} ↗</a>
 <span class="modifyDefinitionLink" onclick="confirmdefinitionoverride=true;toggleDefinition();showAddWordPopup('${word.toLowerCase()}',true)">Modify Definition ✏️</span></div>`;}
 else{document.getElementById("definitionText").innerHTML = `Definition unavailable.<br><br>
@@ -822,11 +811,13 @@ document.getElementById("definitionPopup").style.display = "flex";}
 
 function toggleDefinition(){playClickSound();
 const popup = document.getElementById("definitionPopup");
-popup.style.display = popup.style.display === "flex"
-? "none"
-: "flex";}
+popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
 function definitionLink(word){return ` <span class="definitionLink" onclick="showDefinition('${word}')"> 📖</span>`;}
+
+function toggleShare(){const popup = document.getElementById("sharePopup");
+popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
+
 
 // ------------------------ SCORING ---------------------------------------------------------------
 function scoreGuess(guess, answerWord){let colors = ["gray","gray","gray","gray","gray"];
@@ -844,9 +835,7 @@ remaining[idx] = null;}}
 
 return colors;}
 
-function updateScoreBoard(value){const text = value < 0
-? "-" + Math.abs(value).toString().padStart(3,"0")
-: value.toString().padStart(3,"0");
+function updateScoreBoard(value){const text = value < 0 ? "-" + Math.abs(value).toString().padStart(3,"0") : value.toString().padStart(3,"0");
 document.getElementById("scoreBoard").textContent = text;}
 
 function calculateProgressScore(){return progressscore - penaltyscore;}
@@ -874,14 +863,14 @@ function hasRareLetter(word){return /[VXZJQ]/i.test(word);}
 function qualifiesVowelBonus(word){const vowels = (word.match(/[AEIOUY]/gi) || []).length;
 return vowels >= 4 || vowels === 0;}
 
-function applyGrayPenalties(guess,colors){for(let i = 0;i < 5;i++){if(colors[i] !== "gray") continue;
-const letter = guess[i];
+function applyGrayPenalties(guess,colors){const grayletters = [...new Set(guess.split("").filter((letter,i) => colors[i] === "gray"))];
 
-if(!(letter in grayletteruses)){grayletteruses[letter] = 0;
+for(const letter of grayletters){if(!(letter in grayletteruses)){grayletteruses[letter] = 0;
 continue;}
 grayletteruses[letter]++;
 penaltyscore += grayletteruses[letter];}
 updateLiveScore();}
+
 
 function rebuildScore(){progressscore = 0;
 positionvalues = [0,0,0,0,0];
@@ -911,13 +900,10 @@ try{document.cookie = "twordleScores=" + encodeURIComponent(scores) + "; max-age
 function loadScores(){let scores = null;
 try{scores = localStorage.getItem("twordleScores");}catch(e){}
 
-if(!scores){const cookie = document.cookie
-.split("; ")
-.find(row=>row.startsWith("twordleScores="));
+if(!scores){const cookie = document.cookie.split("; ").find(row=>row.startsWith("twordleScores="));
 
 if(cookie){scores = decodeURIComponent(
-cookie.substring("twordleScores=".length)
-);}}
+cookie.substring("twordleScores=".length));}}
 
 if(scores){try{const data = JSON.parse(scores);
 gameswon = Number(data.gameswon) || 0;
@@ -930,9 +916,7 @@ function toggleCheat(){if(!cheatEnabled){previousProfileEnabled = profileEnabled
 cheatEnabled = true;
 
 if(profileEnabled){profileEnabled = false;
-document
-.getElementById("profilePanel")
-.style.display = "none";
+document.getElementById("profilePanel").style.display = "none";
 
 updateProfileButton();
 setMessage("Player Profile turned off.","notice");}
@@ -950,12 +934,7 @@ document.getElementById("cheatPanel").style.display = "block";}
 
 else{cheatEnabled = false;
 profileEnabled = previousProfileEnabled;
-document
-.getElementById("profilePanel")
-.style.display =
-profileEnabled
-? "block"
-: "none";
+document.getElementById("profilePanel").style.display = profileEnabled ? "block" : "none";
 updateProfileButton();
 document.getElementById("cheatPanel").style.display = "none";}
 
@@ -963,18 +942,14 @@ updateCheatButton();
 updatePossibleWords();
 updateStats();}
 
-function updateCheatButton(){document
-.getElementById("cheatButton")
-.textContent = (cheatEnabled ? "🟢 " : "🔴 ") + "Cheat";}
+function updateCheatButton(){document.getElementById("cheatButton").textContent = (cheatEnabled ? "🟢 " : "🔴 ") + "Cheat";}
 
 function updatePossibleWords(){if(!cheatEnabled)
 return;
 
 const matches = dictionary.filter(word => wordMatchesBoard(word));
 
-document
-.getElementById("possibleWords")
-.innerHTML = "<b>" + matches.length + (matches.length === 1 ? " match" : " matches") + "</b><br><br>" + matches.join(", ");}
+document.getElementById("possibleWords").innerHTML = "<b>" + matches.length + (matches.length === 1 ? " match" : " matches") + "</b><br><br>" + matches.join(", ");}
 
 
 // ------------------------ HINT & UNDO -----------------------------------------------------------
@@ -1017,9 +992,7 @@ setMessage("Last guess removed.","notice");}
 
 
 // ------------------------ EVALUATE --------------------------------------------------------------
-function updateEvaluateButton(){document
-.getElementById("evaluateButton")
-.textContent = (evaluateEnabled ? "🟢 " : "🔴 ") + "Evaluate";}
+function updateEvaluateButton(){document.getElementById("evaluateButton").textContent = (evaluateEnabled ? "🟢 " : "🔴 ") + "Evaluate";}
 
 function updateEvaluateStatus(){if(!evaluateEnabled){return;}
 const matches = dictionary.filter(word => wordMatchesBoard(word));
@@ -1029,23 +1002,15 @@ setMessage(`Based on your current board, there ${matches.length === 1 ? "is 1 po
 // ------------------------ PLAYER PROFILE --------------------------------------------------------
 function toggleProfile(){profileEnabled = !profileEnabled;
 if(profileEnabled && cheatEnabled){cheatEnabled = false;
-document
-.getElementById("cheatPanel")
-.style.display = "none";
+document.getElementById("cheatPanel").style.display = "none";
 updateCheatButton();
 setMessage("Cheat turned off.","notice");}
 
 updateProfileButton();
-document
-.getElementById("profilePanel")
-.style.display = profileEnabled
-? "block"
-: "none";
+document.getElementById("profilePanel").style.display = profileEnabled ? "block" : "none";
 updateProfileWords();}
 
-function updateProfileButton(){document
-.getElementById("profileButton")
-.textContent = (profileEnabled ? "🟢 " : "🔴 ") + "Player Profile";}
+function updateProfileButton(){document.getElementById("profileButton").textContent = (profileEnabled ? "🟢 " : "🔴 ") + "Player Profile";}
 
 function saveProfile(){const data = JSON.stringify(profile);
 try{localStorage.setItem("twordleProfile",data);}catch(e){}
@@ -1065,9 +1030,7 @@ loadCustomDictionary();
 firstguess = "";
 try{firstguess = localStorage.getItem("twordleFirstGuess") || "";}catch(e){}
 
-if(!firstguess){const cookie = document.cookie
-.split("; ")
-.find(row=>row.startsWith("twordleFirstGuess="));
+if(!firstguess){const cookie = document.cookie.split("; ").find(row=>row.startsWith("twordleFirstGuess="));
 if(cookie){firstguess = decodeURIComponent(cookie.substring("twordleFirstGuess=".length));}}
 document.getElementById("saveGuess").value = firstguess.toUpperCase();}
 
@@ -1084,20 +1047,15 @@ location.reload();}
 
 function ensureProfileWord(word){if(!profile[word]){profile[word] = {date:"", counts:[0,0,0,0,0,0,0,0,0,0,0,0]};}}
 
-function updateProfileWords(){const topwords = Object.entries(profile)
-.filter(([word,data]) => data.counts.slice(0,6).reduce((a,b) => a + b, 0) > 0)
-.sort((a,b) => {const awins = a[1].counts.slice(0,6).reduce((x,y) => x + y, 0);
+function updateProfileWords(){const topwords = Object.entries(profile).filter(([word,data]) => data.counts.slice(0,6).reduce((a,b) => a + b, 0) > 0).sort((a,b) => {const awins = a[1].counts.slice(0,6).reduce((x,y) => x + y, 0);
 const bwins = b[1].counts.slice(0,6).reduce((x,y) => x + y, 0);
 if(bwins !== awins) {return bwins - awins;}
 const apos = a[1].counts.findIndex((count,i) => i < 6 && count > 0);
 const bpos = b[1].counts.findIndex((count,i) => i < 6 && count > 0);
-return apos - bpos;})
-.slice(0,10);
+return apos - bpos;}).slice(0,10);
 
 let html = "<h3>Scores:</h3>";
-const averagescore = gameswon
-? (totalscore / gameswon).toFixed(1)
-: "0";
+const averagescore = gameswon ? (totalscore / gameswon).toFixed(1) : "0";
 html += "<table border='1' style='width:100%; border-collapse:collapse; text-align:center;'>";
 html += "<tr><th>Total Score</th><th>High Score</th><th>Average Score</th></tr><tr>";
 html += `<td>${totalscore.toLocaleString()}</td><td>${highscore.toLocaleString()}</td><td>${averagescore}</td>`;
@@ -1115,19 +1073,12 @@ html += "</table><br>";
 
 html += "<hr><h3>Words Without a Win:</h3>";
 html += "<table border='1' style='width:100%; border-collapse:collapse; text-align:center;'>";
-const nowinwords = Object.entries(profile)
-.filter(([word,data])=>{const wins = data.counts.slice(0,6).reduce((a,b)=>a+b,0);
+const nowinwords = Object.entries(profile).filter(([word,data])=>{const wins = data.counts.slice(0,6).reduce((a,b)=>a+b,0);
 const losses = data.counts.slice(6,12).reduce((a,b)=>a+b,0);
-return wins === 0 && losses > 0;})
-.map(([word])=>word.toUpperCase())
-.sort();
-html += nowinwords.length
-? nowinwords.join(", ")
-: "None";
+return wins === 0 && losses > 0;}).map(([word])=>word.toUpperCase()).sort();
+html += nowinwords.length ? nowinwords.join(", ") : "None";
 
-document
-.getElementById("profileWords")
-.innerHTML = html;
+document.getElementById("profileWords").innerHTML = html;
 
 document.querySelectorAll(".profileword").forEach(cell=>{cell.addEventListener("click",()=>{if(gameover) return;
 const guessinput = document.getElementById("guess");
@@ -1148,11 +1099,7 @@ if(result === "loss"){profile[word].counts[i + 6]++;}}}
 
 
 // ------------------------ FIRST GUESS -----------------------------------------------------------
-function saveGuess(){const guess = document
-.getElementById("saveGuess")
-.value
-.toLowerCase()
-.trim();
+function saveGuess(){const guess = document.getElementById("saveGuess").value.toLowerCase().trim();
 
 if(!guess){if(firstguess){toggleFirstGuessConfirm();}
 return;}
@@ -1170,9 +1117,7 @@ setMessage(`First guess saved: ${guess.toUpperCase()}`);}
 
 function toggleFirstGuessConfirm(){document.getElementById("firstGuessWord").textContent = firstguess.toUpperCase();
 const popup = document.getElementById("firstGuessPopup");
-popup.style.display = popup.style.display === "flex"
-? "none"
-: "flex";}
+popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
 function clearFirstGuess(){try{localStorage.removeItem("twordleFirstGuess");}catch(e){}
 try{document.cookie = "twordleFirstGuess=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";}catch(e){}
@@ -1206,48 +1151,25 @@ function clearCookie(){try{document.cookie = "twordleStats=; expires=Thu, 01 Jan
 try{localStorage.removeItem("twordleStats");}catch(e){}
 location.reload();}
 
-function updateStats(){document
-.getElementById("wins")
-.textContent = wins;
+function updateStats(){document.getElementById("wins").textContent = wins;
 
-document
-.getElementById("losses")
-.textContent = losses;
+document.getElementById("losses").textContent = losses;
 
-document
-.getElementById("winavg")
-.textContent = wins? (totalWinTurns / wins).toFixed(1): "0";
+document.getElementById("winavg").textContent = wins? (totalWinTurns / wins).toFixed(1): "0";
 
-document
-.getElementById("hintcount")
-.textContent = totalHints;
+document.getElementById("hintcount").textContent = totalHints;
 
-document
-.getElementById("currentWord")
-.textContent = answer.split("").map((letter,i) =>
-hintedPositions.includes(i) || board.some(row => row.colors[i] === "green")
-? letter.toUpperCase()
-: "_").join("");
+document.getElementById("currentWord").textContent = answer.split("").map((letter,i) => hintedPositions.includes(i) || board.some(row => row.colors[i] === "green") ? letter.toUpperCase() : "_").join("");
 
-document
-.getElementById("invalidcount")
-.textContent = totalInvalidWords;
+document.getElementById("invalidcount").textContent = totalInvalidWords;
 
 const total = wins + losses;
 
-document
-.getElementById("winpct")
-.textContent =
-total
-? Math.round(wins / total * 100): 0;
+document.getElementById("winpct").textContent = total ? Math.round(wins / total * 100) : 0;
 
-document
-.getElementById("cheatcount")
-.textContent = totalCheats;
+document.getElementById("cheatcount").textContent = totalCheats;
 
-document
-.getElementById("undocount")
-.textContent = totalUndos;
+document.getElementById("undocount").textContent = totalUndos;
 
 saveStats();
 updateProfileWords();
@@ -1258,11 +1180,7 @@ saveProfile();}
 function submitGuess(){if(gameover)
 return;
 
-let guess = document
-.getElementById("guess")
-.value
-.trim()
-.toLowerCase();
+let guess = document.getElementById("guess").value.trim().toLowerCase();
 
 if(!/^[a-z]{5}$/.test(guess)){setMessage("Enter a valid five-letter word.","notice");
 beep(150,0.25,"sawtooth", 0.02);
@@ -1310,15 +1228,11 @@ revealRow(board.length - 1);
 updatePossibleWords();
 updateStats();
 
-document
-.getElementById("cheatPanel")
-.style.display = "none";
+document.getElementById("cheatPanel").style.display = "none";
 cheatEnabled = false;
 updateCheatButton();
 
-document
-.getElementById("guess")
-.value = "";
+document.getElementById("guess").value = "";
 
 if(guess === answer){const finalscore = calculateFinalScore(answer, board.length);
 totalscore += finalscore;
@@ -1326,11 +1240,10 @@ if(finalscore > highscore){highscore = finalscore;}
 gameswon++;
 saveScores();
 
-setMessage(`Solved! You earned ${finalscore} points! ${definitionLink(answer)}`, "solved");
+sharetext = buildShareText(finalscore);
+setMessage(`Solved! You earned ${finalscore} points!<br><span class="definitionLink" onclick="showDefinition('${answer}')">Lookup 📖</span> <span class="definitionLink" onclick="showShare()"> Share 📤</span>`, "solved");
 
-document
-.getElementById("playagain")
-.style.display = "inline-block";
+document.getElementById("playagain").style.display = "inline-block";
 
 gameover = true;
 wins++;
@@ -1349,9 +1262,7 @@ setMessage(`Answer: ${answer.toUpperCase()}${definitionLink(answer)}`, "error");
 
 playLoseSound();
 
-document
-.getElementById("playagain")
-.style.display = "inline-block";
+document.getElementById("playagain").style.display = "inline-block";
 
 gameover = true;
 losses++;
@@ -1365,12 +1276,7 @@ function lookupThisWord(){let guess = document.getElementById("guess").value.tri
 if (!guess) return;
 window.open(`https://www.thefreedictionary.com/${guess}`,"_blank","noopener,noreferrer");;}
 
-function evaluateGuess(){const guess = document
-.getElementById("guess")
-.value
-.trim()
-.toLowerCase();
-
+function evaluateGuess(){const guess = document.getElementById("guess").value.trim().toLowerCase();
 if(!guess){if(evaluateEnabled){evaluateEnabled = false;
 updateEvaluateButton();
 setMessage("Evaluate is now turned off.","notice");
@@ -1439,6 +1345,18 @@ updateProfile("loss");
 document.getElementById("playagain").style.display = "inline-block";
 return;}
 
+function buildShareText(finalscore){let text = `TWORDLE\n${finalscore} points\n\n`;
+for(const row of board){for(let i = 0;i < 5;i++){text += row.colors[i] === "green" ? "🟢" : row.colors[i] === "yellow" ? "🟡" : "🔴";}
+text += " ";
+for(let i = 0;i < 5;i++){text += row.colors[i] === "green" ? row.word[i].toUpperCase() : row.word[i].toLowerCase();}
+text += "\n";}
+text += "\nhttps://twordle.schvenn.ca";
+return text;}
+
+function showShare(){playClickSound();
+document.getElementById("shareText").value = sharetext;
+toggleShare();}
+
 function newGame(){if(!firstload){let title = document.getElementById("title");
 title.classList.remove("titleReset");
 void title.offsetWidth;
@@ -1457,23 +1375,15 @@ gameover = false;
 hintedPositions = [];
 lastCheatTurn = -1;
 
-document
-.getElementById("cheatPanel")
-.style.display = "none";
+document.getElementById("cheatPanel").style.display = "none";
 cheatEnabled = false;
 updateCheatButton();
 
 updateProfileButton();
 
-document
-.getElementById("playagain")
-.style.display = "none";
+document.getElementById("playagain").style.display = "none";
 
-document
-.getElementById("guess")
-.value = firstguess
-? firstguess.toUpperCase()
-: "";
+document.getElementById("guess").value = firstguess ? firstguess.toUpperCase() : "";
 
 setMessage("");
 showaddword = false;
@@ -1501,9 +1411,7 @@ let html = "";
 
 for(const row of rows){html += '<div class="keyrow">';
 
-for(const letter of row){const special = letter === "←" || letter === "↵"
-? " special"
-: "";
+for(const letter of row){const special = letter === "←" || letter === "↵" ? " special" : "";
 
 html += `<span class="key${special}" id="key-${letter}">${letter}</span>`;}
 html += "</div>";}
@@ -1532,9 +1440,7 @@ for(let r = 0; r < 6; r++){html += '<div class="row">';
 
 if(board[r]){const row = board[r];
 for(let c = 0; c < 5; c++){const color = row.revealed[c] ? row.colors[c] : "";
-const revealclass = board.activeRow === r && row.revealed[c]
-? "revealed"
-: "";
+const revealclass = board.activeRow === r && row.revealed[c] ? "revealed" : "";
 html += `<div class="tile ${color} ${revealclass}">${row.word[c]}</div>`;}}
 
 else {for(let c = 0; c < 5; c++){html += '<div class="tile"></div>';}}
@@ -1624,13 +1530,26 @@ window.addEventListener("resize", updatescale);
 
 
 // ------------------------ INITIALIZATION --------------------------------------------------------
-if("serviceWorker" in navigator){window.addEventListener("load", ()=>{navigator.serviceWorker.register("./sw.js");});}
+if("serviceWorker" in navigator){window.addEventListener("load",async ()=>{const registration = await navigator.serviceWorker.register("./sw.js");
+registration.update();});}
+
+async function loadVersion(){try{const response = await fetch("./sw.js");
+const text = await response.text();
+const match = text.match(/cacheName\s*=\s*"twordle-v([^"]+)"/i);
+
+if(match){document.getElementById("versionLabel").textContent = `v${match[1]}`;}}
+catch(e){}}
+
+async function copyShare(){try{await navigator.clipboard.writeText(sharetext);
+setMessage("Result copied to clipboard.","notice");
+beep(1000,0.03,"triangle");
+toggleShare();}
+catch(e){setMessage("Unable to copy result.","error");}}
 
 async function initialize(){const savedDictionary = localStorage.getItem("twordleDictionary") || "Twordle.txt";
-document
-.getElementById("dictionarySelect")
-.value = savedDictionary;
+document.getElementById("dictionarySelect").value = savedDictionary;
 await loadDictionary(savedDictionary);
+await loadVersion();
 loadDefinitions();
 
 loadStats();
