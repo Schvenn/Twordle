@@ -608,6 +608,7 @@ do {board.learnword = words[Math.floor(Math.random() * words.length)];}
 while (board.learnword === answer);}
 
 function showLearnWord(){if(!board.learnword) return;
+console.log("learnword:", board.learnword);
 showDefinition(board.learnword);}
 
 // ------------------------ CUSTOM DICTIONARY -----------------------------------------------------
