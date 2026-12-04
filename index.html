@@ -375,15 +375,6 @@ So, keep penalties in mind if you want to keep your average score up, because th
 </div>
 </div>
 
-<div id="learnWordPopup" class="popupOverlay" onclick="closeLearnWord(event)">
-<div class="popupContent"><div class="popupHeader"><span id="learnWordTitle"></span><span class="popupClose" onclick="hideLearnWord()">✕</span></div>
-<div id="learnWordType" class="wordType"></div>
-<div id="learnWordDefinition" class="wordDefinition"></div>
-<div id="learnWordExample" class="wordExample"></div>
-<div id="learnWordLookup" class="wordLookup"></div>
-</div>
-</div>
-
 <div id="layout">
 <div id="statsPanel">
 <div id="helpButton" onclick="toggleHelp()">Help ?</div> | <div id="soundButton" onclick="toggleSound()">🔊</div>| <div id="scoreButton" onclick="toggleScore()">🏆</div><br>
@@ -613,16 +604,10 @@ document.getElementById("dictionaryList").innerHTML = html;
 toggleDictionary();}
 
 function selectLearnWord(){const words = Object.keys(definitions);
-do {board.learnword = words[Math.floor(Math.random() * words.length)];} while (board.learnword === answerWord);}
+do {board.learnword = words[Math.floor(Math.random() * words.length)];}
+while (board.learnword === answer);}
 
-function showLearnWord(){const entry = definitions[board.learnword];
-if (!entry) return;
-
-popup.innerHTML = `<div class="popupHeader">${board.learnword.toUpperCase()}<span onclick="closePopup()">X</span></div>
-<div class="wordType">${entry.type}</div>
-<div class="definition">${entry.definition}</div>
-<div class="example">${entry.example}</div>
-<div class="lookup">${definitionLink(board.learnword)}</div>`;}
+function showLearnWord(){showDefinition(board.learnword);}
 
 
 // ------------------------ CUSTOM DICTIONARY -----------------------------------------------------
