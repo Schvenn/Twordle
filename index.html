@@ -607,9 +607,9 @@ function selectLearnWord(){const words = Object.keys(definitions);
 do {board.learnword = words[Math.floor(Math.random() * words.length)];}
 while (board.learnword === answer);}
 
-function showLearnWord(){if(!board.learnword) return;
-console.log("learnword:", board.learnword);
-showDefinition(board.learnword);}
+function showLearnWord(){
+    console.log("learnword =", board.learnword);
+}
 
 // ------------------------ CUSTOM DICTIONARY -----------------------------------------------------
 function saveCustomDictionary(){updateCustomDictionary();}
@@ -1334,7 +1334,6 @@ for(const i of hintedPositions){if(word[i] !== answer[i]){return false;}}
 return true;}
 
 function revealRow(rowindex){const row = board[rowindex];
-console.log("reveal");
 for(let i = 0; i < 5; i++){setTimeout(()=>{
 row.revealed[i] = true;
 
