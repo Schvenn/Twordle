@@ -179,7 +179,7 @@ button:active,.key:active{transform:scale(0.95);}
 <div id="helpContent">
 <div class="popupHeader">
 <button onclick="toggleHelp()">✕</button>
-<h2>How to Play Twordle</h2>
+<h2>How to Play Twordle <span id="versionLabel"></span></h2>
 </div>
 <div class="popupBody">
 <p>Guess the hidden five-letter word in six attempts.</p>
@@ -1531,6 +1531,13 @@ window.addEventListener("resize", updatescale);
 // ------------------------ INITIALIZATION --------------------------------------------------------
 if("serviceWorker" in navigator){window.addEventListener("load", ()=>{navigator.serviceWorker.register("./sw.js");});}
 
+async function loadVersion(){try{const response = await fetch("./sw.js");
+const text = await response.text();
+const match = text.match(/cacheName\s*=\s*"twordle-v([^"]+)"/i);
+
+if(match){document.getElementById("versionLabel").textContent = `v${match[1]}`;}}
+catch(e){}}
+
 async function copyShare(){try{await navigator.clipboard.writeText(sharetext);
 setMessage("Result copied to clipboard.","notice");
 beep(1000,0.03,"triangle");
@@ -1540,6 +1547,7 @@ catch(e){setMessage("Unable to copy result.","error");}}
 async function initialize(){const savedDictionary = localStorage.getItem("twordleDictionary") || "Twordle.txt";
 document.getElementById("dictionarySelect").value = savedDictionary;
 await loadDictionary(savedDictionary);
+await loadVersion();
 loadDefinitions();
 
 loadStats();
