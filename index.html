@@ -1241,7 +1241,7 @@ saveScores();
 
 sharetext = buildShareText(finalscore);
 setMessage(`Solved! You earned ${finalscore} points!<br>
-<div><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup ${answer.toUpperCase()}</span> | <span class="definitionLink" onclick="showShare()">📤 Share Results</span></div>`, "solved");
+<span class="definitionLink" onclick="showDefinition('${answer}')">Lookup ${answer.toUpperCase()} 📖</span><br><span class="definitionLink" onclick="showShare()"> Share Results 📤</span>`, "solved");
 
 document.getElementById("playagain").style.display = "inline-block";
 
