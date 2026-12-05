@@ -157,6 +157,7 @@ input:checked + .slider:before{transform:translateX(10px);}
 .green{background:#538d4e; border-color:#538d4e;}
 .yellow{background:#b59f3b; border-color:#b59f3b;}
 .gray{background:#3a3a3c; border-color:#3a3a3c;}
+.promask{background:#24003d; border-color:#3a1555; color:transparent;}
 #guess{background:#223355; border:1px solid #4466aa; border-radius:6px; color:#fff;}
 input{width:120px; height:35px; font-size:26px; text-transform:uppercase; text-align:center;}
 
@@ -656,6 +657,7 @@ while(learnword === answer);}
 
 function showLearnWord(){showDefinition(learnword);}
 
+
 // ------------------------ CUSTOM DICTIONARY -----------------------------------------------------
 function saveCustomDictionary(){updateCustomDictionary();}
 
@@ -822,6 +824,7 @@ ${a}`;
 window.location.href =
 `${decodeHex("6d61696c746f")}:${decodeHex("73636876656e6e4073636876656e6e2e6361")}?${decodeHex("7375626a656374")}=${encodeURIComponent(decodeHex("54776f72646c652044696374696f6e617279205375626d697373696f6e"))}&${decodeHex("626f6479")}=${encodeURIComponent(b)}`;}
 
+
 // ------------------------ TOGGLES ---------------------------------------------------------------
 function toggleSection(header,id){let section = document.getElementById(id);
 section.classList.toggle("collapsed");
@@ -944,7 +947,6 @@ continue;}
 grayletteruses[letter]++;
 penaltyscore += penalty(grayletteruses[letter]);}
 updateLiveScore();}
-
 
 function rebuildScore(){progressscore = 0;
 positionvalues = [0,0,0,0,0];
@@ -1513,17 +1515,20 @@ return;}
 if(input.value.length < 5){input.value += keytext.toLowerCase();
 beep(800,0.01,"triangle");}});});}
 
-function renderBoard(){const boardDiv =
-document.getElementById("board");
+function renderBoard(){const boardDiv = document.getElementById("board");
 let html = "";
+
 for(let r = 0; r < 6; r++){html += '<div class="row">';
 
 if(board[r]){const row = board[r];
-for(let c = 0; c < 5; c++){const color = row.revealed[c] ? row.colors[c] : "";
+const hiddenrow = promode && r < board.length - 1 && !gameover;
+
+for(let c = 0; c < 5; c++){if(hiddenrow){html += '<div class="tile promask"></div>';
+continue;}
+const color = row.revealed[c] ? row.colors[c] : "";
 const revealclass = board.activeRow === r && row.revealed[c] ? "revealed" : "";
 html += `<div class="tile ${color} ${revealclass}">${row.word[c]}</div>`;}}
-
-else {for(let c = 0; c < 5; c++){html += '<div class="tile"></div>';}}
+else{for(let c = 0; c < 5; c++){html += '<div class="tile"></div>';}}
 html += '</div>';}
 boardDiv.innerHTML = html;}
 
