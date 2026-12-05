@@ -892,6 +892,8 @@ newGame();}}
 
 
 // ------------------------ SCORING ---------------------------------------------------------------
+function penalty(value){return promode ? value * 2 : value;}
+
 function scoreGuess(guess, answerWord){let colors = ["gray","gray","gray","gray","gray"];
 let remaining = answerWord.split("");
 
@@ -940,7 +942,7 @@ function applyGrayPenalties(guess,colors){const grayletters = [...new Set(guess.
 for(const letter of grayletters){if(!(letter in grayletteruses)){grayletteruses[letter] = 0;
 continue;}
 grayletteruses[letter]++;
-penaltyscore += grayletteruses[letter];}
+penaltyscore += penalty(grayletteruses[letter]);}
 updateLiveScore();}
 
 
@@ -1267,7 +1269,7 @@ return;}
 if(!isValidWord(guess)){pendingcustomword = guess;
 invalidWords++;
 totalInvalidWords++;
-penaltyscore += 10;
+penaltyscore += penalty(turn * 10);
 updateLiveScore();
 updateStats();
 showaddword = true;
