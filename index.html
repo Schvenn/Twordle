@@ -39,11 +39,11 @@ th{background:#227; font-weight:bold;}
 [id$="Popup"]{display:none; position:fixed; inset:0; background:rgba(0,0,0,.8); justify-content:center; align-items:center; box-sizing:border-box; z-index:1100; padding:5px;}
 [id$="Content"]{position:relative; background:#222; border:1px solid #555; border-radius:8px; padding:25px; max-width:400px; width:100%; max-height:85vh; overflow-y:auto; box-sizing:border-box; text-align:left; line-height:1.5;}
 #customDictionaryContent,#dictionaryContent{max-width:600px;}
-#helpContent h2{padding-left:20px; text-align:left; margin-top:0;}
+#helpContent h2, #proContent h2{padding-left:20px; text-align:left; margin-top:0;}
 #scoreContent h2,#definitionContent h2,#customDictionaryContent h2,#dictionaryContent h2{text-align:center; margin-top:0;}
-#helpContent button,#scoreContent button,#definitionContent button{position:absolute; top:10px; right:10px; padding:4px 9px;}
+#helpContent button, #proContent button, #scoreContent button,#definitionContent button{position:absolute; top:10px; right:10px; padding:4px 9px;}
 #customDictionaryContent button.close,#dictionaryContent button.close{position:absolute; top:10px; right:10px;}
-#helpContent,#scoreContent{display:flex; flex-direction:column; padding:0;}
+#helpContent, #proContent, #scoreContent{display:flex; flex-direction:column; padding:0;}
 
 .submitDictionary{cursor:pointer; font-weight:bold; color:#7db4ff}
 .submitDictionary::before{content:"@"; color:#ff3333; font-size:22px; font-weight:bold; margin-right:6px; vertical-align:middle;}
@@ -91,6 +91,17 @@ th{background:#227; font-weight:bold;}
 .sectionTitle{font-size:11px; font-weight:700; letter-spacing:1.5px; color:#999; margin:18px 0 8px 0; cursor:pointer;}
 .collapsed{display:none;}
 #scoreBoard{font-size:58px; font-weight:700;  line-height:0.8; color:#7cff7c; font-weight:bold;}
+
+#proModeContainer{display:flex; align-items:center; gap:10px;}
+#proModeLink{margin-top:5px; margin-bottom:5px; font-size:14px; font-weight:bold; color:#117711; cursor:pointer;}
+#proModeLink:hover{text-decoration:underline;}
+.switch{position:relative; width:22px;  height:12px;}
+.switch input{opacity:0; width:0; height:0;}
+.slider{position:absolute; inset:0;  background:#883333; border-radius:12px; cursor:pointer; transition:.15s;}
+input:checked + .slider{background:#2e7d32;}
+.slider:before{content:""; position:absolute; width:8px; height:8px; left:2px; top:2px; background:#fff; border-radius:50%; transition:.15s;}
+input:checked + .slider:before{transform:translateX(10px);}
+
 #statsPanel{text-align:left; line-height:1.4;}
 #statsPanel button, #statsPanel select, #statsPanel input{margin-top:4px; margin-bottom:4px;}
 
@@ -210,6 +221,32 @@ button:active,.key:active{transform:scale(0.95);}
 <h3>Privacy</h3>
 <p>This page uses localStorage/cookies to save those stats and for no other reason.</p>
 <p style="text-align:center; font-weight:bold; margin-top:20px;">Have fun!</p>
+</div>
+</div>
+</div>
+
+<div id="proPopup" onclick="if(event.target===this)toggleProHelp()">
+<div id="proContent">
+<div class="popupHeader"><h2>How to Play Pro Mode</h2><button onclick="toggleProHelp()">✕</button></div>
+<div class="popupBody">
+<p>So, you want a challenge?</p>
+<p>Pro Mode removes every safety net and leaves you alone with the puzzle.</p>
+
+<ul><li>The full SOWPODS Extreme dictionary is always in effect.</li>
+<li>Cheat, Hint, Lookup, and Undo are disabled.</li>
+<li>All penalties are doubled.</li>
+<li>Only your most recent guess remains visible.</li>
+<li>The keyboard colours remain. Use them, because you don't get anything else.</li></ul>
+
+<p>Every mistake hurts.<br>
+Every clue matters.<br>
+Every guess can become a liability.</p>
+
+<p>There are no hints waiting to save you.<br>
+There is no undo button.<br>
+There is no mercy.</p>
+
+<p>Good luck.</p>
 </div>
 </div>
 </div>
@@ -379,6 +416,14 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div id="statsPanel">
 <div id="helpButton" onclick="toggleHelp()">Help ?</div> | <div id="soundButton" onclick="toggleSound()">🔊</div>| <div id="scoreButton" onclick="toggleScore()">🏆</div><br>
 
+<div id="proModeContainer">
+<div id="proModeLink" onclick="toggleProHelp()">Pro Mode</div>
+<label class="switch">
+<input type="checkbox" id="proMode" onchange="togglePro()">
+<span class="slider"></span>
+</label>
+</div>
+
 <div class="sectionTitle">SCORE:</div>
 <div id="scoreBoard">000</div>
 <div id="newGame" onclick="newGame()">New Game</div>
@@ -459,7 +504,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div id="message"></div>
 <div id="board"></div>
 
-<div id="controls"><input id="guess" maxlength="5" autocomplete="off"> <button onclick="submitGuess()">Guess</button> <button onclick="lookupThisWord()">Lookup</button></div>
+<div id="controls"><input id="guess" maxlength="5" autocomplete="off"> <button onclick="submitGuess()">Guess</button> <button id="lookupButton" onclick="lookupThisWord()">Lookup</button></div>
 <div id="secondaryButtons"><button id="hintButton" onclick="giveHint()">Hint</button><button id="evaluateButton" onclick="evaluateGuess()">Evaluate</button><button id="cheatButton" onclick="toggleCheat()">🔴 Cheat</button><button id="undoButton" onclick="undo()">Undo</button></div>
 <div id="keyboard"></div>
 
@@ -543,6 +588,7 @@ let positionvalues = [0,0,0,0,0];
 let gameswon = 0;
 let totalscore = 0;
 let highscore = 0;
+let promode = false;
 const audiocontext = new (window.AudioContext || window.webkitAudioContext)();
 const ismobile = navigator.maxTouchPoints > 0;
 
@@ -793,6 +839,10 @@ updateSoundButton();}
 
 function updateSoundButton(){document.getElementById("soundButton").textContent = soundenabled ? "🔊" : "🔇";}
 
+function toggleProHelp(){playClickSound();
+const popup = document.getElementById("proPopup");
+popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
+
 function toggleScore(){playClickSound();
 const popup=document.getElementById("scorePopup");
 popup.style.display=popup.style.display==="flex"?"none":"flex";}
@@ -826,6 +876,19 @@ function definitionLink(word){return ` <span class="definitionLink" onclick="sho
 
 function toggleShare(){const popup = document.getElementById("sharePopup");
 popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
+
+
+// ------------------------ PRO MODE --------------------------------------------------------------
+function togglePro(){promode = document.getElementById("proMode").checked;
+document.getElementById("cheatButton").style.display = promode ? "none" : "";
+document.getElementById("undoButton").style.display = promode ? "none" : "";
+document.getElementById("hintButton").style.display = promode ? "none" : "";
+document.getElementById("lookupButton").style.display = promode ? "none" : "";
+document.getElementById("controls").querySelector("button:nth-of-type(2)").style.display = promode ? "none" : "";
+
+if(promode){await loadDictionary("SOWPODS5.txt");
+document.getElementById("dictionarySelect").value = "SOWPODS5.txt";
+newGame();}}
 
 
 // ------------------------ SCORING ---------------------------------------------------------------
