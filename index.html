@@ -237,7 +237,7 @@ button:active,.key:active{transform:scale(0.95);}
 <li>Cheat, Hint, Lookup, and Undo are disabled.</li>
 <li>Browsing dictionaries is disabled.</li>
 <li>All penalties are doubled.</li>
-<li>Only your most recent guess remains visible. Remember where those yellow letters were, because Twordle won't.</li>
+<li>Only your most recent guess remains visible. Remember where those coloured letters were, because Twordle won't.</li>
 <li>The keyboard colours remain. Use them wisely, because they're all you have left.</li></ul>
 
 <p>Every mistake hurts.<br>
@@ -884,6 +884,7 @@ popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
 // ------------------------ PRO MODE --------------------------------------------------------------
 async function togglePro(){promode = document.getElementById("proMode").checked;
+document.getElementById("currentWord").style.display = promode ? "none" : "";
 document.getElementById("cheatButton").style.display = promode ? "none" : "";
 document.getElementById("undoButton").style.display = promode ? "none" : "";
 document.getElementById("hintButton").style.display = promode ? "none" : "";
