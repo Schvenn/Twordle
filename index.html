@@ -157,7 +157,7 @@ input:checked + .slider:before{transform:translateX(10px);}
 .green{background:#538d4e; border-color:#538d4e;}
 .yellow{background:#b59f3b; border-color:#b59f3b;}
 .gray{background:#3a3a3c; border-color:#3a3a3c;}
-.promask{background:#24003d; border-color:#3a1555; color:transparent;}
+.promask{background:#180024; border-color:#2f0045; color:transparent;}
 #guess{background:#223355; border:1px solid #4466aa; border-radius:6px; color:#fff;}
 input{width:120px; height:35px; font-size:26px; text-transform:uppercase; text-align:center;}
 
@@ -1420,7 +1420,7 @@ updateProfile("loss");
 document.getElementById("playagain").style.display = "inline-block";
 return;}
 
-function buildShareText(finalscore){let text = `TWORDLE\n${finalscore} points\n\n`;
+function buildShareText(finalscore){let text = `TWORDLE\n${finalscore} points${promode ? "\nPRO MODE" : ""}\n\n`;;
 for(const row of board){for(let i = 0;i < 5;i++){text += row.colors[i] === "green" ? "🟢" : row.colors[i] === "yellow" ? "🟡" : "🔴";}
 text += " ";
 for(let i = 0;i < 5;i++){text += row.colors[i] === "green" ? row.word[i].toUpperCase() : row.word[i].toLowerCase();}
