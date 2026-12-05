@@ -506,6 +506,7 @@ let confirmdefinitionoverride = false;
 let editingdefinition = false;
 let customdictionary = {};
 let showaddword = false;
+let learnword = "";
 let addwordfromdictionary = false;
 let pendinggameover = false;
 let pendingcustomword = "";
@@ -603,22 +604,11 @@ html += `<div class="dictionaryword">
 document.getElementById("dictionaryList").innerHTML = html;
 toggleDictionary();}
 
-function selectLearnWord(){
-    const words = Object.keys(definitions);
+function selectLearnWord(){const words = Object.keys(definitions);
+do {learnword = words[Math.floor(Math.random() * words.length)];}
+while(learnword === answer);}
 
-    console.log("definitions count:", words.length);
-
-    do {
-        board.learnword = words[Math.floor(Math.random() * words.length)];
-    }
-    while(board.learnword === answer);
-
-    console.log("selected word:", board.learnword);
-}
-
-function showLearnWord(){
-    console.log("learnword =", board.learnword);
-}
+function showLearnWord(){showDefinition(learnword);}
 
 // ------------------------ CUSTOM DICTIONARY -----------------------------------------------------
 function saveCustomDictionary(){updateCustomDictionary();}
@@ -808,9 +798,7 @@ const popup=document.getElementById("scorePopup");
 popup.style.display=popup.style.display==="flex"?"none":"flex";}
 
 function showDefinition(word){playClickSound();
-console.log("word:", word);
 const entry = customdictionary[word.toLowerCase()] || definitions[word.toLowerCase()];
-console.log("entry:", entry);
 const definitionlink = document.getElementById("definitionLink");
 
 document.getElementById("definitionWord").textContent = word.toUpperCase();
@@ -1390,10 +1378,10 @@ title.classList.add("titleReset");}
 firstload = false;
 
 answer = dictionary[Math.floor(Math.random() * dictionary.length)];
+selectLearnWord();
 resetScore();
 grayletteruses = {};
 board = [];
-selectLearnWord();
 keyboard = {};
 usedWords = [];
 invalidWords = 0;
