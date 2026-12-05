@@ -884,7 +884,10 @@ document.getElementById("cheatButton").style.display = promode ? "none" : "";
 document.getElementById("undoButton").style.display = promode ? "none" : "";
 document.getElementById("hintButton").style.display = promode ? "none" : "";
 document.getElementById("lookupButton").style.display = promode ? "none" : "";
-document.getElementById("controls").querySelector("button:nth-of-type(2)").style.display = promode ? "none" : "";}
+
+if(promode){await loadDictionary("SOWPODS5.txt");
+document.getElementById("dictionarySelect").value = "SOWPODS5.txt";
+newGame();}}
 
 
 // ------------------------ SCORING ---------------------------------------------------------------
