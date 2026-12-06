@@ -1650,7 +1650,9 @@ loadProfile();
 newGame();
 updateProfileButton();
 document.getElementById("profilePanel").style.display = profileEnabled ? "block" : "none";
-updateProfileWords();}
+updateProfileWords();
+console.log(Object.keys(definitions).length);
+console.log(dictionary.length);}
 
 
 updatescale();
