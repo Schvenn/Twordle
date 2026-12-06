@@ -1560,7 +1560,9 @@ message.className = type;}
 
 
 // ------------------------ AUDIO -----------------------------------------------------------------
-function beep(freq,duration,type="sine",volume=0.1){if(audiocontext.state === "suspended"){audiocontext.resume();}
+function beep(freq,duration,type="sine",volume=0.1){if(!soundenabled){return;}
+
+if(audiocontext.state === "suspended"){audiocontext.resume();}
 const osc = audiocontext.createOscillator();
 const gain = audiocontext.createGain();
 osc.type = type;
@@ -1574,7 +1576,8 @@ osc.stop(audiocontext.currentTime + duration);
 osc.onended = ()=>{osc.disconnect();
 gain.disconnect();};}
 
-function playLoseSound(){const ctx = new AudioContext();
+function playLoseSound(){if(!soundenabled){return;}
+const ctx = new AudioContext();
 const osc = ctx.createOscillator();
 const gain = ctx.createGain();
 osc.type = "sawtooth";
@@ -1587,7 +1590,8 @@ gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.75);
 osc.start();
 osc.stop(ctx.currentTime + 0.75);}
 
-function playClickSound(){beep(1200,0.01,"triangle");}
+function playClickSound(){if(!soundenabled){return;}
+beep(1200,0.01,"triangle");}
 
 // ------------------------ EVENT LISTENERS -------------------------------------------------------
 document.getElementById("guess").addEventListener("keydown",e=>{const input = e.target;
