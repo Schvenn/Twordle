@@ -497,7 +497,12 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div class="sectionTitle" onclick="toggleSection(this,'dictionarySection')">► DICTIONARIES</div>
 <div id="dictionarySection" class="collapsed">
 <div><button id="editCustomDictionary" onclick="modifyCustomDictionary()">My Dictionary</button></div>
-<div><select id="dictionarySelect" onchange="confirmDictionaryChange()"><option value="Twordle.txt" selected>Standard Dictionary</option><option value="Basic.txt">Basic Dictionary</option><option value="SOWPODS5.txt">SOWPODS Extreme</option></select></div>
+<div><select id="dictionarySelect" onchange="confirmDictionaryChange()">
+<option value="1">Basic Dictionary</option>
+<option value="2">Standard Dictionary</option>
+<option value="3">SOWPODS Extreme</option>
+<option value="4">Obscuria</option>
+</select></div>
 <div><button onclick="viewDictionary()">Browse Dictionary</button></div>
 </div>
 </div>
@@ -547,7 +552,7 @@ WORDLE&trade; is a trademark of The New York Times Company.</td></tr></table>
 let firstload = true;
 let dictionary = [];
 let pendingDictionary = null;
-let currentDictionary = "Twordle.txt";
+let currentDictionary = 2;
 let definitions = {};
 let confirmdefinitionoverride = false;
 let editingdefinition = false;
@@ -605,18 +610,20 @@ document.getElementById("layout").style.transformOrigin = "top center";}
 
 
 // ------------------------ DICTIONARY ------------------------------------------------------------
-async function loadDictionary(file){const response = await fetch(file);
-if(!response.ok){throw new Error(`Unable to load dictionary: ${file}`);}
-const text = await response.text();
-dictionary = text.split(/\r?\n/).map(word => word.trim().toLowerCase()).filter(word => /^[a-z]{5}$/.test(word));
-currentDictionary = file;}
+function buildDictionary(level){const words = [];
 
-async function changeDictionary(){const file = pendingDictionary;
-localStorage.setItem("twordleDictionary",file);
-await loadDictionary(file);
+for(const [word,data] of Object.entries(definitions)){const commonality = data.commonality || 3;
+
+if(level === 4){if(commonality === 3){words.push(word);}}
+else{if(commonality <= level){words.push(word);}}}
+return words;}
+
+function changeDictionary(){currentDictionary = Number(pendingDictionary);
+localStorage.setItem("twordleDictionary", currentDictionary);
+dictionary = buildDictionary(currentDictionary);
 newGame();
-const names = {"Twordle.txt":"Standard", "Basic.txt":"Basic", "SOWPODS5.txt":"SOWPODS Extreme"};
-setMessage(`${names[file] || "Custom"} dictionary loaded (${dictionary.length.toLocaleString()} words).`, "notice");
+const names = {1:"Basic", 2:"Standard", 3:"SOWPODS Extreme", 4:"Obscuria"};
+setMessage(`${names[currentDictionary]} dictionary loaded (${dictionary.length.toLocaleString()} words).`, "notice");
 pendingDictionary = null;
 toggleDictionaryPopup();}
 
@@ -627,7 +634,7 @@ catch(e){console.error("Failed to load definitions.",e);definitions = {};}}
 function toggleDictionaryPopup(){const popup = document.getElementById("dictionaryPopup");
 popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
-function confirmDictionaryChange(){const selected = document.getElementById("dictionarySelect").value;
+function confirmDictionaryChange(){const selected = Number(document.getElementById("dictionarySelect").value);
 
 if(selected === currentDictionary){return;}
 pendingDictionary = selected;
@@ -652,8 +659,10 @@ html += `<div class="dictionaryword">
 document.getElementById("dictionaryList").innerHTML = html;
 toggleDictionary();}
 
-function selectLearnWord(){const words = Object.keys(definitions);
-do {learnword = words[Math.floor(Math.random() * words.length)];}
+function selectLearnWord(){if(dictionary.length <= 1){learnword = "";
+return;}
+
+do{learnword = dictionary[Math.floor(Math.random() * dictionary.length)];}
 while(learnword === answer);}
 
 function showLearnWord(){showDefinition(learnword);}
@@ -728,10 +737,7 @@ if(!word){word = document.getElementById("customWordText").value.trim().toLowerC
 function setCustomWordError(message){document.getElementById("customWordHelp").textContent = message;}
 
 if(!/^[a-z]{5}$/.test(word)){setCustomWordError("Enter a valid five-letter word.");
-return;}
-
-const entry = getWordEntry(word);
-const hasdefinition = !!entry?.definition;}
+return;}}
 
 const type = document.getElementById("customWordType").value;
 const definition = document.getElementById("customWordDefinition").value.trim();
@@ -743,11 +749,11 @@ return;}
 const entry = getWordEntry(word);
 const hasdefinition = !!entry?.definition;
 
-if(dictionary.includes(word) && hasdefinition && !confirmdefinitionoverride){confirmdefinitionoverride = true;
+if(definitions[word] && hasdefinition && !confirmdefinitionoverride){confirmdefinitionoverride = true;
 document.getElementById("customWordHelp").innerHTML = `${word.toUpperCase()} already exists.<br><br>Click Add Word again to replace the existing definition.`;
 return;}
 
-customdictionary[word] = {type:type, definition:definition, notfound:false, example:example};
+customdictionary[word] = {type:type, definition:definition, example:example, commonality:2};
 updateCustomDictionary();
 confirmdefinitionoverride = false;
 
@@ -763,8 +769,7 @@ showaddword = false;
 pendingcustomword = "";
 hideAddWordPopup();
 
-setMessage(dictionary.includes(word) ? `${word.toUpperCase()} definition saved.` : `${word.toUpperCase()} added to your custom dictionary.`,
-"notice");
+setMessage(definitions[word] ? `${word.toUpperCase()} definition saved.`: `${word.toUpperCase()} added to your custom dictionary.`, "notice");
 
 if(addwordfromdictionary){addwordfromdictionary = false;
 modifyCustomDictionary();}
@@ -883,7 +888,7 @@ popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
 
 // ------------------------ PRO MODE --------------------------------------------------------------
-async function togglePro(){promode = document.getElementById("proMode").checked;
+function togglePro(){promode = document.getElementById("proMode").checked;
 document.getElementById("currentWord").style.display = promode ? "none" : "";
 document.getElementById("cheatButton").style.display = promode ? "none" : "";
 document.getElementById("undoButton").style.display = promode ? "none" : "";
@@ -891,8 +896,9 @@ document.getElementById("hintButton").style.display = promode ? "none" : "";
 document.getElementById("lookupButton").style.display = promode ? "none" : "";
 document.getElementById("dictionarySection").style.display = promode ? "none" : "";
 
-if(promode){await loadDictionary("SOWPODS5.txt");
-document.getElementById("dictionarySelect").value = "SOWPODS5.txt";
+if(promode){currentDictionary = 3;
+dictionary = buildDictionary(3);
+document.getElementById("dictionarySelect").value = "3";
 newGame();}}
 
 
@@ -1391,7 +1397,7 @@ const percent = before ? Math.round(reduction / before * 100) : 0;
 setMessage(`${guess.toUpperCase()} is expected to reduce ${before} possibilites to about ${averageRemaining} (↓${percent}%).`,"message");}
 
 function isValidWord(word){word = word.toLowerCase();
-return dictionary.includes(word) || customdictionary[word] || definitions[word]?.definition;}
+return !!(customdictionary[word] || definitions[word]);}
 
 function wordMatchesBoard(word){for(const row of board){const test = scoreGuess(row.word.toLowerCase(), word);
 for(let i=0;i<5;i++){if(test[i] !== row.colors[i]){return false;}}}
@@ -1627,11 +1633,12 @@ const match = text.match(/cacheName\s*=\s*"twordle-v([^"]+)"/i);
 if(match){document.getElementById("versionLabel").textContent = `v${match[1]}`;}}
 catch(e){}}
 
-async function initialize(){const savedDictionary = localStorage.getItem("twordleDictionary") || "Twordle.txt";
+async function initialize(){const savedDictionary = localStorage.getItem("twordleDictionary") || "2";
 document.getElementById("dictionarySelect").value = savedDictionary;
-await loadDictionary(savedDictionary);
 await loadVersion();
 await loadDefinitions();
+currentDictionary = Number(localStorage.getItem("twordleDictionary") || 2);
+dictionary = buildDictionary(currentDictionary);
 
 loadStats();
 loadScores();
