@@ -619,13 +619,13 @@ else{if(commonality <= level){words.push(word);}}}
 return words;}
 
 function changeDictionary(){currentDictionary = Number(pendingDictionary);
+document.getElementById("dictionaryPopup").style.display = "none";
 localStorage.setItem("twordleDictionary", currentDictionary);
 dictionary = buildDictionary(currentDictionary);
 newGame();
-const names = {1:"Basic", 2:"Standard", 3:"SOWPODS Extreme", 4:"Obscuria"};
+const names = {1:"Basic", 2:"Standard", 3:"SOWPODS Extreme", 4:"Obscuria Insane!"};
 setMessage(`${names[currentDictionary]} dictionary loaded (${dictionary.length.toLocaleString()} words).`, "notice");
-pendingDictionary = null;
-toggleDictionaryPopup();}
+pendingDictionary = null;}
 
 async function loadDefinitions(){try{const response = await fetch("Definitions.json");
 definitions = await response.json();}
