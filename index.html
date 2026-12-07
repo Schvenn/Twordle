@@ -883,7 +883,7 @@ function toggleDefinition(){playClickSound();
 const popup = document.getElementById("definitionPopup");
 popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
-function definitionLink(word){return ` <span class="definitionLink" onclick="showDefinition('${word}')"> 📖</span>`;}
+function definitionLink(word){return ` <span class="definitionLink" onclick="showDefinition('${word}')"> 📖📘📚📓</span>`;}
 
 function toggleShare(){const popup = document.getElementById("sharePopup");
 popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
@@ -1332,7 +1332,7 @@ gameswon++;
 saveScores();
 
 sharetext = buildShareText(finalscore);
-setMessage(`Solved! You earned ${finalscore} points!<br><span class="definitionLink" onclick="showDefinition('${answer}')">Lookup 📖</span> <span class="definitionLink" onclick="showShare()"> Share 📤</span>`, "solved");
+setMessage(`Solved! You earned ${finalscore} points!<br><span class="definitionLink" onclick="showDefinition('${answer}')">Lookup 📖📘📚📓</span> <span class="definitionLink" onclick="showShare()"> Share 📤</span>`, "solved");
 
 document.getElementById("playagain").style.display = "inline-block";
 
