@@ -996,7 +996,9 @@ highscore = Number(data.highscore) || 0;}catch(e){}}}
 
 
 // ------------------------ CHEAT -----------------------------------------------------------------
-function toggleCheat(){if(!cheatEnabled){previousProfileEnabled = profileEnabled;
+function toggleCheat(){if(gameover){return;}
+
+if(!cheatEnabled){previousProfileEnabled = profileEnabled;
 cheatEnabled = true;
 
 if(profileEnabled){profileEnabled = false;
