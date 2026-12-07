@@ -1669,7 +1669,7 @@ const match = text.match(/cacheName\s*=\s*"twordle-v([^"]+)"/i);
 if(match){document.getElementById("versionLabel").textContent = `v${match[1]}`;}}
 catch(e){}}
 
-async function initialize(){const savedDictionary = localStorage.getItem("twordleDictionary") || "2";
+async function initialize(){const savedDictionary = localStorage.getItem("twordleDictionary") || "1";
 document.getElementById("dictionarySelect").value = savedDictionary;
 await loadVersion();
 await loadDefinitions();
