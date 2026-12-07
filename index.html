@@ -512,7 +512,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div id="message"></div>
 <div id="board"></div>
 
-<div id="controls"><input id="guess" maxlength="5" autocomplete="off"> <button onclick="submitGuess()">Guess</button> <button id="lookupButton" onclick="lookupThisWord()">Lookup</button></div>
+<div id="controls"><input id="guess" maxlength="5" autocomplete="off"> <button onclick="submitGuess()">Guess</button> <button id="lookupButton" onclick="lookupThisWord()">Lookup</button>  <button id="concedeButton" onclick="concede()">Concede</button></div>
 <div id="secondaryButtons"><button id="hintButton" onclick="giveHint()">Hint</button><button id="evaluateButton" onclick="evaluateGuess()">Evaluate</button><button id="cheatButton" onclick="toggleCheat()">🔴 Cheat</button><button id="undoButton" onclick="undo()">Undo</button></div>
 <div id="keyboard"></div>
 
@@ -1433,6 +1433,28 @@ updateStats();
 updateProfile("loss");
 document.getElementById("playagain").style.display = "inline-block";
 return;}
+
+function concede(){if(gameover){return;}
+finalizeScore();
+gameover = true;
+losses++;
+updateProfile("loss");
+updateStats();
+
+document.getElementById("playagain").style.display = "inline-block";
+
+setMessage(`Conceded. Answer: ${answer.toUpperCase()}${definitionLink(answer)}`,"error");
+
+const colors = ["green","green","green","green","green"];
+board.push({word:answer.toUpperCase(), colors:colors, revealed:[true,true,true,true,true]});
+renderBoard();
+
+cheatEnabled = true;
+document.getElementById("cheatPanel").style.display = "block";
+updateCheatButton();
+updatePossibleWords();
+
+playLoseSound();}
 
 function buildShareText(finalscore){let text = `TWORDLE\n${finalscore} points${promode ? "\nPRO MODE" : ""}\n\n`;;
 for(const row of board){for(let i = 0;i < 5;i++){text += row.colors[i] === "green" ? "🟢" : row.colors[i] === "yellow" ? "🟡" : "🔴";}
