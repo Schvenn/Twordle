@@ -268,7 +268,8 @@ Solve the word for 50 points.</p>
 
 <p><b>⭐ Word Bonuses:</b><br>
 <ul><li>Gain 5 points for solving a word that contains at least one rare letter: J, Q, V, X, or Z.</li>
-<li>Gain 5 points for solving a word that has at least 4 vowels, or has no vowels: A, E, I, O, U, or Y.</li></ul></p>
+<li>Gain 10 points for solving a word that has 3 consecutive vowels (A, E, I, O, U, or Y).</li></ul>
+<li>Gain 20 points for solving a word that has 4 consecutive vowels or consonants.</li></ul></p>
 
 <p><b>📈 Progress:</b><br>
 While working towards the solution, the score will update:<br>
@@ -945,8 +946,11 @@ function getSolveBonus(turn){return Math.max(0,(6 - turn) * 10);}
 
 function hasRareLetter(word){return /[VXZJQ]/i.test(word);}
 
-function qualifiesVowelBonus(word){const vowels = (word.match(/[AEIOUY]/gi) || []).length;
-return vowels >= 4 || vowels === 0;}
+function getPatternBonus(word){const pattern = word.toUpperCase().replace(/[AEIOUY]/g,"V").replace(/[^V]/g,"C");
+
+if(/VVVV|CCCC/.test(pattern)){return 20;}
+if(/VVV/.test(pattern)){return 10;}
+return 0;}
 
 function applyGrayPenalties(guess,colors){const grayletters = [...new Set(guess.split("").filter((letter,i) => colors[i] === "gray"))];
 
@@ -968,7 +972,7 @@ function finalizeScore(){updateScoreBoard(Math.max(0, calculateProgressScore()))
 function calculateFinalScore(answer, turnSolved){let finalscore = 50;
 finalscore += getSolveBonus(turnSolved);
 if(hasRareLetter(answer)){finalscore += 5;}
-if(qualifiesVowelBonus(answer)){finalscore += 5;}
+finalscore += getPatternBonus(answer);
 finalscore -= penaltyscore;
 finalscore = Math.max(0,finalscore);
 score = finalscore;
