@@ -576,7 +576,7 @@ let invalidWords = 0;
 let evaluateEnabled = true;
 let cheatEnabled = false;
 let profileEnabled = true;
-let previousProfilestate = true;
+let previousProfileEnabled = true;
 let lastCheatTurn = -1;
 let wins = 0;
 let losses = 0;
@@ -1465,10 +1465,12 @@ gameover = false;
 hintedPositions = [];
 lastCheatTurn = -1;
 
-document.getElementById("cheatPanel").style.display = "none";
 cheatEnabled = false;
+document.getElementById("cheatPanel").style.display = "none";
 updateCheatButton();
 
+profileEnabled = previousProfileEnabled;
+document.getElementById("profilePanel").style.display = profileEnabled ? "block" : "none";
 updateProfileButton();
 
 document.getElementById("playagain").style.display = "none";
@@ -1641,6 +1643,7 @@ async function initialize(){const savedDictionary = localStorage.getItem("twordl
 document.getElementById("dictionarySelect").value = savedDictionary;
 await loadVersion();
 await loadDefinitions();
+if(promode){currentDictionary = 3;}
 currentDictionary = Number(localStorage.getItem("twordleDictionary") || 2);
 dictionary = buildDictionary(currentDictionary);
 
