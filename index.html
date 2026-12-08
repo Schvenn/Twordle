@@ -555,6 +555,7 @@ let firstload = true;
 let dictionary = [];
 let pendingDictionary = null;
 let currentDictionary = 2;
+let currentDictionaryLetter = "";
 let definitions = {};
 let confirmdefinitionoverride = false;
 let editingdefinition = false;
@@ -648,18 +649,23 @@ toggleDictionaryPopup();}
 function toggleDictionary(){const popup = document.getElementById("viewDictionaryPopup");
 popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
-function viewDictionary(){let html = "";
-const words = [...dictionary].sort();
-document.getElementById("dictionaryCount").textContent = `(${words.length.toLocaleString()} ${words.length === 1 ? "word" : "words"})`;
+function viewDictionary(letter = ""){let html = "";
+const words = [...dictionary].sort().filter(word => !letter || word[0].toUpperCase() === letter);
+document.getElementById("dictionaryCount").textContent = `${letter || "ALL"} (${words.length.toLocaleString()} ${words.length === 1 ? "word" : "words"})`;
 
-for(const word of words){const entry = getWordEntry(word) || {};
-html += `<div class="dictionaryword">
-<div class="dictionarywordname">${word.toUpperCase()}</div>
-<div class="dictionarywordtype">${entry.type || ""}</div>
-<div>${entry.definition || ""}${entry.example ? `<hr>${entry.example}` : ""}</div></div>`;}
+if(!letter){html += `<div id="dictionaryLetters">`;
 
+for(let c = 65;c <= 90;c++){const l = String.fromCharCode(c);
+html += `<span class="browseLetter" onclick="viewDictionary('${l}')">${l}</span>`;}
+html += `<span class="browseLetter" onclick="viewDictionary('ALL')">ALL</span>`;
+html += `</div>`;}
+else{html += `<div style="text-align:center;margin-bottom:15px;"> <button onclick="viewDictionary()">◄ Letters</button></div>`;
+
+for(const word of (letter === "ALL" ? [...dictionary].sort() : words)){const entry = getWordEntry(word) || {};
+html += `<div class="dictionaryword"><div class="dictionarywordname">${word.toUpperCase()}</div><div class="dictionarywordtype">${entry.type || ""}</div><div>${entry.definition || ""}${entry.example ? `<hr>${entry.example}` : ""}</div></div>`;}}
 document.getElementById("dictionaryList").innerHTML = html;
-toggleDictionary();}
+
+if(document.getElementById("viewDictionaryPopup").style.display !== "flex"){toggleDictionary();}}
 
 function selectLearnWord(){if(dictionary.length <= 1){learnword = "";
 return;}
