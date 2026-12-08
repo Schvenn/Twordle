@@ -655,7 +655,7 @@ popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
 function viewDictionary(letter = ""){let html = "";
 let navigation = "";
-const words = [...dictionary].sort().filter(word => !letter || word[0].toUpperCase() === letter);
+const words = [...dictionary].sort().filter(word => !letter || letter === "ALL" || word[0].toUpperCase() === letter);
 document.getElementById("dictionaryCount").textContent = `${letter || "ALL"} (${words.length.toLocaleString()} ${words.length === 1 ? "word" : "words"})`;
 
 if(!letter){navigation += `<div id="dictionaryLetters">`;
