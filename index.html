@@ -660,7 +660,7 @@ if(!letter){html += `<div id="dictionaryLetters">`;
 
 for(let c = 65;c <= 90;c++){const l = String.fromCharCode(c);
 html += `<span class="browseLetter" onclick="viewDictionary('${l}')">${l}</span> `;
-if(c === 73 || c === 82){html += "<br><br>";}}
+if(c === 73 || c === 82){html += "<br>";}}
 html += `<span class="browseLetter" onclick="viewDictionary('ALL')"> ALL</span>`;
 html += `</div>`;}
 else{html += `<div style="text-align:center;margin-bottom:15px;"> <button onclick="viewDictionary()">◄ Letters</button></div>`;
