@@ -603,6 +603,8 @@ let gameswon = 0;
 let totalscore = 0;
 let highscore = 0;
 let promode = false;
+const types = ["noun", "verb", "adjective", "interjection", "adverb", "plural", "preposition", "pronoun", "participle", "conjunction"];
+const typeids = {noun:0, verb:1, adjective:2, interjection:3, adverb:4, plural:5, preposition:6, pronoun:7, participle:8, conjunction:9};
 const audiocontext = new (window.AudioContext || window.webkitAudioContext)();
 const ismobile = navigator.maxTouchPoints > 0;
 
@@ -619,7 +621,7 @@ document.getElementById("layout").style.transformOrigin = "top center";}
 // ------------------------ DICTIONARY ------------------------------------------------------------
 function buildDictionary(level){const words = [];
 
-for(const [word,data] of Object.entries(definitions)){const commonality = data.commonality || 3;
+for(const [word,data] of Object.entries(definitions)){const commonality = data[3] || 3;
 
 if(level === 4){if(commonality === 3){words.push(word);}}
 else{if(commonality <= level){words.push(word);}}}
@@ -667,8 +669,10 @@ if(c === 74 || c === 84){navigation += "<br>";}}
 navigation += `&nbsp;&nbsp;&nbsp;<span class="browseLetter" onclick="viewDictionary('ALL')">ALL</span></div>`;}
 else{navigation = `<div style="text-align:center;margin-bottom:15px;"><button onclick="viewDictionary()">◄ Letters</button></div>`;
 
-for(const word of (letter === "ALL" ? [...dictionary].sort() : words)){const entry = getWordEntry(word) || {};
-html += `<div class="dictionaryword"><div class="dictionarywordname">${word.toUpperCase()}</div><div class="dictionarywordtype">${entry.type || ""}</div><div>${entry.definition || ""}${entry.example ? `<hr>${entry.example}` : ""}</div></div>`;}}
+for(const word of (letter === "ALL" ? [...dictionary].sort() : words)){const entry = getWordEntry(word) || [];
+html += `<div class="dictionaryword"><div class="dictionarywordname">${word.toUpperCase()}</div>
+<div class="dictionarywordtype">${types[entry[0]] || ""}</div>
+<div>${entry[1] || ""}${entry[2] ? `<hr>${entry[2]}` : ""}</div></div>`;}}
 document.getElementById("dictionaryNavigation").innerHTML = navigation;
 document.getElementById("dictionaryList").innerHTML = html;
 
@@ -713,9 +717,9 @@ catch(e){}}
 
 function showAddWordPopup(word, editmode = false){pendingcustomword = (word || "").toLowerCase();
 const entry = editmode ? getWordEntry(pendingcustomword) : null;
-document.getElementById("customWordType").value = entry?.type || "noun";
-document.getElementById("customWordDefinition").value = entry?.definition || "";
-document.getElementById("customWordExample").value = entry?.example || "";
+document.getElementById("customWordType").value = entry ? types[entry[0]] : "noun";
+document.getElementById("customWordDefinition").value = entry ? entry[1] : "";
+document.getElementById("customWordExample").value = entry ? entry[2] : "";
 document.querySelector("#addWordPopup button").textContent = entry ? "Save Changes" : "Add Word";
 const help = document.getElementById("customWordHelp");
 help.innerHTML = '<a id="customWordLookup" href="https://www.thefreedictionary.com" target="_blank" rel="noopener noreferrer">Look up definition ↗</a>';
@@ -743,8 +747,7 @@ confirmdefinitionoverride = false;
 addwordfromdictionary = false;
 if(pendinggameover) {loseGameInvalidWords();}}
 
-function getWordEntry(word){word = word.toLowerCase();
-return customdictionary[word] || definitions[word];}
+function getWordEntry(word){return customdictionary[word.toLowerCase()] || definitions[word.toLowerCase()];}
 
 function addCustomWord(){let word = pendingcustomword;
 if(!word){word = document.getElementById("customWordText").value.trim().toLowerCase();
@@ -762,13 +765,13 @@ if(!definition){document.getElementById("customWordHelp").innerHTML = `A definit
 return;}
 
 const entry = getWordEntry(word);
-const hasdefinition = !!entry?.definition;
+const hasdefinition = !!entry?.[1];
 
 if(definitions[word] && hasdefinition && !confirmdefinitionoverride){confirmdefinitionoverride = true;
 document.getElementById("customWordHelp").innerHTML = `${word.toUpperCase()} already exists.<br><br>Click Add Word again to replace the existing definition.`;
 return;}
 
-customdictionary[word] = {type:type, definition:definition, example:example, commonality:2};
+customdictionary[word] = [typeids[type], definition, example, 2];
 updateCustomDictionary();
 confirmdefinitionoverride = false;
 
@@ -808,8 +811,8 @@ if(words.length === 0){html = "<center>No custom words found.</center><hr><br>";
 else{for(const word of words){const entry = customdictionary[word];
 html += `<div class="customdictionaryword">
 <div class="customdictionarywordname">${word.toUpperCase()}</div>
-<div class="customdictionarywordtype">${entry.type}</div>
-<div>${entry.definition || ""}${entry.example ? `<hr>${entry.example}` : ""}</div>
+<div class="customdictionarywordtype">${types[entry[0]]}</div>
+<div>${entry[1] || ""}${entry[2] ? `<hr>${entry[2]}` : ""}</div>
 <div style="text-align:center;"><span class="profileword" onclick="addwordfromdictionary=true;confirmdefinitionoverride=true;toggleCustomDictionary();showAddWordPopup('${word}',true)">✏️</span>
 <span class="deletecustomword" onclick="deleteCustomWord('${word}')">❌</span></div></div>`;}
 html += `<br>`;}
@@ -872,7 +875,7 @@ const popup=document.getElementById("scorePopup");
 popup.style.display=popup.style.display==="flex"?"none":"flex";}
 
 function showDefinition(word){playClickSound();
-const entry = customdictionary[word.toLowerCase()] || definitions[word.toLowerCase()];
+const entry = getWordEntry(word);
 const definitionlink = document.getElementById("definitionLink");
 
 document.getElementById("definitionWord").textContent = word.toUpperCase();
@@ -881,9 +884,10 @@ document.getElementById("definitionText").textContent = "";
 document.getElementById("definitionExample").textContent = "";
 definitionlink.innerHTML = "";
 
-if(entry){document.getElementById("definitionType").textContent = entry.type || "";
-document.getElementById("definitionText").innerHTML = entry.definition || "Definition unavailable.";
-document.getElementById("definitionExample").textContent = entry.example ? `Example: ${entry.example}` : "";
+if(entry){const [type,definition,example] = entry;
+document.getElementById("definitionType").textContent = types[type] || "";
+document.getElementById("definitionText").innerHTML = definition || "Definition unavailable.";
+document.getElementById("definitionExample").textContent = example ? `Example: ${example}` : "";
 definitionlink.innerHTML = `<hr><div class="definitionLookupRow"><a href="https://www.thefreedictionary.com/${word}" target="_blank" rel="noopener noreferrer">Look up ${word.toUpperCase()} ↗</a>
 <span class="modifyDefinitionLink" onclick="confirmdefinitionoverride=true;toggleDefinition();showAddWordPopup('${word.toLowerCase()}',true)">Modify Definition ✏️</span></div>`;}
 else{document.getElementById("definitionText").innerHTML = `Definition unavailable.<br><br>
