@@ -1020,12 +1020,7 @@ highscore = Number(data.highscore) || 0;}catch(e){}}}
 // ------------------------ CHEAT -----------------------------------------------------------------
 function toggleCheat(){if(gameover){return;}
 
-if(!cheatEnabled){
-    console.log("CHEAT ON");
-    console.log("profileEnabled before =", profileEnabled);
-    previousProfileEnabled = profileEnabled;
-    console.log("previousProfileEnabled set to =", previousProfileEnabled);
-	
+if(!cheatEnabled){previousProfileEnabled = profileEnabled;
 cheatEnabled = true;
 
 if(profileEnabled){profileEnabled = false;
@@ -1341,16 +1336,9 @@ revealRow(board.length - 1);
 updatePossibleWords();
 updateStats();
 
-	console.log("SUBMIT GUESS");
-	console.log("previousProfileEnabled =", previousProfileEnabled);
-	console.log("profileEnabled before restore =", profileEnabled);
-
 document.getElementById("cheatPanel").style.display = "none";
 cheatEnabled = false;
 profileEnabled = previousProfileEnabled;
-
-	console.log("profileEnabled after restore =", profileEnabled);
-
 document.getElementById("profilePanel").style.display = profileEnabled ? "block" : "none";
 updateProfileButton();
 updateCheatButton();
@@ -1514,9 +1502,6 @@ void title.offsetWidth;
 title.classList.add("titleReset");}
 firstload = false;
 
-
-console.log("Dictionary words:", dictionary.length);
-console.log("First word:", dictionary[0]);
 answer = dictionary[Math.floor(Math.random() * dictionary.length)];
 selectLearnWord();
 resetScore();
