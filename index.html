@@ -1338,6 +1338,9 @@ updateStats();
 
 document.getElementById("cheatPanel").style.display = "none";
 cheatEnabled = false;
+profileEnabled = previousProfileEnabled;
+document.getElementById("profilePanel").style.display = profileEnabled ? "block" : "none";
+updateProfileButton();
 updateCheatButton();
 
 document.getElementById("guess").value = "";
@@ -1499,6 +1502,9 @@ void title.offsetWidth;
 title.classList.add("titleReset");}
 firstload = false;
 
+
+console.log("Dictionary words:", dictionary.length);
+console.log("First word:", dictionary[0]);
 answer = dictionary[Math.floor(Math.random() * dictionary.length)];
 selectLearnWord();
 resetScore();
@@ -1516,7 +1522,7 @@ cheatEnabled = false;
 document.getElementById("cheatPanel").style.display = "none";
 updateCheatButton();
 
-profileEnabled = previousProfileEnabled;
+profileEnabled = true;
 document.getElementById("profilePanel").style.display = profileEnabled ? "block" : "none";
 updateProfileButton();
 
