@@ -1499,6 +1499,9 @@ void title.offsetWidth;
 title.classList.add("titleReset");}
 firstload = false;
 
+
+console.log("Dictionary words:", dictionary.length);
+console.log("First word:", dictionary[0]);
 answer = dictionary[Math.floor(Math.random() * dictionary.length)];
 selectLearnWord();
 resetScore();
