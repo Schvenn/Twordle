@@ -273,6 +273,11 @@ Solve the word for 50 points.</p>
 <ul><li>You get a 50 point bonus for solving the word on the first turn.</li>
 <li>That bonus decreases by 10 points each turn.</li></ul></p>
 
+<p><b>⏱️ Timer Bonus:</b><br>
+<ul><li>You get a 60 point bonus for solving the word within the first 10 seconds.</li>
+<li>That bonus decreases by 10 points every 10 seconds.</li></ul></p>
+
+
 <p><b>⭐ Word Bonuses:</b><br>
 <ul><li>Gain 5 points for solving a word that contains at least one rare letter: J, Q, V, X, or Z.</li>
 <li>Gain 10 points for solving a word that has 3 consecutive vowels (A, E, I, O, U, or Y).</li>
@@ -1384,7 +1389,7 @@ gameswon++;
 saveScores();
 
 sharetext = buildShareText(finalscore);
-setMessage(`Solved! You earned ${finalscore} points! (${result.timebonus} time bonus)<br><span class="definitionLink" onclick="showDefinition('${answer}')">Lookup 📖</span> <span class="definitionLink" onclick="showShare()"> Share 📤</span>`, "solved");
+setMessage(`Solved! You earned ${finalscore} points, including a ${result.timebonus} point time ⏱️ bonus!<br><span class="definitionLink" onclick="showDefinition('${answer}')">Lookup 📖</span> <span class="definitionLink" onclick="showShare()"> Share 📤</span>`, "solved");
 
 document.getElementById("playagain").style.display = "inline-block";
 
