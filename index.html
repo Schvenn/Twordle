@@ -932,7 +932,9 @@ newGame();}}
 // ------------------------ SCORING ---------------------------------------------------------------
 function penalty(value){return promode ? value * 2 : value;}
 
-function updateTimer(){document.getElementById("timer").textContent = timerremaining.toString().padStart(2,"0");
+function updateTimer(){const timer = document.getElementById("timer");
+timer.textContent = timerremaining.toString().padStart(2,"0");
+
 if(timerremaining <= 10){timer.style.color = "#ff4444";}
 else if(timerremaining <= 30){timer.style.color = "#ffd56f";}
 else{timer.style.color = "#7cff7c";}}
@@ -1022,7 +1024,7 @@ finalscore -= penaltyscore;
 finalscore = Math.max(0,finalscore);
 score = finalscore;
 updateScoreBoard(score);
-return finalscore;}
+return {score:finalscore, timebonus:timebonus};}
 
 function saveScores(){const scores = JSON.stringify({gameswon:gameswon,
 totalscore:totalscore,
@@ -1382,7 +1384,7 @@ gameswon++;
 saveScores();
 
 sharetext = buildShareText(finalscore);
-setMessage(`Solved! You earned ${finalscore} points!<br><span class="definitionLink" onclick="showDefinition('${answer}')">Lookup 📖</span> <span class="definitionLink" onclick="showShare()"> Share 📤</span>`, "solved");
+setMessage(`Solved! You earned ${finalscore} points! (${result.timebonus} time bonus)<br><span class="definitionLink" onclick="showDefinition('${answer}')">Lookup 📖</span> <span class="definitionLink" onclick="showShare()"> Share 📤</span>`, "solved");
 
 document.getElementById("playagain").style.display = "inline-block";
 
