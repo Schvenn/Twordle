@@ -941,6 +941,10 @@ function penalty(value){return promode ? value * 2 : value;}
 function updateTimer(){const timer = document.getElementById("timer");
 timer.textContent = timerremaining.toString().padStart(2,"0");
 
+if(gameover){timer.style.color = "#7cff7c";
+timer.textContent = `+${getTimeBonus()}!`;
+return;}
+
 if(timerremaining <= 10){timer.style.color = "#ff4444";}
 else if(timerremaining <= 30){timer.style.color = "#ffd56f";}
 else{timer.style.color = "#7cff7c";}}
@@ -1385,12 +1389,13 @@ const finalscore = result.score;
 
 totalscore += finalscore;
 clearInterval(timerinterval);
+updateTimer();
 if(finalscore > highscore){highscore = finalscore;}
 gameswon++;
 saveScores();
 
 sharetext = buildShareText(finalscore);
-setMessage(`Solved! You earned ${finalscore} points.<br><span class="definitionLink" onclick="showDefinition('${answer}')">Lookup 📖</span> <span class="definitionLink" onclick="showShare()"> Share 📤</span>`, "solved");
+setMessage(`Solved for 🏆 ${finalscore} points!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Share</span></small>`, "solved");
 
 document.getElementById("playagain").style.display = "inline-block";
 
