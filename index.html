@@ -1390,7 +1390,7 @@ gameswon++;
 saveScores();
 
 sharetext = buildShareText(finalscore);
-setMessage(`Solved! You earned ${finalscore} points, including a ${result.timebonus} point time ⏱️ bonus!<br><span class="definitionLink" onclick="showDefinition('${answer}')">Lookup 📖</span> <span class="definitionLink" onclick="showShare()"> Share 📤</span>`, "solved");
+setMessage(`Solved! You earned ${finalscore} points.<br><span class="definitionLink" onclick="showDefinition('${answer}')">Lookup 📖</span> <span class="definitionLink" onclick="showShare()"> Share 📤</span>`, "solved");
 
 document.getElementById("playagain").style.display = "inline-block";
 
