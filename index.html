@@ -91,6 +91,7 @@ th{background:#227; font-weight:bold;}
 .modifyDefinitionLink:hover{text-decoration:underline;}
 .definitionLink{margin-bottom:3px; cursor:pointer; text-decoration:none;}
 
+.staticTitle{font-size:11px; font-weight:700; letter-spacing:1.5px; color:#999; margin:18px 0 8px 0}
 .sectionTitle{font-size:11px; font-weight:700; letter-spacing:1.5px; color:#999; margin:18px 0 8px 0; cursor:pointer;}
 .collapsed{display:none;}
 #scoreBoard{font-size:58px; font-weight:700;  line-height:0.8; color:#7cff7c; font-weight:bold;}
@@ -107,6 +108,8 @@ input:checked + .slider:before{transform:translateX(10px);}
 
 #statsPanel{text-align:left; line-height:1.4;}
 #statsPanel button, #statsPanel select, #statsPanel input{margin-top:4px; margin-bottom:4px;}
+
+#timer{font-size:58px;font-weight:700;line-height:0.8;color:#7cff7c;}
 
 .recordRow{display:flex; gap:8px; margin:5px 0;}
 .statBox{text-align:center; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,.08);}
@@ -432,11 +435,14 @@ So, keep penalties in mind if you want to keep your average score up, because th
 </label>
 </div>
 
-<div class="sectionTitle">SCORE:</div>
+<div class="staticTitle">TIMER BONUS:</div>
+<div id="timer">00</div>
+
+<div class="staticTitle">SCORE:</div>
 <div id="scoreBoard">000</div>
 <div id="newGame" onclick="newGame()">New Game</div>
 
-<div class="sectionTitle">CURRENT WORD:</div>
+<div class="staticTitle">CURRENT WORD:</div>
 <div><span id="currentWord"></span></div>
 
 <div class="sectionTitle" onclick="showLearnWord()">Learn a word 🎓</div>
@@ -599,6 +605,8 @@ let penaltyscore = 0;
 let grayletteruses = {};
 let progressscore = 0;
 let positionvalues = [0,0,0,0,0];
+let timerremaining = 60;
+let timerinterval = null;
 let gameswon = 0;
 let totalscore = 0;
 let highscore = 0;
@@ -924,6 +932,23 @@ newGame();}}
 // ------------------------ SCORING ---------------------------------------------------------------
 function penalty(value){return promode ? value * 2 : value;}
 
+function updateTimer(){document.getElementById("timer").textContent = timerremaining.toString().padStart(2,"0");
+if(timerremaining <= 10){timer.style.color = "#ff4444";}
+else if(timerremaining <= 30){timer.style.color = "#ffd56f";}
+else{timer.style.color = "#7cff7c";}}
+
+function startTimer(){clearInterval(timerinterval);
+timerremaining = 60;
+updateTimer();
+timerinterval = setInterval(()=>{if(gameover){clearInterval(timerinterval);
+return;}
+
+if(timerremaining > 0){timerremaining--;
+updateTimer();}},1000);}
+
+function getTimeBonus(){if(timerremaining <= 0){return 0;}
+return Math.ceil(timerremaining / 10) * 10;}
+
 function scoreGuess(guess, answerWord){let colors = ["gray","gray","gray","gray","gray"];
 let remaining = answerWord.split("");
 
@@ -991,6 +1016,8 @@ function calculateFinalScore(answer, turnSolved){let finalscore = 50;
 finalscore += getSolveBonus(turnSolved);
 if(hasRareLetter(answer)){finalscore += 5;}
 finalscore += getPatternBonus(answer);
+const timebonus = getTimeBonus();
+finalscore += timebonus;
 finalscore -= penaltyscore;
 finalscore = Math.max(0,finalscore);
 score = finalscore;
@@ -1345,8 +1372,11 @@ updateCheatButton();
 
 document.getElementById("guess").value = "";
 
-if(guess === answer){const finalscore = calculateFinalScore(answer, board.length);
+if(guess === answer){const result = calculateFinalScore(answer, board.length);
+const finalscore = result.score;
+
 totalscore += finalscore;
+clearInterval(timerinterval);
 if(finalscore > highscore){highscore = finalscore;}
 gameswon++;
 saveScores();
@@ -1369,6 +1399,7 @@ return;}
 turn++;
 
 if(turn >= 6){finalizeScore();
+clearInterval(timerinterval);
 setMessage(`Answer: ${answer.toUpperCase()}${definitionLink(answer)}`, "error");
 
 playLoseSound();
@@ -1443,6 +1474,7 @@ renderBoard();
 if(i === 4){board.activeRow = -1;}},i * 200);}}
 
 function loseGameInvalidWords(){finalizeScore();
+clearInterval(timerinterval);
 showaddword = false;
 setMessage(`Too many invalid words. Answer: ${answer.toUpperCase()}${definitionLink(answer)}`, "error");
 document.getElementById("guess").value = "";
@@ -1457,6 +1489,7 @@ return;}
 
 function concede(){if(gameover){return;}
 finalizeScore();
+clearInterval(timerinterval);
 gameover = true;
 losses++;
 updateProfile("loss");
@@ -1514,6 +1547,7 @@ turn = 0;
 gameover = false;
 hintedPositions = [];
 lastCheatTurn = -1;
+startTimer();
 
 cheatEnabled = false;
 document.getElementById("cheatPanel").style.display = "none";
@@ -1539,6 +1573,7 @@ document.getElementById("guess").focus();
 if(firstguess){submitGuess();}
 
 updateProfileWords();
+startTimer();
 document.getElementById("possibleWords").innerHTML = "";
 beep(523,0.10,"sine", 0.02);
 setTimeout(()=>beep(784,0.15,"sine", 0.02),100);}
