@@ -1389,7 +1389,6 @@ const finalscore = result.score;
 
 totalscore += finalscore;
 clearInterval(timerinterval);
-updateTimer();
 if(finalscore > highscore){highscore = finalscore;}
 gameswon++;
 saveScores();
@@ -1400,6 +1399,7 @@ setMessage(`<div>Solved for 🏆 ${finalscore} points!<br><small><span class="de
 document.getElementById("playagain").style.display = "inline-block";
 
 gameover = true;
+updateTimer();
 wins++;
 totalWinTurns += board.length;
 updateProfile("win");
