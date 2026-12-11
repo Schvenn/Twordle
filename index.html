@@ -267,15 +267,15 @@ There is no mercy.</p>
 </div>
 <div class="popupBody">
 <p><b>🏆 Base Score:</b><br>
-Solve the word for 50 points.</p>
+Solve the word for 100 points.</p>
 
 <p><b>⚡ Solve Bonuses:</b><br>
 <ul><li>You get a 50 point bonus for solving the word on the first turn.</li>
 <li>That bonus decreases by 10 points each turn.</li></ul></p>
 
 <p><b>⏱️ Timer Bonus:</b><br>
-<ul><li>You get a 60 point bonus for solving the word within the first 10 seconds.</li>
-<li>That bonus decreases by 10 points every 10 seconds.</li></ul></p>
+<ul><li>You get a 30 point bonus for solving the word within the first 10 seconds.</li>
+<li>That bonus decreases by 5 points every 10 seconds.</li></ul></p>
 
 
 <p><b>⭐ Word Bonuses:</b><br>
@@ -959,7 +959,7 @@ if(timerremaining > 0){timerremaining--;
 updateTimer();}},1000);}
 
 function getTimeBonus(){if(timerremaining <= 0){return 0;}
-return Math.ceil(timerremaining / 10) * 10;}
+return Math.ceil(timerremaining / 10) * 5;}
 
 function scoreGuess(guess, answerWord){let colors = ["gray","gray","gray","gray","gray"];
 let remaining = answerWord.split("");
@@ -1024,7 +1024,7 @@ updateLiveScore();}
 
 function finalizeScore(){updateScoreBoard(Math.max(0, calculateProgressScore()));}
 
-function calculateFinalScore(answer, turnSolved){let finalscore = 50;
+function calculateFinalScore(answer, turnSolved){let finalscore = 100;
 finalscore += getSolveBonus(turnSolved);
 if(hasRareLetter(answer)){finalscore += 5;}
 finalscore += getPatternBonus(answer);
