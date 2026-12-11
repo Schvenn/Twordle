@@ -941,7 +941,7 @@ function penalty(value){return promode ? value * 2 : value;}
 function updateTimer(){const timer = document.getElementById("timer");
 timer.textContent = timerremaining.toString().padStart(2,"0");
 
-if(gameover and timerremaining > 0){timer.style.color = "#7cff7c";
+if(gameover && timerremaining > 0){timer.style.color = "#7cff7c";
 timer.textContent = `+${getTimeBonus()}!`;
 return;}
 
