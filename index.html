@@ -762,10 +762,9 @@ addwordfromdictionary = false;
 if(pendinggameover) {loseGameInvalidWords();}}
 
 function getWordEntry(word){word = word.toLowerCase();
-if(word === "schvn"){return [typeids.noun, "The creator of Twordle and guardian of obscure five-letter words.", "SCHVN spent far too much time adding easter eggs to a word game.", 2];}
+if(word === "schvn"){return [typeids.noun, "The creator of Twordle.", "Legend has it that Schvenn once solved a Twordle without even playing a single turn.", 2];}
 
-if(word === "twrdl"){return [typeids.noun, "The mysterious five-letter spirit from which Twordle was forged.", "Legends claim every TWRDL contains a hidden secret.",
-2];}
+if(word === "twrdl"){return [typeids.noun, "The mysterious five-letter spirit from which Twordle was forged.", "Legends claim that Schvenn was once visited by three spirits; those of Twordle PASTS, TODAY and LATER.", 2];}
 
 return customdictionary[word] || definitions[word];}
 
@@ -1371,7 +1370,7 @@ pendingcustomword = "";
 usedWords.push(guess);
 if(["schvn","twrdl"].includes(guess)){penaltyscore -= 5;
 updateLiveScore();
-setMessage(<div>`${guess.toUpperCase()} discovered!<br>⭐ Easter Egg Bonus +5</div>`, "solved");}
+setMessage(`<div>${guess.toUpperCase()} discovered!<br>⭐ Easter Egg Bonus +5 ${definitionLink(guess)}</div>`, "solved");}
 const colors = scoreGuess(guess, answer);
 addLetterProgress(colors);
 applyGrayPenalties(guess,colors);
