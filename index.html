@@ -761,7 +761,13 @@ confirmdefinitionoverride = false;
 addwordfromdictionary = false;
 if(pendinggameover) {loseGameInvalidWords();}}
 
-function getWordEntry(word){return customdictionary[word.toLowerCase()] || definitions[word.toLowerCase()];}
+function getWordEntry(word){word = word.toLowerCase();
+if(word === "schvn"){return [typeids.noun, "The creator of Twordle and guardian of obscure five-letter words.", "SCHVN spent far too much time adding easter eggs to a word game.", 2];}
+
+if(word === "twrdl"){return [typeids.noun, "The mysterious five-letter spirit from which Twordle was forged.", "Legends claim every TWRDL contains a hidden secret.",
+2];}
+
+return customdictionary[word] || definitions[word];}
 
 function addCustomWord(){let word = pendingcustomword;
 if(!word){word = document.getElementById("customWordText").value.trim().toLowerCase();
@@ -1363,6 +1369,9 @@ return;}
 showaddword = false;
 pendingcustomword = "";
 usedWords.push(guess);
+if(["schvn","twrdl"].includes(guess)){penaltyscore -= 5;
+updateLiveScore();
+setMessage(`${guess.toUpperCase()} discovered! ⭐ Easter Egg Bonus +5`, "solved");}
 const colors = scoreGuess(guess, answer);
 addLetterProgress(colors);
 applyGrayPenalties(guess,colors);
@@ -1468,6 +1477,8 @@ const percent = before ? Math.round(reduction / before * 100) : 0;
 setMessage(`${guess.toUpperCase()} is expected to reduce ${before} possibilites to about ${averageRemaining} (↓${percent}%).`,"message");}
 
 function isValidWord(word){word = word.toLowerCase();
+
+if(word === "schvn" || word === "twrdl"){return true;}
 return !!(customdictionary[word] || definitions[word]);}
 
 function wordMatchesBoard(word){for(const row of board){const test = scoreGuess(row.word.toLowerCase(), word);
