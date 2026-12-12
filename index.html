@@ -1371,7 +1371,7 @@ pendingcustomword = "";
 usedWords.push(guess);
 if(["schvn","twrdl"].includes(guess)){penaltyscore -= 5;
 updateLiveScore();
-setMessage(<div>`${guess.toUpperCase()} discovered!<br>⭐ Easter Egg Bonus +5 ${definitionLink(guess)}</div>`, "solved");}
+setMessage(<div>`${guess.toUpperCase()} discovered!<br>⭐ Easter Egg Bonus +5</div>`, "solved");}
 const colors = scoreGuess(guess, answer);
 addLetterProgress(colors);
 applyGrayPenalties(guess,colors);
