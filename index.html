@@ -1006,10 +1006,10 @@ function getSolveBonus(turn){return Math.max(0,(6 - turn) * 10);}
 
 function hasRareLetter(word){return /[VXZJQ]/i.test(word);}
 
-function getPatternBonus(word){const pattern = word.toUpperCase().replace(/[AEIOUY]/g,"V").replace(/[^V]/g,"C");
+function getPatternBonus(word){const pattern = word.toUpperCase().replace(/[AEIOUY]/g,"1").replace(/[^1]/g,"0");
 
-if(/VVVV|CCCC/.test(pattern)){return 20;}
-if(/VVV/.test(pattern)){return 10;}
+if(/1111|0000/.test(pattern)){return 20;}
+if(/111/.test(pattern)){return 10;}
 return 0;}
 
 function applyGrayPenalties(guess,colors){const grayletters = [...new Set(guess.split("").filter((letter,i) => colors[i] === "gray"))];
@@ -1031,15 +1031,20 @@ function finalizeScore(){updateScoreBoard(Math.max(0, calculateProgressScore()))
 
 function calculateFinalScore(answer, turnSolved){let finalscore = 100;
 finalscore += getSolveBonus(turnSolved);
+
 if(hasRareLetter(answer)){finalscore += 5;}
 finalscore += getPatternBonus(answer);
 const timebonus = getTimeBonus();
 finalscore += timebonus;
 finalscore -= penaltyscore;
+let perfectgame = false;
+
+if(finalscore >= 200){finalscore = 250;
+perfectgame = true;}
 finalscore = Math.max(0,finalscore);
 score = finalscore;
 updateScoreBoard(score);
-return {score:finalscore, timebonus:timebonus};}
+return {score: finalscore,timebonus: timebonus, perfectgame: perfectgame};}
 
 function saveScores(){const scores = JSON.stringify({gameswon:gameswon,
 totalscore:totalscore,
@@ -1394,15 +1399,17 @@ document.getElementById("guess").value = "";
 
 if(guess === answer){const result = calculateFinalScore(answer, board.length);
 const finalscore = result.score;
+const perfectgame = result.perfectgame;
 
 totalscore += finalscore;
 clearInterval(timerinterval);
 if(finalscore > highscore){highscore = finalscore;}
 gameswon++;
 saveScores();
-
 sharetext = buildShareText(finalscore);
-setMessage(`<div>Solved for 🏆 ${finalscore} points!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Share</span></small></div>`, "solved");
+
+if(perfectgame){setMessage(`<div>🌟 PERFECT GAME! 🌟<br>250 points awarded!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Share</span></small></div>`, "solved");}
+else{setMessage(`<div>Solved for 🏆 ${finalscore} points!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Share</span></small></div>`, "solved");}
 
 document.getElementById("playagain").style.display = "inline-block";
 
