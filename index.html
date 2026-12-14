@@ -1599,6 +1599,7 @@ setTimeout(()=>beep(1000,0.03,"triangle"),80);
 setTimeout(()=>beep(1200,0.06,"triangle"),120);}
 
 function imageToast(text = "🖼️ Creating image...",duration = 1500){let popup = document.getElementById("imageStatus");
+playCopySound();
 
 if(!popup){popup = document.createElement("div");
 popup.id = "imageStatus";
@@ -1688,8 +1689,7 @@ const canvas = buildBoardImage();
 canvas.toBlob(async blob => {try{if(ismobile){
 const file = new File([blob],"twordle.png",{type:"image/png"});
 await navigator.share({files:[file],title:"Twordle"});}
-else{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);}
-playCopySound();}
+else{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);}}
 catch(e){setMessage("Unable to share image.","error");
 console.error(e);}},"image/png");}
 
@@ -1700,8 +1700,7 @@ const a = document.createElement("a");
 a.href = url;
 a.download = "twordle.png";
 a.click();
-URL.revokeObjectURL(url);
-playCopySound();},"image/png");}
+URL.revokeObjectURL(url);},"image/png");}
 
 
 // ------------------------ KEYBOARD --------------------------------------------------------------
