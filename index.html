@@ -1554,8 +1554,8 @@ document.getElementById("shareText").value = sharetext;
 toggleShare();}
 
 async function copyBoardImage(){const canvas = document.createElement("canvas");
-canvas.width = 400;
-canvas.height = 500;
+canvas.width = 360;
+canvas.height = 420;
 const ctx = canvas.getContext("2d");
 ctx.fillStyle = "#030010";
 ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -1570,7 +1570,7 @@ const size = 50;
 const gap = 6;
 const boardwidth = (size * 5) + (gap * 4);
 const startx = (canvas.width - boardwidth) / 2;
-let y = 120;
+let y = 80;
 
 for(const row of board){let x = startx;
 
