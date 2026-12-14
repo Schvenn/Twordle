@@ -1408,8 +1408,8 @@ gameswon++;
 saveScores();
 sharetext = buildShareText(finalscore);
 
-if(perfectgame){setMessage(`<div>🌟 PERFECT GAME! 🌟<br>250 points awarded!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span><br><span class="definitionLink" onclick="showShareshowShare()">📤 Text Share</span> <span class="definitionLink" onclick="copyBoardImage()">🖼️ Image Share</span> <span class="definitionLink" onclick="saveBoardImage()">💾 Save</span></small></div>`, "solved");}
-else{setMessage(`<div>Solved for 🏆 ${finalscore} points!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span><br><span class="definitionLink" onclick="showShareshowShare()">📤 Text Share</span> <span class="definitionLink" onclick="copyBoardImage()">🖼️ Image Share</span> <span class="definitionLink" onclick="saveBoardImage()">💾 Save</span></small></div>`, "solved");}
+if(perfectgame){setMessage(`<div>🌟 PERFECT GAME! 🌟<br>250 points awarded!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> <span class="definitionLink" onclick="showShare()">📤 Text Share</span><br><span class="definitionLink" onclick="copyBoardImage()">🖼️ Image Share</span> <span class="definitionLink" onclick="saveBoardImage()">💾 Save Image</span></small></div>`, "solved");}
+else{setMessage(`<div>Solved for 🏆 ${finalscore} points!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> <span class="definitionLink" onclick="showShare()">📤 Text Share</span><br><span class="definitionLink" onclick="copyBoardImage()">🖼️ Image Share</span> <span class="definitionLink" onclick="saveBoardImage()">💾 Save Image</span></small></div>`, "solved");}
 
 document.getElementById("playagain").style.display = "inline-block";
 
