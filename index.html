@@ -1598,14 +1598,12 @@ setTimeout(()=>beep(850,0.03,"triangle"),40);
 setTimeout(()=>beep(1000,0.03,"triangle"),80);
 setTimeout(()=>beep(1200,0.06,"triangle"),120);}
 
-function imageToast(){let popup = document.getElementById("imageStatus");
+function imageToast(text = "🖼️ Creating image...",duration = 1500){let popup = document.getElementById("imageStatus");
 
 if(!popup){popup = document.createElement("div");
 popup.id = "imageStatus";
 popup.style.position = "fixed";
-popup.style.top = "20px";
-popup.style.left = "50%";
-popup.style.transform = "translateX(-50%)";
+popup.style.top = "50%";
 popup.style.background = "#182338";
 popup.style.color = "#b9d3ff";
 popup.style.border = "1px solid #4667a6";
@@ -1615,6 +1613,9 @@ popup.style.fontWeight = "bold";
 popup.style.zIndex = "2000";
 popup.style.boxShadow = "0 2px 10px rgba(0,0,0,.5)";
 document.body.appendChild(popup);}
+const rect = document.getElementById("gamePanel").getBoundingClientRect();
+popup.style.left = `${rect.left + rect.width / 2}px`;
+popup.style.transform = "translate(-50%,-50%)";
 popup.textContent = text;
 popup.style.display = "block";
 clearTimeout(popup.hideTimer);
