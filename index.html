@@ -140,10 +140,18 @@ input:checked + .slider:before{transform:translateX(10px);}
 #gamePanel{text-align:center;}
 #controls{margin-top:5px;}
 
-#sidePanel{position:relative; min-height:450px; max-height:450px;}
+#sidePanel{display:flex; flex-direction:column; gap:10px;}
 
 .profileword{cursor:pointer; color:#7db4ff;}
 #profilePanel{background:#080016;}
+#profilePanel, #cheatPanel{height:260px;}
+#wordPanel{height:180px;}
+
+#wordInfoWord{color:#ffffb3; font-size:24px; font-weight:bold; text-align:center;}
+#wordInfoType{color:#99bbff; font-style:italic; text-align:center;}
+#wordInfoDefinition{color:#ffffff;}
+#wordInfoExample{color:#aaaaaa; font-size:13px; font-style:italic;}
+
 #cheatPanel{background:#100006;}
 #cheatPanel,#profilePanel{position:absolute; inset:0; display:none; text-align:left; border:1px solid #444; padding:10px; overflow-y:auto; max-height:450px;}
 #cheatHeader,#profileHeader{text-align:center; font-size:20px; font-weight:bold; padding-bottom:10px;}
@@ -554,6 +562,16 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div id="profileHeader">Player Profile:</div>
 <div id="profileWords"></div>
 </div>
+
+<div id="wordInfoPanel">
+<div id="wordPanelWord"></div>
+<div id="wordPanelType"></div>
+<hr>
+<div id="wordPanelDefinition"></div>
+<hr>
+<div id="wordPanelExample"></div>
+</div>
+
 </div>
 </div>
 
@@ -1382,6 +1400,7 @@ return;}
 showaddword = false;
 pendingcustomword = "";
 usedWords.push(guess);
+updateWordPanel(guess);
 if(["schvn","twrdl"].includes(guess)){penaltyscore -= 5;
 updateLiveScore();
 setMessage(`<div>${guess.toUpperCase()} discovered!<br>⭐ Easter Egg Bonus +5 ${definitionLink(guess)}</div>`, "solved");}
@@ -1454,6 +1473,14 @@ updateEvaluateStatus();}
 function lookupThisWord(){let guess = document.getElementById("guess").value.trim().toLowerCase();
 if (!guess) return;
 window.open(`https://www.thefreedictionary.com/${guess}`,"_blank","noopener,noreferrer");;}
+
+function updateWordPanel(word){const entry = getWordEntry(word);
+if(!entry){return;}
+
+document.getElementById("wordPanelWord").textContent = word.toUpperCase();
+document.getElementById("wordPanelType").textContent = types[entry[0]];
+document.getElementById("wordPanelDefinition").textContent = entry[1] || "";
+document.getElementById("wordPanelExample").textContent = entry[2] || "";}
 
 function evaluateGuess(){const guess = document.getElementById("guess").value.trim().toLowerCase();
 if(!guess){if(evaluateEnabled){evaluateEnabled = false;
