@@ -1593,6 +1593,33 @@ setTimeout(()=>beep(784,0.15,"sine", 0.02),100);}
 
 // ------------------------ SHARE -----------------------------------------------------------------
 
+function playCopySound(){beep(700,0.03,"triangle");
+setTimeout(()=>beep(850,0.03,"triangle"),40);
+setTimeout(()=>beep(1000,0.03,"triangle"),80);
+setTimeout(()=>beep(1200,0.06,"triangle"),120);}
+
+function imageToast(text = "🖼️ Creating image...",duration = 1500){let popup = document.getElementById("imageStatus");
+
+if(!popup){popup = document.createElement("div");
+popup.id = "imageStatus";
+popup.style.position = "fixed";
+popup.style.top = "20px";
+popup.style.left = "50%";
+popup.style.transform = "translateX(-50%)";
+popup.style.background = "#182338";
+popup.style.color = "#b9d3ff";
+popup.style.border = "1px solid #4667a6";
+popup.style.borderRadius = "8px";
+popup.style.padding = "10px 18px";
+popup.style.fontWeight = "bold";
+popup.style.zIndex = "2000";
+popup.style.boxShadow = "0 2px 10px rgba(0,0,0,.5)";
+document.body.appendChild(popup);}
+popup.textContent = text;
+popup.style.display = "block";
+clearTimeout(popup.hideTimer);
+popup.hideTimer = setTimeout(()=>{popup.style.display = "none";},duration);}
+
 function buildShareText(finalscore){let text = `TWORDLE\n${finalscore} points${promode ? "\nPRO MODE" : ""}\n\n`;;
 for(const row of board){for(let i = 0;i < 5;i++){text += row.colors[i] === "green" ? "🟢" : row.colors[i] === "yellow" ? "🟡" : "🔴";}
 text += " ";
@@ -1607,7 +1634,7 @@ toggleShare();}
 
 async function copyShare(){try{await navigator.clipboard.writeText(sharetext);
 setMessage("Result copied to clipboard.","notice");
-beep(1000,0.03,"triangle");
+playCopySound();
 toggleShare();}
 catch(e){setMessage("Unable to copy result.","error");}}
 
@@ -1656,23 +1683,25 @@ ctx.font = "16px Segoe UI";
 ctx.fillText("twordle.schvenn.ca",canvas.width / 2,canvas.height - 20);
 return canvas;}
 
-async function copyBoardImage(){const canvas = buildBoardImage();
+async function copyBoardImage(){imageToast();
+const canvas = buildBoardImage();
 canvas.toBlob(async blob => {try{if(ismobile){
 const file = new File([blob],"twordle.png",{type:"image/png"});
 await navigator.share({files:[file],title:"Twordle"});}
 else{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);}
-beep(1000,0.03,"triangle");}
+playCopySound();}
 catch(e){setMessage("Unable to share image.","error");
 console.error(e);}},"image/png");}
 
-function saveBoardImage(){const canvas = buildBoardImage();
+function saveBoardImage(){imageToast();
+const canvas = buildBoardImage();
 canvas.toBlob(blob => {const url = URL.createObjectURL(blob);
 const a = document.createElement("a");
 a.href = url;
 a.download = "twordle.png";
 a.click();
 URL.revokeObjectURL(url);
-beep(1000,0.03,"triangle");},"image/png");}
+playCopySound();},"image/png");}
 
 
 // ------------------------ KEYBOARD --------------------------------------------------------------
