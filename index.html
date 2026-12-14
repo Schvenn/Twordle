@@ -506,26 +506,31 @@ So, keep penalties in mind if you want to keep your average score up, because th
 
 <div class="sectionTitle" onclick="toggleSection(this,'profileSection')">► PROFILE</div>
 <div id="profileSection" class="collapsed">
+<hr>
 <div><button id="profileButton" onclick="toggleProfile()">🔴 Player Profile</button><br></div>
 <hr>
 <div><input id="saveGuess" maxlength="5" autocomplete="off"><br>
-<span class="sectionLink" id="firstGuess" onclick="saveGuess()">Save First Guess</span></div>
+<span class="sectionLink" id="firstGuess" onclick="saveGuess()">📌 Save First Guess</span></div>
 <hr>
-<div><span class="sectionLink" onclick="toggleConfirm()">Clear Stats</span></div>
-<div><span class="sectionLink" id="profileConfirm" onclick="toggleProfileConfirm()">Clear Profile</span></div>
+<div><span class="sectionLink" onclick="toggleConfirm()">⛔ Clear Stats</span></div>
+<div><span class="sectionLink" id="profileConfirm" onclick="toggleProfileConfirm()">⛔ Clear Profile</span></div>
+<hr>
 </div>
 
 <div class="sectionTitle" onclick="toggleSection(this,'dictionarySection')">► DICTIONARIES</div>
 <div id="dictionarySection" class="collapsed">
-<div><span class="sectionLink" id="editCustomDictionary" onclick="modifyCustomDictionary()">My Dictionary</span></div>
-<div><span class="sectionLink" onclick="viewDictionary()">Browse Dictionary</span></div>
+<hr>
+<div><span class="sectionLink" id="editCustomDictionary" onclick="modifyCustomDictionary()">📝 My Dictionary</span></div>
+<div><span class="sectionLink" onclick="viewDictionary()">📖 Browse Dictionary</span></div>
 <hr>
 <div>Select Dictionary: <select id="dictionarySelect" onchange="confirmDictionaryChange()">
 <option value="1">Basic Dictionary</option>
 <option value="2">Standard Dictionary</option>
 <option value="3">SOWPODS Extreme</option>
 <option value="4">Obscuria Insane!</option>
-</select></div>
+</select>
+<hr>
+</div>
 </div>
 </div>
 
