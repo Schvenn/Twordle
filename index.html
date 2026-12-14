@@ -1459,8 +1459,8 @@ gameswon++;
 saveScores();
 sharetext = buildShareText(finalscore);
 
-if(perfectgame){setMessage(`<div>🌟 PERFECT GAME! 🌟<br>250 points awarded!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Share</span> <button onclick="shareBoardImage()">🖼️ Image</button></small></div>`, "solved");}
-else{setMessage(`<div>Solved for 🏆 ${finalscore} points!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Share</span> <button onclick="shareBoardImage()">🖼️ Image</button></small></div>`, "solved");}
+if(perfectgame){setMessage(`<div>🌟 PERFECT GAME! 🌟<br>250 points awarded!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Share</span> <span onclick="shareBoardImage()">🖼️ Image</span></small></div>`, "solved");}
+else{setMessage(`<div>Solved for 🏆 ${finalscore} points!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Share</span> <span onclick="shareBoardImage()">🖼️ Image</span></small></div>`, "solved");}
 
 document.getElementById("playagain").style.display = "inline-block";
 
@@ -1604,11 +1604,50 @@ function showShare(){playClickSound();
 document.getElementById("shareText").value = sharetext;
 toggleShare();}
 
-async function copyShare(){try{await navigator.clipboard.writeText(sharetext);
-setMessage("Result copied to clipboard.","notice");
-beep(1000,0.03,"triangle");
-toggleShare();}
-catch(e){setMessage("Unable to copy result.","error");}}
+async function copyBoardImage(){const canvas = document.createElement("canvas");
+canvas.width = 480;
+canvas.height = 640;
+const ctx = canvas.getContext("2d");
+ctx.fillStyle = "#030010";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle = "#ffffff";
+ctx.font = "bold 32px Segoe UI";
+ctx.textAlign = "center";
+ctx.fillText("TWORDLE", canvas.width / 2, 40);
+ctx.fillStyle = "#7cff7c";
+ctx.font = "bold 24px Segoe UI";
+ctx.fillText(`${score} POINTS`, canvas.width / 2, 75);
+const size = 50;
+const gap = 6;
+const boardwidth = (size * 5) + (gap * 4);
+const startx = (canvas.width - boardwidth) / 2;
+let y = 120;
+
+for(const row of board){let x = startx;
+
+for(let i = 0;i < 5;i++){let color = "#3a3a3c";
+
+if(row.colors[i] === "green"){color = "#538d4e";}
+else if(row.colors[i] === "yellow"){color = "#b59f3b";}
+else if(row.colors[i] === "red"){color = "#210000";}
+ctx.fillStyle = color;
+ctx.fillRect(x,y,size,size);
+ctx.strokeStyle = "#555";
+ctx.strokeRect(x,y,size,size);
+ctx.fillStyle = "#ffffff";
+ctx.font = "bold 28px Segoe UI";
+ctx.textBaseline = "middle";
+ctx.textAlign = "center";
+ctx.fillText(row.word[i], x + size / 2, y + size / 2);
+x += size + gap;}
+y += size + gap;}
+ctx.fillStyle = "#888";
+ctx.font = "16px Segoe UI";
+ctx.fillText("twordle.schvenn.ca", canvas.width / 2, canvas.height - 30);
+canvas.toBlob(async blob => {try{await navigator.clipboard.write([new ClipboardItem({"image/png": blob})]);
+setMessage("Board image copied to clipboard.","notice");
+beep(1000,0.03,"triangle");}
+catch(e){setMessage("Unable to copy image.","error");}},"image/png");}
 
 function newGame(){if(!firstload){let title = document.getElementById("title");
 title.classList.remove("titleReset");
