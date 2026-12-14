@@ -198,7 +198,7 @@ button:active,.key:active{transform:scale(0.95);}
 #headerRow, #layout{grid-template-columns:minmax(0,1fr); gap:15px;}
 #headerRow h1{margin:0 0 5px 0;}
 #message{margin-top:0px; margin-bottom:15px; min-height:24px;}
-#statsPanel{order:2; width:auto; margin-top:35px;} 
+#statsPanel{order:2; width:auto; margin-top:35px;}
 #helpContent h2{padding-left:10px;}
 input{width:120px; height:28px; font-size:26px; line-height:28px;}
 #customDictionaryList{max-height:45vh;}
@@ -976,6 +976,9 @@ function definitionLink(word){return ` <span class="definitionLink" onclick="sho
 function toggleShare(){const popup = document.getElementById("sharePopup");
 popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
+function updateSidePanels(){const panelcontainer = document.getElementById("panelContainer");
+panelcontainer.style.display = (profileEnabled || cheatEnabled) ? "block" : "none";}
+
 
 // ------------------------ PRO MODE --------------------------------------------------------------
 function togglePro(){promode = document.getElementById("proMode").checked;
@@ -1120,7 +1123,6 @@ highscore = Number(data.highscore) || 0;}catch(e){}}}
 
 // ------------------------ CHEAT -----------------------------------------------------------------
 function toggleCheat(){if(gameover){return;}
-
 if(!cheatEnabled){previousProfileEnabled = profileEnabled;
 cheatEnabled = true;
 
@@ -1128,6 +1130,7 @@ if(profileEnabled){profileEnabled = false;
 document.getElementById("profilePanel").style.display = "none";
 
 updateProfileButton();
+updateSidePanels();
 setMessage("Player Profile turned off.","notice");}
 
 if(turn > 0 && turn <6 && lastCheatTurn !== turn){totalCheats++;
@@ -1214,10 +1217,10 @@ if(profileEnabled && cheatEnabled){cheatEnabled = false;
 document.getElementById("cheatPanel").style.display = "none";
 updateCheatButton();
 setMessage("Cheat turned off.","notice");}
-
 updateProfileButton();
 document.getElementById("profilePanel").style.display = profileEnabled ? "block" : "none";
-updateProfileWords();}
+updateProfileWords();
+updateSidePanels();}
 
 function updateProfileButton(){document.getElementById("profileButton").textContent = (profileEnabled ? "🟢 " : "🔴 ") + "Player Profile";}
 
