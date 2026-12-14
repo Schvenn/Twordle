@@ -141,11 +141,12 @@ input:checked + .slider:before{transform:translateX(10px);}
 #controls{margin-top:5px;}
 
 #sidePanel{display:flex; flex-direction:column; gap:10px;}
+#panelContainer{position:relative; height:450px;}
 
 .profileword{cursor:pointer; color:#7db4ff;}
 #profilePanel{background:#080016;}
-#profilePanel, #cheatPanel{height:260px;}
-#wordPanel{height:180px;}
+#cheatPanel, #profilePanel{position:absolute; inset:0;}
+#wordInfoPanel{margin-top:470px; background:#120026; border:1px solid #444; padding:10px; min-height:180px;}
 
 #wordInfoWord{color:#ffffb3; font-size:24px; font-weight:bold; text-align:center;}
 #wordInfoType{color:#99bbff; font-style:italic; text-align:center;}
@@ -553,6 +554,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <button id="playagain" onclick="newGame()">Play Again</button></div>
 
 <div id="sidePanel">
+<div id="panelContainer">
 <div id="cheatPanel">
 <div id="cheatHeader">Possible Words:</div>
 <div id="possibleWords"></div>
@@ -571,7 +573,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <hr>
 <div id="wordPanelExample"></div>
 </div>
-
+</div>
 </div>
 </div>
 
