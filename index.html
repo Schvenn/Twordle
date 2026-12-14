@@ -976,8 +976,7 @@ function definitionLink(word){return ` <span class="definitionLink" onclick="sho
 function toggleShare(){const popup = document.getElementById("sharePopup");
 popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
-function updateSidePanels(){const panelcontainer = document.getElementById("panelContainer");
-panelcontainer.style.display = (profileEnabled || cheatEnabled) ? "block" : "none";}
+function updateSidePanels(){document.getElementById("panelContainer").style.display = (profileEnabled || cheatEnabled) ? "block" : "none";}
 
 
 // ------------------------ PRO MODE --------------------------------------------------------------
@@ -1152,7 +1151,8 @@ document.getElementById("cheatPanel").style.display = "none";}
 
 updateCheatButton();
 updatePossibleWords();
-updateStats();}
+updateStats();
+updateSidePanels();}
 
 function updateCheatButton(){document.getElementById("cheatButton").textContent = (cheatEnabled ? "🟢 " : "🔴 ") + "Cheat";}
 
