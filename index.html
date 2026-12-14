@@ -93,6 +93,7 @@ th{background:#227; font-weight:bold;}
 
 .staticTitle{font-size:11px; font-weight:700; letter-spacing:1.5px; color:#999; margin:18px 0 8px 0}
 .sectionTitle{font-size:11px; font-weight:700; letter-spacing:1.5px; color:#999; margin:18px 0 8px 0; cursor:pointer;}
+.sectionLink{font-size:16px; font-weight:700; letter-spacing:1.5px; color:#dd0; margin:18px 0 8px 0; cursor:pointer;}
 .collapsed{display:none;}
 #scoreBoard{font-size:58px; font-weight:700;  line-height:0.8; color:#7cff7c; font-weight:bold;}
 
@@ -451,7 +452,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div class="staticTitle">CURRENT WORD:</div>
 <div><span id="currentWord"></span></div>
 
-<div class="sectionTitle" onclick="showLearnWord()">Learn a word 🎓</div>
+<div class="sectionLink" onclick="showLearnWord()">Learn a word 🎓</div>
 
 <div class="sectionTitle" onclick="toggleSection(this,'statisticsSection')">▼ STATISTICS</div>
 <div id="statisticsSection">
@@ -506,22 +507,25 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div class="sectionTitle" onclick="toggleSection(this,'profileSection')">► PROFILE</div>
 <div id="profileSection" class="collapsed">
 <div><button id="profileButton" onclick="toggleProfile()">🔴 Player Profile</button><br></div>
+<hr>
 <div><input id="saveGuess" maxlength="5" autocomplete="off"><br>
-<button id="firstGuess" onclick="saveGuess()">Save First Guess</button></div>
-<div><button onclick="toggleConfirm()">Clear Stats</button></div>
-<div><button id="profileConfirm" onclick="toggleProfileConfirm()">Clear Profile</button></div>
+<span class="sectionLink" id="firstGuess" onclick="saveGuess()">Save First Guess</span></div>
+<hr>
+<div><span class="sectionLink" onclick="toggleConfirm()">Clear Stats</span></div>
+<div><span class="sectionLink" id="profileConfirm" onclick="toggleProfileConfirm()">Clear Profile</span></div>
 </div>
 
 <div class="sectionTitle" onclick="toggleSection(this,'dictionarySection')">► DICTIONARIES</div>
 <div id="dictionarySection" class="collapsed">
-<div><button id="editCustomDictionary" onclick="modifyCustomDictionary()">My Dictionary</button></div>
-<div><select id="dictionarySelect" onchange="confirmDictionaryChange()">
+<div><span class="sectionLink" id="editCustomDictionary" onclick="modifyCustomDictionary()">My Dictionary</span></div>
+<div><span class="sectionLink" onclick="viewDictionary()">Browse Dictionary</span></div>
+<hr>
+<div>Select Dictionary: <select id="dictionarySelect" onchange="confirmDictionaryChange()">
 <option value="1">Basic Dictionary</option>
 <option value="2">Standard Dictionary</option>
 <option value="3">SOWPODS Extreme</option>
 <option value="4">Obscuria Insane!</option>
 </select></div>
-<div><button onclick="viewDictionary()">Browse Dictionary</button></div>
 </div>
 </div>
 
