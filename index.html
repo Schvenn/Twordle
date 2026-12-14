@@ -1598,7 +1598,7 @@ setTimeout(()=>beep(850,0.03,"triangle"),40);
 setTimeout(()=>beep(1000,0.03,"triangle"),80);
 setTimeout(()=>beep(1200,0.06,"triangle"),120);}
 
-function imageToast(text = "🖼️ Creating image...",duration = 1500){let popup = document.getElementById("imageStatus");
+function imageToast(){let popup = document.getElementById("imageStatus");
 
 if(!popup){popup = document.createElement("div");
 popup.id = "imageStatus";
@@ -1683,7 +1683,7 @@ ctx.font = "16px Segoe UI";
 ctx.fillText("twordle.schvenn.ca",canvas.width / 2,canvas.height - 20);
 return canvas;}
 
-async function copyBoardImage(){imageToast();
+async function copyBoardImage(){imageToast(text = "🖼️ Creating image...", duration = 1500);
 const canvas = buildBoardImage();
 canvas.toBlob(async blob => {try{if(ismobile){
 const file = new File([blob],"twordle.png",{type:"image/png"});
@@ -1693,7 +1693,7 @@ playCopySound();}
 catch(e){setMessage("Unable to share image.","error");
 console.error(e);}},"image/png");}
 
-function saveBoardImage(){imageToast();
+function saveBoardImage(){imageToast(text = "💾️ Saving image...", duration = 1500);
 const canvas = buildBoardImage();
 canvas.toBlob(blob => {const url = URL.createObjectURL(blob);
 const a = document.createElement("a");
