@@ -924,6 +924,57 @@ function definitionLink(word){return ` <span class="definitionLink" onclick="sho
 function toggleShare(){const popup = document.getElementById("sharePopup");
 popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
+async function shareBoardImage(){const canvas = document.createElement("canvas");
+canvas.width = 420;
+canvas.height = 700;
+const ctx = canvas.getContext("2d");
+ctx.fillStyle = "#030010";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle = "#ffffff";
+ctx.font = "bold 32px Segoe UI";
+ctx.textAlign = "center";
+ctx.fillText("TWORDLE",210,40);
+ctx.fillStyle = "#7cff7c";
+ctx.font = "bold 24px Segoe UI";
+ctx.fillText(`${score} POINTS`,210,75);
+
+if(promode){ctx.fillStyle = "#66ff66";
+ctx.font = "bold 16px Segoe UI";
+ctx.fillText("PRO MODE",210,100);}
+const size = 50;
+const gap = 6;
+const totalwidth = (size * 5) + (gap * 4);
+const startx = (canvas.width - totalwidth) / 2;
+let y = 130;
+for(const row of board){let x = startx;
+
+for(let i = 0;i < 5;i++){let color = "#3a3a3c";
+
+if(row.colors[i] === "green"){color = "#538d4e";}
+else if(row.colors[i] === "yellow"){color = "#b59f3b";}
+else if(row.colors[i] === "red"){color = "#210000";}
+ctx.fillStyle = color;
+ctx.fillRect(x,y,size,size);
+ctx.strokeStyle = "#555";
+ctx.strokeRect(x,y,size,size);
+ctx.fillStyle = "#ffffff";
+ctx.font = "bold 28px Segoe UI";
+ctx.textAlign = "center";
+ctx.textBaseline = "middle";
+ctx.fillText(row.word[i], x + size/2, y + size/2);
+x += size + gap;}
+y += size + gap;}
+ctx.fillStyle = "#888";
+ctx.font = "16px Segoe UI";
+ctx.fillText("twordle.schvenn.ca",210,660);
+canvas.toBlob(async blob => {const file = new File([blob], "twordle.png", {type:"image/png"});
+
+if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file], title:"Twordle"});}
+else{const a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "twordle.png";
+a.click();}},"image/png");}
+
 
 // ------------------------ PRO MODE --------------------------------------------------------------
 function togglePro(){promode = document.getElementById("proMode").checked;
@@ -1408,8 +1459,8 @@ gameswon++;
 saveScores();
 sharetext = buildShareText(finalscore);
 
-if(perfectgame){setMessage(`<div>🌟 PERFECT GAME! 🌟<br>250 points awarded!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Share</span></small></div>`, "solved");}
-else{setMessage(`<div>Solved for 🏆 ${finalscore} points!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Share</span></small></div>`, "solved");}
+if(perfectgame){setMessage(`<div>🌟 PERFECT GAME! 🌟<br>250 points awarded!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Share</span> <button onclick="shareBoardImage()">🖼️ Image</button></small></div>`, "solved");}
+else{setMessage(`<div>Solved for 🏆 ${finalscore} points!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Share</span> <button onclick="shareBoardImage()">🖼️ Image</button></small></div>`, "solved");}
 
 document.getElementById("playagain").style.display = "inline-block";
 
