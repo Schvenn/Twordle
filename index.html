@@ -1625,7 +1625,7 @@ for(const row of board){for(let i = 0;i < 5;i++){text += row.colors[i] === "gree
 text += " ";
 for(let i = 0;i < 5;i++){text += row.colors[i] === "green" ? row.word[i].toUpperCase() : row.word[i].toLowerCase();}
 text += "\n";}
-text += "\nhttps://twordle.schvenn.ca";
+text += "\nhttps://twordle.schvenn.ca\n";
 return text;}
 
 function showShare(){playClickSound();
@@ -1633,7 +1633,6 @@ document.getElementById("shareText").value = sharetext;
 toggleShare();}
 
 async function copyShare(){try{await navigator.clipboard.writeText(sharetext);
-setMessage("Result copied to clipboard.","notice");
 playCopySound();
 toggleShare();}
 catch(e){setMessage("Unable to copy result.","error");}}
