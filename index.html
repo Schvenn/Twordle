@@ -1409,7 +1409,7 @@ saveScores();
 sharetext = buildShareText(finalscore);
 
 if(perfectgame){setMessage(`<div>🌟 PERFECT GAME! 🌟<br>250 points awarded!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Share</span> <span class="definitionLink" onclick="copyBoardImage()">🖼️ Image</span></small></div>`, "solved");}
-else{setMessage(`<div>Solved for 🏆 ${finalscore} points!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Share</span> <span class="definitionLink" onclick="copyBoardImage()">🖼️ Image</span></small></div>`, "solved");}
+else{setMessage(`<div>Solved for 🏆 ${finalscore} points!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Text Share</span> <span class="definitionLink" onclick="copyBoardImage()">🖼️ Image Share</span></small><span class="definitionLink" onclick="saveBoardImage()">💾 Image Save</span></small></div>`, "solved");}
 
 document.getElementById("playagain").style.display = "inline-block";
 
@@ -1541,71 +1541,6 @@ renderBoard();
 
 playLoseSound();}
 
-function buildShareText(finalscore){let text = `TWORDLE\n${finalscore} points${promode ? "\nPRO MODE" : ""}\n\n`;;
-for(const row of board){for(let i = 0;i < 5;i++){text += row.colors[i] === "green" ? "🟢" : row.colors[i] === "yellow" ? "🟡" : "🔴";}
-text += " ";
-for(let i = 0;i < 5;i++){text += row.colors[i] === "green" ? row.word[i].toUpperCase() : row.word[i].toLowerCase();}
-text += "\n";}
-text += "\nhttps://twordle.schvenn.ca";
-return text;}
-
-function showShare(){playClickSound();
-document.getElementById("shareText").value = sharetext;
-toggleShare();}
-
-async function copyBoardImage(){const canvas = document.createElement("canvas");
-canvas.width = 360;
-canvas.height = 470;
-const ctx = canvas.getContext("2d");
-ctx.fillStyle = "#030010";
-ctx.fillRect(0,0,canvas.width,canvas.height);
-ctx.fillStyle = "#ffffff";
-ctx.font = "bold 32px Segoe UI";
-ctx.textAlign = "center";
-ctx.fillText("TWORDLE", canvas.width / 2, 40);
-ctx.fillStyle = "#7cff7c";
-ctx.font = "bold 24px Segoe UI";
-ctx.fillText(`${score} POINTS`, canvas.width / 2, 75);
-const size = 50;
-const gap = 6;
-const boardwidth = (size * 5) + (gap * 4);
-const startx = (canvas.width - boardwidth) / 2;
-let y = 90;
-
-for(const row of board){let x = startx;
-
-for(let i = 0;i < 5;i++){let color = "#3a3a3c";
-
-if(row.colors[i] === "green"){color = "#538d4e";}
-else if(row.colors[i] === "yellow"){color = "#b59f3b";}
-else if(row.colors[i] === "red"){color = "#210000";}
-ctx.fillStyle = color;
-ctx.beginPath();
-ctx.roundRect(x,y,size,size,8);
-ctx.fill();
-ctx.lineWidth = 2;
-ctx.strokeStyle = "#555";
-ctx.stroke();
-ctx.fillStyle = "#ffffff";
-ctx.font = "bold 28px Segoe UI";
-ctx.textBaseline = "middle";
-ctx.textAlign = "center";
-ctx.fillText(row.word[i], x + size / 2, y + size / 2);
-x += size + gap;}
-y += size + gap;}
-ctx.fillStyle = "#888";
-ctx.font = "16px Segoe UI";
-ctx.fillText("twordle.schvenn.ca", canvas.width / 2, canvas.height - 20);
-
-canvas.toBlob(async blob => {try{if(ismobile){const file = new File([blob], "twordle.png", {type:"image/png"});
-await navigator.share({files:[file], title:"Twordle"});
-setMessage("Board image ready to share.","notice");}
-else{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);
-setMessage("Board image copied to clipboard.","notice");}
-beep(1000,0.03,"triangle");}
-catch(e){setMessage("Unable to share image.","error");
-console.error(e);}},"image/png");}
-
 function newGame(){if(!firstload){let title = document.getElementById("title");
 title.classList.remove("titleReset");
 void title.offsetWidth;
@@ -1654,6 +1589,87 @@ startTimer();
 document.getElementById("possibleWords").innerHTML = "";
 beep(523,0.10,"sine", 0.02);
 setTimeout(()=>beep(784,0.15,"sine", 0.02),100);}
+
+
+// ------------------------ SHARE -----------------------------------------------------------------
+
+function buildShareText(finalscore){let text = `TWORDLE\n${finalscore} points${promode ? "\nPRO MODE" : ""}\n\n`;;
+for(const row of board){for(let i = 0;i < 5;i++){text += row.colors[i] === "green" ? "🟢" : row.colors[i] === "yellow" ? "🟡" : "🔴";}
+text += " ";
+for(let i = 0;i < 5;i++){text += row.colors[i] === "green" ? row.word[i].toUpperCase() : row.word[i].toLowerCase();}
+text += "\n";}
+text += "\nhttps://twordle.schvenn.ca";
+return text;}
+
+function showShare(){playClickSound();
+document.getElementById("shareText").value = sharetext;
+toggleShare();}
+
+function buildBoardImage(){const canvas = document.createElement("canvas");
+canvas.width = 360;
+canvas.height = 470;
+const ctx = canvas.getContext("2d");
+ctx.fillStyle = "#030010";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle = "#ffffff";
+ctx.font = "bold 32px Segoe UI";
+ctx.textAlign = "center";
+ctx.fillText("TWORDLE", canvas.width / 2, 40);
+ctx.fillStyle = "#7cff7c";
+ctx.font = "bold 24px Segoe UI";
+ctx.fillText(`${score} POINTS`, canvas.width / 2, 75);
+const size = 50;
+const gap = 6;
+const boardwidth = (size * 5) + (gap * 4);
+const startx = (canvas.width - boardwidth) / 2;
+let y = 90;
+
+for(const row of board){let x = startx;
+
+for(let i = 0;i < 5;i++){let color = "#3a3a3c";
+
+if(row.colors[i] === "green"){color = "#538d4e";}
+else if(row.colors[i] === "yellow"){color = "#b59f3b";}
+else if(row.colors[i] === "red"){color = "#210000";}
+ctx.fillStyle = color;
+ctx.beginPath();
+ctx.roundRect(x,y,size,size,8);
+ctx.fill();
+ctx.lineWidth = 2;
+ctx.strokeStyle = "#555";
+ctx.stroke();
+ctx.fillStyle = "#ffffff";
+ctx.font = "bold 28px Segoe UI";
+ctx.textBaseline = "middle";
+ctx.textAlign = "center";
+ctx.fillText(row.word[i],x + size / 2,y + size / 2);
+x += size + gap;}
+y += size + gap;}
+ctx.fillStyle = "#888";
+ctx.font = "16px Segoe UI";
+ctx.fillText("twordle.schvenn.ca",canvas.width / 2,canvas.height - 20);
+return canvas;}
+
+async function copyBoardImage(){const canvas = buildBoardImage();
+canvas.toBlob(async blob => {
+try{if(ismobile){const file = new File([blob],"twordle.png",{type:"image/png"});
+await navigator.share({files:[file],title:"Twordle"});
+setMessage("Board image ready to share.","notice");}
+else{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);
+setMessage("Board image copied to clipboard.","notice");}
+beep(1000,0.03,"triangle");}
+catch(e){setMessage("Unable to share image.","error");
+console.error(e);}},"image/png");}
+
+function saveBoardImage(){const canvas = buildBoardImage();
+canvas.toBlob(blob => {const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = url;
+a.download = "twordle.png";
+a.click();
+URL.revokeObjectURL(url);
+setMessage("Board image saved.","notice");
+beep(1000,0.03,"triangle");},"image/png");}
 
 
 // ------------------------ KEYBOARD --------------------------------------------------------------
