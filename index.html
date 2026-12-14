@@ -1580,9 +1580,12 @@ if(row.colors[i] === "green"){color = "#538d4e";}
 else if(row.colors[i] === "yellow"){color = "#b59f3b";}
 else if(row.colors[i] === "red"){color = "#210000";}
 ctx.fillStyle = color;
-ctx.fillRect(x,y,size,size);
+ctx.beginPath();
+ctx.roundRect(x,y,size,size,8);
+ctx.fill();
+ctx.lineWidth = 2;
 ctx.strokeStyle = "#555";
-ctx.strokeRect(x,y,size,size);
+ctx.stroke();
 ctx.fillStyle = "#ffffff";
 ctx.font = "bold 28px Segoe UI";
 ctx.textBaseline = "middle";
