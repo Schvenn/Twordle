@@ -1129,7 +1129,6 @@ if(profileEnabled){profileEnabled = false;
 document.getElementById("profilePanel").style.display = "none";
 
 updateProfileButton();
-updateSidePanels();
 setMessage("Player Profile turned off.","notice");}
 
 if(turn > 0 && turn <6 && lastCheatTurn !== turn){totalCheats++;
@@ -1649,6 +1648,7 @@ document.getElementById("guess").focus();
 if(firstguess){submitGuess();}
 
 updateProfileWords();
+updateSidePanels();
 startTimer();
 document.getElementById("possibleWords").innerHTML = "";
 beep(523,0.10,"sine", 0.02);
