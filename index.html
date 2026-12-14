@@ -1409,7 +1409,7 @@ saveScores();
 sharetext = buildShareText(finalscore);
 
 if(perfectgame){setMessage(`<div>🌟 PERFECT GAME! 🌟<br>250 points awarded!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Share</span> <span class="definitionLink" onclick="copyBoardImage()">🖼️ Image</span></small></div>`, "solved");}
-else{setMessage(`<div>Solved for 🏆 ${finalscore} points!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Text Share</span> <span class="definitionLink" onclick="copyBoardImage()">🖼️ Image Share</span></small><span class="definitionLink" onclick="saveBoardImage()">💾 Image Save</span></small></div>`, "solved");}
+else{setMessage(`<div>Solved for 🏆 ${finalscore} points!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span>><br><span class="definitionLink" onclick="showShare()">📤 Text Share</span> <span class="definitionLink" onclick="copyBoardImage()">🖼️ Image Share</span> <span class="definitionLink" onclick="saveBoardImage()">💾 Save</span></small></div>`, "solved");}
 
 document.getElementById("playagain").style.display = "inline-block";
 
@@ -1654,9 +1654,7 @@ async function copyBoardImage(){const canvas = buildBoardImage();
 canvas.toBlob(async blob => {
 try{if(ismobile){const file = new File([blob],"twordle.png",{type:"image/png"});
 await navigator.share({files:[file],title:"Twordle"});
-setMessage("Board image ready to share.","notice");}
 else{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);
-setMessage("Board image copied to clipboard.","notice");}
 beep(1000,0.03,"triangle");}
 catch(e){setMessage("Unable to share image.","error");
 console.error(e);}},"image/png");}
@@ -1668,7 +1666,6 @@ a.href = url;
 a.download = "twordle.png";
 a.click();
 URL.revokeObjectURL(url);
-setMessage("Board image saved.","notice");
 beep(1000,0.03,"triangle");},"image/png");}
 
 
