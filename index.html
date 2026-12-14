@@ -1570,7 +1570,7 @@ const size = 50;
 const gap = 6;
 const boardwidth = (size * 5) + (gap * 4);
 const startx = (canvas.width - boardwidth) / 2;
-let y = 85;
+let y = 90;
 
 for(const row of board){let x = startx;
 
@@ -1592,7 +1592,7 @@ x += size + gap;}
 y += size + gap;}
 ctx.fillStyle = "#888";
 ctx.font = "16px Segoe UI";
-ctx.fillText("twordle.schvenn.ca", canvas.width / 2, canvas.height - 10);
+ctx.fillText("twordle.schvenn.ca", canvas.width / 2, canvas.height - 20);
 canvas.toBlob(async blob => {try{await navigator.clipboard.write([new ClipboardItem({"image/png": blob})]);
 setMessage("Board image copied to clipboard.","notice");
 beep(1000,0.03,"triangle");}
