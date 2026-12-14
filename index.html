@@ -1593,7 +1593,9 @@ y += size + gap;}
 ctx.fillStyle = "#888";
 ctx.font = "16px Segoe UI";
 ctx.fillText("twordle.schvenn.ca", canvas.width / 2, canvas.height - 20);
-canvas.toBlob(async blob => {try{await navigator.clipboard.write([new ClipboardItem({"image/png": blob})]);
+canvas.toBlob(async blob => {try{const file = new File([blob], "twordle.png", {type:"image/png"});
+
+if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file], title:"Twordle"});}
 setMessage("Board image copied to clipboard.","notice");
 beep(1000,0.03,"triangle");}
 catch(e){setMessage("Unable to copy image.","error");}},"image/png");}
