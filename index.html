@@ -1614,8 +1614,9 @@ popup.style.fontWeight = "bold";
 popup.style.zIndex = "2000";
 popup.style.boxShadow = "0 2px 10px rgba(0,0,0,.5)";
 document.body.appendChild(popup);}
-const rect = document.getElementById("gamePanel").getBoundingClientRect();
+const rect = document.getElementById("board").getBoundingClientRect();
 popup.style.left = `${rect.left + rect.width / 2}px`;
+popup.style.top = `${rect.top + rect.height / 2}px`;
 popup.style.transform = "translate(-50%,-50%)";
 popup.textContent = text;
 popup.style.display = "block";
