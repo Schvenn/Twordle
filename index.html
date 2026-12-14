@@ -1409,7 +1409,7 @@ saveScores();
 sharetext = buildShareText(finalscore);
 
 if(perfectgame){setMessage(`<div>🌟 PERFECT GAME! 🌟<br>250 points awarded!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span> • <span class="definitionLink" onclick="showShare()">📤 Share</span> <span class="definitionLink" onclick="copyBoardImage()">🖼️ Image</span></small></div>`, "solved");}
-else{setMessage(`<div>Solved for 🏆 ${finalscore} points!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span>><br><span class="definitionLink" onclick="showShare()">📤 Text Share</span> <span class="definitionLink" onclick="copyBoardImage()">🖼️ Image Share</span> <span class="definitionLink" onclick="saveBoardImage()">💾 Save</span></small></div>`, "solved");}
+else{setMessage(`<div>Solved for 🏆 ${finalscore} points!<br><small><span class="definitionLink" onclick="showDefinition('${answer}')">📖 Lookup</span>><br><span class="definitionLink" onclick="showShareshowShare()">📤 Text Share</span> <span class="definitionLink" onclick="copyBoardImage()">🖼️ Image Share</span> <span class="definitionLink" onclick="saveBoardImage()">💾 Save</span></small></div>`, "solved");}
 
 document.getElementById("playagain").style.display = "inline-block";
 
@@ -1651,10 +1651,10 @@ ctx.fillText("twordle.schvenn.ca",canvas.width / 2,canvas.height - 20);
 return canvas;}
 
 async function copyBoardImage(){const canvas = buildBoardImage();
-canvas.toBlob(async blob => {
-try{if(ismobile){const file = new File([blob],"twordle.png",{type:"image/png"});
-await navigator.share({files:[file],title:"Twordle"});
-else{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);
+canvas.toBlob(async blob => {try{if(ismobile){
+const file = new File([blob],"twordle.png",{type:"image/png"});
+await navigator.share({files:[file],title:"Twordle"});}
+else{await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);}
 beep(1000,0.03,"triangle");}
 catch(e){setMessage("Unable to share image.","error");
 console.error(e);}},"image/png");}
