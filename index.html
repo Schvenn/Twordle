@@ -1605,6 +1605,12 @@ function showShare(){playClickSound();
 document.getElementById("shareText").value = sharetext;
 toggleShare();}
 
+async function copyShare(){try{await navigator.clipboard.writeText(sharetext);
+setMessage("Result copied to clipboard.","notice");
+beep(1000,0.03,"triangle");
+toggleShare();}
+catch(e){setMessage("Unable to copy result.","error");}}
+
 function buildBoardImage(){const canvas = document.createElement("canvas");
 canvas.width = 360;
 canvas.height = 470;
