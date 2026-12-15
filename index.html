@@ -1553,7 +1553,8 @@ updateProfile("loss");
 document.getElementById("playagain").style.display = "inline-block";
 return;}
 
-function confirmConcede(){if(board.length === 0){return;}
+function confirmConcede(){if(gameover){return;}
+if(board.length === 0){return;}
 showConfirmDialog("Concede Game?", "Are you sure you want to concede this game?", concede);}
 
 function concede(){if(gameover){return;}
