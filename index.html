@@ -1141,8 +1141,7 @@ function confirmHint(){if (totalHints >= 4){setMessage("No more hints available.
 return;}
 showConfirmDialog("Use Hint?", `This will cost ${penalty((totalHints + 1) * 10)} points.`, giveHint);}
 
-function giveHint(){if(gameover)
-return;
+function giveHint(){if(gameover) {return;}
 
 let revealed = [];
 for(let i=0;i<5;i++){if(hintedPositions.includes(i) || board.some(row => row.colors[i] === "green")){revealed.push(i);}}
@@ -1268,7 +1267,7 @@ html += nowinwords.length ? nowinwords.join(", ") : "None";
 
 document.getElementById("profileWords").innerHTML = html;
 
-document.querySelectorAll(".profileword").forEach(cell=>{cell.addEventListener("click",()=>{if(gameover) return;
+document.querySelectorAll(".profileword").forEach(cell=>{cell.addEventListener("click",()=>{if(gameover) {return;}
 const guessinput = document.getElementById("guess");
 guessinput.value = "";
 guessinput.value = cell.dataset.word.toUpperCase();
@@ -1360,8 +1359,7 @@ saveProfile();}
 
 
 // ------------------------ GAME LOGIC ------------------------------------------------------------
-function submitGuess(){if(gameover)
-return;
+function submitGuess(){if(gameover) {return;}
 
 let guess = document.getElementById("guess").value.trim().toLowerCase();
 
@@ -1771,7 +1769,7 @@ html += "</div>";}
 document.getElementById("keyboard").innerHTML = html;
 
 document.querySelectorAll("#keyboard .key").forEach(key=>{key.addEventListener("click",()=>{
-if(gameover) return;
+if(gameover) {return;}
 const input = document.getElementById("guess");
 const keytext = key.textContent;
 
