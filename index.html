@@ -146,7 +146,7 @@ input:checked + .slider:before{transform:translateX(10px);}
 .profileword{cursor:pointer; color:#7db4ff;}
 #profilePanel{background:#080016;}
 #cheatPanel, #profilePanel{position:absolute; inset:0;}
-#wordInfoPanel{background:#111133; border:1px solid #444; padding:10px; min-height:180px;}
+#wordInfoPanel{background:#111133; border:1px solid #444; padding:10px; min-height:180px; overflow-y:auto;}
 
 #wordPanelWord{color:#ffffff; font-size:24px; font-weight:700; text-align:center;}
 #wordPanelType{color:#ffff00; font-style:italic; text-align:center;}
@@ -589,14 +589,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 </div>
 </div>
 
-<div id="wordInfoPanel">
-<div id="wordPanelWord"></div>
-<div id="wordPanelType"></div>
-<hr>
-<div id="wordPanelDefinition"></div>
-<hr>
-<div id="wordPanelExample"></div>
-</div>
+<div id="wordInfoPanel"></div>
 </div>
 </div>
 
@@ -658,6 +651,7 @@ let totalUndos = 0;
 let hintedPositions = [];
 let previousMatches = dictionary.length;
 let profile = {};
+let wordhistory = [];
 let score = 0;
 let penaltyscore = 0;
 let grayletteruses = {};
@@ -1505,10 +1499,12 @@ window.open(`https://www.thefreedictionary.com/${guess}`,"_blank","noopener,nore
 function updateWordPanel(word){const entry = getWordEntry(word);
 if(!entry){return;}
 
-document.getElementById("wordPanelWord").textContent = word.toUpperCase();
-document.getElementById("wordPanelType").textContent = types[entry[0]];
-document.getElementById("wordPanelDefinition").textContent = entry[1] || "";
-document.getElementById("wordPanelExample").textContent = entry[2] || "";}
+wordhistory.unshift({word:word.toUpperCase(), type:types[entry[0]], definition:entry[1] || "", example:entry[2] || ""});
+let html = "";
+
+for(const item of wordhistory){html += `<div id="wordPanelWord">${item.word}</div><div id="wordPanelType">${item.type}</div><hr><div id="wordPanelDefinition">${item.definition}</div>${item.example ? `<hr><div id="wordPanelExample">${item.example}</div>` : ""}
+<hr>`;}
+document.getElementById("wordInfoPanel").innerHTML = html;}
 
 function evaluateGuess(){const guess = document.getElementById("guess").value.trim().toLowerCase();
 if(!guess){if(evaluateEnabled){evaluateEnabled = false;
@@ -1872,6 +1868,7 @@ osc.stop(ctx.currentTime + 0.75);}
 
 function playClickSound(){if(!soundenabled){return;}
 beep(1200,0.01,"triangle");}
+
 
 // ------------------------ EVENT LISTENERS -------------------------------------------------------
 document.getElementById("guess").addEventListener("keydown",e=>{const input = e.target;
