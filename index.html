@@ -766,7 +766,7 @@ document.getElementById("addWordPopup").style.display = "none";}
 function cancelAddWord(){hideAddWordPopup();
 confirmdefinitionoverride = false;
 addwordfromdictionary = false;
-if(pendinggameover) {loseGameInvalidWords();}}
+if(pendinggameover){loseGameInvalidWords();}}
 
 function getWordEntry(word){word = word.toLowerCase();
 if(word === "schvn"){return [typeids.noun, "The creator of Twordle.", "Legend has it that Schvenn once solved a Twordle without even playing a single turn.", 2];}
@@ -986,8 +986,7 @@ let remaining = answerWord.split("");
 for(let i = 0; i < 5; i++){if(guess[i] === answerWord[i]){colors[i] = "green";
 remaining[i] = null;}}
 
-for(let i = 0; i < 5; i++){if(colors[i] === "green")
-continue;
+for(let i = 0; i < 5; i++){if(colors[i] === "green"){continue;}
 
 const idx = remaining.indexOf(guess[i]);
 if(idx >= 0){colors[i] = "yellow";
@@ -1128,8 +1127,7 @@ updateSidePanels();}
 
 function updateCheatButton(){document.getElementById("cheatButton").textContent = (cheatEnabled ? "🟢 " : "🔴 ") + "Cheat";}
 
-function updatePossibleWords(){if(!cheatEnabled)
-return;
+function updatePossibleWords(){if(!cheatEnabled){return;}
 
 const matches = dictionary.filter(word => wordMatchesBoard(word));
 
@@ -1141,7 +1139,7 @@ function confirmHint(){if (totalHints >= 4){setMessage("No more hints available.
 return;}
 showConfirmDialog("Use Hint?", `This will cost ${penalty((totalHints + 1) * 10)} points.`, giveHint);}
 
-function giveHint(){if(gameover) {return;}
+function giveHint(){if(gameover){return;}
 
 let revealed = [];
 for(let i=0;i<5;i++){if(hintedPositions.includes(i) || board.some(row => row.colors[i] === "green")){revealed.push(i);}}
@@ -1158,7 +1156,7 @@ return;}}}
 function confirmUndo(){if(board.length === 0){return;}
 showConfirmDialog("Undo Last Guess?", `This will cost ${penalty(15)} points.`, undo);}
 
-function undo(){if(gameover || board.length === 0) {return;}
+function undo(){if(gameover || board.length === 0){return;}
 totalUndos++;
 penaltyscore += 15;
 updateLiveScore();
@@ -1236,7 +1234,7 @@ function ensureProfileWord(word){if(!profile[word]){profile[word] = {date:"", co
 
 function updateProfileWords(){const topwords = Object.entries(profile).filter(([word,data]) => data.counts.slice(0,6).reduce((a,b) => a + b, 0) > 0).sort((a,b) => {const awins = a[1].counts.slice(0,6).reduce((x,y) => x + y, 0);
 const bwins = b[1].counts.slice(0,6).reduce((x,y) => x + y, 0);
-if(bwins !== awins) {return bwins - awins;}
+if(bwins !== awins){return bwins - awins;}
 const apos = a[1].counts.findIndex((count,i) => i < 6 && count > 0);
 const bpos = b[1].counts.findIndex((count,i) => i < 6 && count > 0);
 return apos - bpos;}).slice(0,10);
@@ -1267,7 +1265,7 @@ html += nowinwords.length ? nowinwords.join(", ") : "None";
 
 document.getElementById("profileWords").innerHTML = html;
 
-document.querySelectorAll(".profileword").forEach(cell=>{cell.addEventListener("click",()=>{if(gameover) {return;}
+document.querySelectorAll(".profileword").forEach(cell=>{cell.addEventListener("click",()=>{if(gameover){return;}
 const guessinput = document.getElementById("guess");
 guessinput.value = "";
 guessinput.value = cell.dataset.word.toUpperCase();
@@ -1359,7 +1357,7 @@ saveProfile();}
 
 
 // ------------------------ GAME LOGIC ------------------------------------------------------------
-function submitGuess(){if(gameover) {return;}
+function submitGuess(){if(gameover){return;}
 
 let guess = document.getElementById("guess").value.trim().toLowerCase();
 
@@ -1469,7 +1467,7 @@ return;}
 updateEvaluateStatus();}
 
 function lookupThisWord(){let guess = document.getElementById("guess").value.trim().toLowerCase();
-if (!guess) return;
+if(!guess){return;}
 window.open(`https://www.thefreedictionary.com/${guess}`,"_blank","noopener,noreferrer");;}
 
 function updateWordPanel(word){const entry = getWordEntry(word);
@@ -1769,7 +1767,7 @@ html += "</div>";}
 document.getElementById("keyboard").innerHTML = html;
 
 document.querySelectorAll("#keyboard .key").forEach(key=>{key.addEventListener("click",()=>{
-if(gameover) {return;}
+if(gameover){return;}
 const input = document.getElementById("guess");
 const keytext = key.textContent;
 
