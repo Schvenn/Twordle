@@ -1082,7 +1082,7 @@ highscore = Number(data.highscore) || 0;}catch(e){}}}
 
 // ------------------------ CHEAT -----------------------------------------------------------------
 function confirmCheat(){if(cheatEnabled){toggleCheat(); return;}
-if(turn === 0){toggleCheat();
+if(turn === 0 && totalHints == 0){toggleCheat();
 return;}
 showConfirmDialog("Use Cheat?", `This will cost ${turn * 10} points.`, toggleCheat);}
 
@@ -1096,8 +1096,9 @@ document.getElementById("profilePanel").style.display = "none";
 updateProfileButton();
 setMessage("Player Profile turned off.","notice");}
 
-if(turn > 0 && turn <6 && lastCheatTurn !== turn){totalCheats++;
-penaltyscore += turn * 10;
+if(lastCheatTurn !== turn){totalCheats++;
+if(turn > 0){penaltyscore += turn * 10;}
+else if(totalHints > 0){penaltyscore += 10;}
 lastCheatTurn = turn;
 updateLiveScore();}
 
