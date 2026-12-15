@@ -1081,10 +1081,13 @@ highscore = Number(data.highscore) || 0;}catch(e){}}}
 
 
 // ------------------------ CHEAT -----------------------------------------------------------------
-function confirmCheat(){if(cheatEnabled){toggleCheat(); return;}
+function confirmCheat(){if(cheatEnabled){toggleCheat();
+return;}
+
 if(turn === 0 && totalHints == 0){toggleCheat();
 return;}
-showConfirmDialog("Use Cheat?", `This will cost ${turn * 10} points.`, toggleCheat);}
+const cheatcost = (turn === 0) ? 10 : turn * 10;
+showConfirmDialog("Use Cheat?", `This will cost ${cheatcost} points.`, toggleCheat);}
 
 function toggleCheat(){if(gameover){return;}
 if(!cheatEnabled){previousProfileEnabled = profileEnabled;
