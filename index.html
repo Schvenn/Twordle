@@ -325,7 +325,7 @@ While working towards the solution, the score will update:<br>
 
 <p><b>❌ Penalties:</b><br>
 <ul><li>Replaying a known invalid letter costs 1 additional point each time you reuse it, up to a maximum cumulative penalty of 10 points (1+2+3+4).</li>
-<li>Hints costs 10 points each.</li>
+<li>Hints cost and additional 10 points each time they are used.</li>
 <li>Invalid words cost 10 points each.</li>
 <li>5 invalid words in a single game is counted as a loss.</li>
 <li>Undo costs 15 points per use.</li>
@@ -1082,6 +1082,8 @@ highscore = Number(data.highscore) || 0;}catch(e){}}}
 
 // ------------------------ CHEAT -----------------------------------------------------------------
 function confirmCheat(){if(cheatEnabled){toggleCheat(); return;}
+if(turn === 0){toggleCheat();
+return;}
 showConfirmDialog("Use Cheat?", `This will cost ${turn * 10} points.`, toggleCheat);}
 
 function toggleCheat(){if(gameover){return;}
@@ -1141,7 +1143,7 @@ if(revealed.length >= 4){setMessage("No more hints available.","warning");
 return;}
 
 for(let i=0;i<4;i++){if(!revealed.includes(i)){hintedPositions.push(i);
-penaltyscore += 10;
+penaltyscore += penalty((totalHints + 1) * 10);
 updateLiveScore();
 totalHints++;
 updateStats();
@@ -1149,7 +1151,8 @@ updatePossibleWords();
 setMessage("Hint revealed.","notice");
 return;}}}
 
-function confirmUndo(){showConfirmDialog("Undo Last Guess?", `This will cost ${penalty(15)} points.`, undo);}
+function confirmUndo(){if(board.length === 0){return;}
+showConfirmDialog("Undo Last Guess?", `This will cost ${penalty(15)} points.`, undo);}
 
 function undo(){if(gameover || board.length === 0) {return;}
 totalUndos++;
@@ -1549,7 +1552,8 @@ updateProfile("loss");
 document.getElementById("playagain").style.display = "inline-block";
 return;}
 
-function confirmConcede(){showConfirmDialog("Concede Game?", "Are you sure you want to concede this game?", concede);}
+function confirmConcede(){if(board.length === 0){return;}
+showConfirmDialog("Concede Game?", "Are you sure you want to concede this game?", concede);}
 
 function concede(){if(gameover){return;}
 showaddword = false;
