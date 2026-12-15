@@ -535,8 +535,8 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div id="message"></div>
 <div id="board"></div>
 
-<div id="controls"><button id="concedeButton" onclick="concede()">Concede</button> <input id="guess" maxlength="5" autocomplete="off"> <button onclick="submitGuess()">Guess</button> <button id="lookupButton" onclick="lookupThisWord()">Lookup</button></div>
-<div id="secondaryButtons"><button id="hintButton" onclick="giveHint()">Hint</button><button id="evaluateButton" onclick="evaluateGuess()">Evaluate</button><button id="cheatButton" onclick="toggleCheat()">🔴 Cheat</button><button id="undoButton" onclick="undo()">Undo</button></div>
+<div id="controls"><button id="concedeButton" onclick="confirmConcede()">Concede</button> <input id="guess" maxlength="5" autocomplete="off"> <button onclick="submitGuess()">Guess</button> <button id="lookupButton" onclick="lookupThisWord()">Lookup</button></div>
+<div id="secondaryButtons"><button id="hintButton" onclick="confirmHint()">Hint</button><button id="evaluateButton" onclick="evaluateGuess()">Evaluate</button><button id="cheatButton" onclick="confirmCheat()">🔴 Cheat</button><button id="undoButton" onclick="ConfirmUndo()">Undo</button></div>
 <div id="keyboard"></div>
 
 <button id="playagain" onclick="newGame()">Play Again</button></div>
@@ -1081,6 +1081,9 @@ highscore = Number(data.highscore) || 0;}catch(e){}}}
 
 
 // ------------------------ CHEAT -----------------------------------------------------------------
+function confirmCheat(){if(cheatEnabled){toggleCheat(); return;}
+showConfirmDialog("Use Cheat?", `This will cost ${turn * 10} points.`, toggleCheat);}
+
 function toggleCheat(){if(gameover){return;}
 if(!cheatEnabled){previousProfileEnabled = profileEnabled;
 cheatEnabled = true;
@@ -1124,6 +1127,10 @@ document.getElementById("possibleWords").innerHTML = "<b>" + matches.length + (m
 
 
 // ------------------------ HINT & UNDO -----------------------------------------------------------
+function confirmHint(){if(totalHints > 0){giveHint();
+return;}
+showConfirmDialog("Use Hint?", `This will cost ${penalty(10)} points.`, giveHint);}
+
 function giveHint(){if(gameover)
 return;
 
@@ -1141,6 +1148,8 @@ updateStats();
 updatePossibleWords();
 setMessage("Hint revealed.","notice");
 return;}}}
+
+function confirmUndo(){showConfirmDialog("Undo Last Guess?", `This will cost ${penalty(15)} points.`, undo);}
 
 function undo(){if(gameover || board.length === 0) {return;}
 totalUndos++;
@@ -1539,6 +1548,8 @@ updateStats();
 updateProfile("loss");
 document.getElementById("playagain").style.display = "inline-block";
 return;}
+
+function confirmConcede(){showConfirmDialog("Concede Game?", "Are you sure you want to concede this game?", concede);}
 
 function concede(){if(gameover){return;}
 showaddword = false;
