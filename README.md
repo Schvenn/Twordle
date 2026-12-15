@@ -24,7 +24,7 @@ Twordle though, is very, very different, because it:
 - Allows the user to add words to a custom dictionary.
 - Incorporates a full dictionary with definitions and example usage for every word.
 - Allows the user to customize definitions and examples.
-- Provides and interactive keyboard.
+- Provides an interactive keyboard.
 - Adds a concede feature.
 - Adds a lookup feature to validate a play before making a guess.
 - Adds a hint feature to reveal letters in case the player gets stuck.
