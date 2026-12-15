@@ -666,17 +666,13 @@ async function loadDefinitions(){try{const response = await fetch("Definitions.j
 definitions = await response.json();}
 catch(e){console.error("Failed to load definitions.",e);definitions = {};}}
 
-function toggleDictionaryPopup(){const popup = document.getElementById("dictionaryPopup");
-popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
-
 function confirmDictionaryChange(){const selected = Number(document.getElementById("dictionarySelect").value);
 
 if(selected === currentDictionary){return;}
 pendingDictionary = selected;
-toggleDictionaryPopup();}
+showConfirmDialog("Change Dictionary?", "This will immediately start a new game.", changeDictionary);}
 
-function cancelDictionaryChange(){document.getElementById("dictionarySelect").value = currentDictionary;
-toggleDictionaryPopup();}
+function cancelDictionaryChange(){document.getElementById("dictionarySelect").value = currentDictionary;}
 
 function toggleDictionary(){const popup = document.getElementById("viewDictionaryPopup");
 popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
