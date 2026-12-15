@@ -1503,7 +1503,7 @@ wordhistory.unshift({word:word.toUpperCase(), type:types[entry[0]], definition:e
 let html = "";
 
 for(const item of wordhistory){html += `<div id="wordPanelWord">${item.word}</div>
-<div style="display:flex;justify-content:space-between;align-items:center;"><div id="wordPanelType">${item.type}</div>${definitionLink(item.word.toLowerCase())}</div>
+<div style="position:relative;text-align:center;"><div id="wordPanelType">${item.type}</div><div style="position:absolute;top:0;right:0;">${definitionLink(item.word.toLowerCase())}</div></div>
 <hr><div id="wordPanelDefinition">${item.definition}</div>${item.example ? `<hr><div id="wordPanelExample">${item.example}</div>` : ""}
 <hr>`;}
 document.getElementById("wordInfoPanel").innerHTML = html;}
