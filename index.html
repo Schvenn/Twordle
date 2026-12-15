@@ -1080,7 +1080,8 @@ highscore = Number(data.highscore) || 0;}catch(e){}}}
 
 
 // ------------------------ CHEAT -----------------------------------------------------------------
-function confirmCheat(){if(cheatEnabled){toggleCheat();
+function confirmCheat(){if(gameover){return;}
+if(cheatEnabled){toggleCheat();
 return;}
 
 if(lastCheatTurn === turn || (turn === 0 && totalHints == 0)){toggleCheat();
@@ -1135,7 +1136,8 @@ document.getElementById("possibleWords").innerHTML = "<b>" + matches.length + (m
 
 
 // ------------------------ HINT & UNDO -----------------------------------------------------------
-function confirmHint(){if (totalHints >= 4){setMessage("No more hints available.","warning");
+function confirmHint(){if(gameover){return;}
+if (totalHints >= 4){setMessage("No more hints available.","warning");
 return;}
 showConfirmDialog("Use Hint?", `This will cost ${penalty((totalHints + 1) * 10)} points.`, giveHint);}
 
@@ -1153,7 +1155,8 @@ updatePossibleWords();
 setMessage("Hint revealed.","notice");
 return;}}}
 
-function confirmUndo(){if(board.length === 0){return;}
+function confirmUndo(){if(gameover){return;}
+if(board.length === 0){return;}
 showConfirmDialog("Undo Last Guess?", `This will cost ${penalty(15)} points.`, undo);}
 
 function undo(){if(gameover || board.length === 0){return;}
