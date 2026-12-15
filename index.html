@@ -1137,7 +1137,8 @@ document.getElementById("possibleWords").innerHTML = "<b>" + matches.length + (m
 
 
 // ------------------------ HINT & UNDO -----------------------------------------------------------
-function confirmHint(){if (totalHints >= 4){giveHint;}
+function confirmHint(){if (totalHints >= 4){setMessage("No more hints available.","warning");
+return;}
 showConfirmDialog("Use Hint?", `This will cost ${penalty((totalHints + 1) * 10)} points.`, giveHint);}
 
 function giveHint(){if(gameover)
@@ -1145,9 +1146,6 @@ return;
 
 let revealed = [];
 for(let i=0;i<5;i++){if(hintedPositions.includes(i) || board.some(row => row.colors[i] === "green")){revealed.push(i);}}
-
-if(revealed.length >= 4){setMessage("No more hints available.","warning");
-return;}
 
 for(let i=0;i<4;i++){if(!revealed.includes(i)){hintedPositions.push(i);
 penaltyscore += penalty((totalHints + 1) * 10);
