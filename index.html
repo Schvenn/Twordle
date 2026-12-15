@@ -1135,9 +1135,7 @@ document.getElementById("possibleWords").innerHTML = "<b>" + matches.length + (m
 
 
 // ------------------------ HINT & UNDO -----------------------------------------------------------
-function confirmHint(){if(totalHints > 0){giveHint();
-return;}
-showConfirmDialog("Use Hint?", `This will cost ${penalty(10)} points.`, giveHint);}
+function confirmHint(){showConfirmDialog("Use Hint?", `This will cost ${penalty(10)} points.`, giveHint);}
 
 function giveHint(){if(gameover)
 return;
