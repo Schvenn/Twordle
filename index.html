@@ -1151,6 +1151,7 @@ penaltyscore += penalty((totalHints + 1) * 10);
 updateLiveScore();
 totalHints++;
 updateStats();
+if(cheatEnabled){toggleCheat();}
 updatePossibleWords();
 setMessage("Hint revealed.","notice");
 return;}}}
