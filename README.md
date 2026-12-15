@@ -1,0 +1,45 @@
+## TWORDLE ©
+Twordle on Github is a WORDLE™ inspired clone created by Schvenn and is licensed under the MIT License.
+
+This version was created with the intent of allowing people to play multiple rounds per day, and learn strategies.
+
+[Original Wordle](https://www.nytimes.com/games/wordle/index.html) | [Original Creator](https://www.nytimes.com/2022/01/03/technology/wordle-word-game-creator.html) | [Ownership](https://www.nytco.com/press/the-new-york-times-acquires-wordle/)
+
+Twordle is an independently developed word game and is not affiliated with or endorsed by The New York Times Company.
+
+Twordle though, is very, very different, because it:
+
+- Allows infinite plays, rather than one game per day.
+- Adds custom sounds, which can be enabled or disabled.
+- Provides help and scoring explanations.
+- Adds a "Pro" level with much greater difficulty.
+- Adds a rewarding scoring feature.
+- Adds a speed and round bonus for fast and efficient solves.
+- Has hidden Easter eggs for studious players.
+- Adds a "learn a word" feature for teaching the player a new word every game.
+- Provides player statistics and a player profile.
+- Allows saving of a default first word.
+- Uses a much larger dictionary.
+- Allows selection between 3 different dictionary levels.
+- It allows the user to add words to a custom dictionary.
+- Incorporates a full dictionary with definitions and example usage for every word.
+- Allows the user to customize definitions and examples.
+- Provides and interactive keyboard.
+- Adds a concede feature.
+- Adds a lookup feature to validate a play before making a guess.
+- Adds a hint feature to reveal letters in case the player gets stuck.
+- Adds an evaluate feature to estimate the number of possible matches remaining based upon a guess, either real-time or for specific words.
+- Adds an undo feature.
+- Provides statistics regarding top winning words and words that have never helped the player win.
+- Provides a definition and example for every word, as it's played.
+- Allows the user to lookup definitions on external resource [The Free Dictionary](thefreedictionary.com)
+- Allows the user to send a text based version of their result to social media platforms.
+- Allows the user to send an image based version of their result to social media platforms.
+- Allows the user to save an image of their result for future posterity or for sharing on social media platforms.
+- Is designed to work on both desktop and mobile based platforms.
+- Can be installed as a PWA (Progressive Web App), making it indistinguishable from other apps.
+- Is available via SSL (HTTPS) for added security.
+- Does not advertise to you or track you.
+- Is hosted on GitHub for full code transparency.
+- Is provided under the MIT permissive license.
+<img width="1439" height="1274" alt="image" src="https://github.com/user-attachments/assets/56a9c6f5-096a-4243-9f94-a5734920f610" />
