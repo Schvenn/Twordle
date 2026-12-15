@@ -29,7 +29,9 @@ Twordle though, is very, very different, because it:
 - Adds a lookup feature to validate a play before making a guess.
 - Adds a hint feature to reveal letters in case the player gets stuck.
 - Adds an evaluate feature to estimate the number of possible matches remaining based upon a guess, either real-time or for specific words.
+- Adds a cheat feature to show all matching words from the current dictionary, based on known letters.
 - Adds an undo feature.
+- Provides confirmation dialogue before performing activities that cost points or erase data, including: clearing stats or profile, using concede, cheat, hint and undo.
 - Provides statistics regarding top winning words and words that have never helped the player win.
 - Provides a definition and example for every word, as it's played.
 - Allows the user to lookup definitions on external resource [The Free Dictionary](thefreedictionary.com)
