@@ -950,8 +950,11 @@ document.getElementById("dictionarySection").style.display = promode ? "none" : 
 
 if(promode){currentDictionary = 3;
 dictionary = buildDictionary(3);
-document.getElementById("dictionarySelect").value = "3";
-newGame();}}
+document.getElementById("dictionarySelect").value = "3";}
+else{currentDictionary = 1;
+dictionary = buildDictionary(1);
+document.getElementById("dictionarySelect").value = "1";}
+newGame();}
 
 
 // ------------------------ SCORING ---------------------------------------------------------------
