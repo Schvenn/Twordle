@@ -51,7 +51,7 @@ th{background:#227; font-weight:bold;}
 .popupHeader{flex-shrink:0; background:#222; padding:5px; border-bottom:1px solid #444;}
 .popupBody{padding:25px; overflow-y:auto;}
 
-#confirmContent,#addWordContent{background:#222; border:1px solid #555; border-radius:8px; padding:10px; max-width:350px; width:100%; box-sizing:border-box; text-align:center;}
+#confirmContent, #addWordContent{background:#222; border:1px solid #555; border-radius:8px; padding:10px; max-width:350px; width:100%; box-sizing:border-box; text-align:center;}
 
 #customWordDefinition{top-margin:10px; width:300px; height:80px; font-size:14px; text-transform:none; text-align:left; resize:vertical; padding:5px; box-sizing:border-box;}
 .addWordLink{color:#ffff00!important; cursor:pointer; font-weight:bold; font-size:18px;}
@@ -63,10 +63,10 @@ th{background:#227; font-weight:bold;}
 #addCustomWordText{text-align:left;}
 #customWordExample{top-margin:10px; width:300px; height:40px; font-size:14px; text-transform:none; text-align:left; resize:vertical; padding:5px; box-sizing:border-box;}
 
+#confirmDialog{display:none; position:fixed; inset:0; background:rgba(0,0,0,.8); justify-content:center; align-items:center; box-sizing:border-box; z-index:1100; padding:5px;}
 #confirmContent h3{margin-top:10px; margin-bottom:15px;}
 #confirmContent p{margin:5px 0 12px;}
 #confirmContent button{margin:0 5px;}
-#toggleConfirm{font-size:12px;}
 
 #firstGuess,#editCustomDictionary,#saveGuess,#profileConfirm{margin-top:5px;}
 #saveGuess{background:#225555; border:1px solid #4466aa; border-radius:6px; color:#fff;}
@@ -336,23 +336,6 @@ So, keep penalties in mind if you want to keep your average score up, because th
 </div>
 </div>
 
-<div id="confirmPopup" onclick="if(event.target===this)toggleConfirm()">
-<div id="confirmContent">
-<h3>Are you sure you want to clear your statistics?</h3>
-<p>This will permanently erase all your wins, losses, hints and invalid words.</p>
-<button onclick="clearCookie()">Yes, Clear Stats</button>
-<button onclick="toggleConfirm()">Cancel</button>
-</div></div>
-
-<div id="dictionaryPopup" onclick="if(event.target===this)toggleDictionaryPopup()">
-<div id="confirmContent">
-<h3>Change Dictionary?</h3>
-<p>Changing dictionaries will immediately start a new game.</p>
-<button onclick="changeDictionary()">Yes, Change Dictionary</button>
-<button onclick="cancelDictionaryChange()">Cancel</button>
-</div>
-</div>
-
 <div id="definitionPopup">
 <div id="definitionContent">
 <button onclick="toggleDefinition()">X</button>
@@ -378,32 +361,6 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div style="text-align:center;">
 <span class="submitDictionary" onclick="submitDictionary()">Submit Dictionary Updates</span>
 </div>
-</div>
-</div>
-
-<div id="deleteCustomWordPopup" style="display:none;" onclick="if(event.target===this)toggleDeleteCustomWordPopup()">
-<div id="confirmContent">
-<h3>Remove Custom Word?</h3>
-<p>Are you sure you want to remove <b id="deleteCustomWordLabel"></b> from your custom dictionary?</p>
-<button onclick="confirmDeleteCustomWord()">Yes, Remove Word</button><button onclick="toggleDeleteCustomWordPopup()">Cancel</button>
-</div>
-</div>
-
-<div id="profilePopup" onclick="if(event.target===this)toggleProfileConfirm()">
-<div id="confirmContent">
-<h3>Are you sure you want to clear your player profile?</h3>
-<p>This will permanently erase all your word tracking, wins, and losses.</p>
-<button onclick="clearProfile()">Yes, Clear Profile</button>
-<button onclick="toggleProfileConfirm()">Cancel</button>
-</div>
-</div>
-
-<div id="firstGuessPopup" onclick="if(event.target===this)toggleFirstGuessConfirm()">
-<div id="confirmContent">
-<h3>Clear Saved First Guess?</h3>
-<p>Are you sure you want to clear the saved first guess "<span id="firstGuessWord"></span>"?</p>
-<button onclick="clearFirstGuess()">Yes, Clear First Guess</button>
-<button onclick="toggleFirstGuessConfirm()">Cancel</button>
 </div>
 </div>
 
@@ -458,6 +415,14 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <br><br>
 <button onclick="copyShare()">📋 Copy</button>
 <button onclick="toggleShare()">Close</button>
+</div>
+</div>
+
+<div id="confirmDialog" onclick="if(event.target===this)closeConfirmDialog()">
+<div id="confirmContent"><h3 id="confirmTitle">Confirm Action</h3>
+<p id="confirmMessage"></p>
+<button id="confirmYes" onclick="confirmDialogYes()">Confirm</button>
+<button onclick="closeConfirmDialog()">Cancel</button>
 </div>
 </div>
 
@@ -544,8 +509,8 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div><input id="saveGuess" maxlength="5" autocomplete="off"><br>
 <span class="sectionLink" id="firstGuess" onclick="saveGuess()">📌 Save First Guess</span></div>
 <hr>
-<div><span class="sectionLink" onclick="toggleConfirm()">⛔ Clear Stats</span></div>
-<div><span class="sectionLink" id="profileConfirm" onclick="toggleProfileConfirm()">⛔ Clear Profile</span></div>
+<div><span class="sectionLink" onclick="confirmClearStats()">⛔ Clear Stats</span></div>
+<div><span class="sectionLink" id="profileConfirm" onclick="confirmClearProfile()">⛔ Clear Profile</span></div>
 <hr>
 </div>
 
@@ -613,6 +578,7 @@ WORDLE&trade; is a trademark of The New York Times Company.</td></tr></table>
 <script>
 // ------------------------ DEFINE VARIABLES ------------------------------------------------------
 let firstload = true;
+let confirmcallback = null;
 let dictionary = [];
 let pendingDictionary = null;
 let currentDictionary = 2;
@@ -865,8 +831,10 @@ function toggleCustomDictionary(){const popup = document.getElementById("customD
 popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
 function deleteCustomWord(word){pendingdeleteword = word;
-document.getElementById("deleteCustomWordLabel").textContent = word.toUpperCase();
-toggleDeleteCustomWordPopup();}
+showConfirmDialog("Remove Custom Word?", `Are you sure you want to remove <b>${word.toUpperCase()}</b> from your custom dictionary?`, ()=>{delete customdictionary[pendingdeleteword];
+updateCustomDictionary();
+pendingdeleteword = "";
+refreshCustomDictionary();});}
 
 function refreshCustomDictionary(){let html = "";
 const words = Object.keys(customdictionary).sort();
@@ -882,15 +850,6 @@ html += `<div class="customdictionaryword">
 <span class="deletecustomword" onclick="deleteCustomWord('${word}')">❌</span></div></div>`;}
 html += `<br>`;}
 document.getElementById("customDictionaryList").innerHTML = html;}
-
-function toggleDeleteCustomWordPopup(){const popup = document.getElementById("deleteCustomWordPopup");
-popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
-
-function confirmDeleteCustomWord(){delete customdictionary[pendingdeleteword];
-updateCustomDictionary();
-pendingdeleteword = "";
-toggleDeleteCustomWordPopup();
-refreshCustomDictionary();}
 
 function newCustomWord(){confirmdefinitionoverride = false;
 addwordfromdictionary = true;
@@ -913,6 +872,18 @@ ${a}`;
 window.location.href =
 `${decodeHex("6d61696c746f")}:${decodeHex("73636876656e6e4073636876656e6e2e6361")}?${decodeHex("7375626a656374")}=${encodeURIComponent(decodeHex("54776f72646c652044696374696f6e617279205375626d697373696f6e"))}&${decodeHex("626f6479")}=${encodeURIComponent(b)}`;}
 
+
+// ------------------------ CONFIRMATION DIALOG ---------------------------------------------------
+function showConfirmDialog(title,message,callback){document.getElementById("confirmTitle").textContent = title;
+document.getElementById("confirmMessage").innerHTML = message;
+confirmcallback = callback;
+document.getElementById("confirmDialog").style.display = "flex";}
+
+function closeConfirmDialog(){document.getElementById("confirmDialog").style.display = "none";
+confirmcallback = null;}
+
+function confirmDialogYes(){if(confirmcallback){confirmcallback();}
+closeConfirmDialog();}
 
 // ------------------------ TOGGLES ---------------------------------------------------------------
 function toggleSection(header,id){let section = document.getElementById(id);
@@ -1239,7 +1210,7 @@ if(!firstguess){const cookie = document.cookie.split("; ").find(row=>row.startsW
 if(cookie){firstguess = decodeURIComponent(cookie.substring("twordleFirstGuess=".length));}}
 document.getElementById("saveGuess").value = firstguess.toUpperCase();}
 
-function toggleProfileConfirm(){const popup=document.getElementById("profilePopup");popup.style.display=popup.style.display==="flex"?"none":"flex";}
+function confirmClearProfile(){showConfirmDialog("Clear Player Profile?", "This will permanently erase all your word tracking, wins, and losses.", clearProfile);}
 
 function clearProfile(){try{document.cookie = "twordleProfile=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";}catch(e){}
 try{localStorage.removeItem("twordleProfile");}catch(e){}
@@ -1306,7 +1277,7 @@ if(result === "loss"){profile[word].counts[i + 6]++;}}}
 // ------------------------ FIRST GUESS -----------------------------------------------------------
 function saveGuess(){const guess = document.getElementById("saveGuess").value.toLowerCase().trim();
 
-if(!guess){if(firstguess){toggleFirstGuessConfirm();}
+if(!guess){if(firstguess){showConfirmDialog("Clear Saved First Guess?", `Are you sure you want to clear "${firstguess.toUpperCase()}"?`, clearFirstGuess);}
 return;}
 
 if(!/^[a-z]{5}$/.test(guess)){setMessage("Enter a valid five-letter word.");
@@ -1320,15 +1291,10 @@ try{document.cookie = "twordleFirstGuess=" + encodeURIComponent(guess) + "; max-
 firstguess = guess;
 setMessage(`First guess saved: ${guess.toUpperCase()}`);}
 
-function toggleFirstGuessConfirm(){document.getElementById("firstGuessWord").textContent = firstguess.toUpperCase();
-const popup = document.getElementById("firstGuessPopup");
-popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
-
 function clearFirstGuess(){try{localStorage.removeItem("twordleFirstGuess");}catch(e){}
 try{document.cookie = "twordleFirstGuess=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";}catch(e){}
 firstguess = "";
 document.getElementById("saveGuess").value = "";
-toggleFirstGuessConfirm();
 setMessage("Saved first guess cleared.","notice");}
 
 
@@ -1350,7 +1316,7 @@ totalInvalidWords = Number(data.totalInvalidWords) || 0;
 totalCheats = Number(data.totalCheats) || 0;
 totalUndos = Number(data.totalUndos) || 0;}catch(e){console.warn("Unable to load TWORDLE stats.");}}}
 
-function toggleConfirm(){const popup=document.getElementById("confirmPopup");popup.style.display=popup.style.display==="flex"?"none":"flex";}
+function confirmClearStats(){showConfirmDialog("Clear Statistics?", "This will permanently erase all your wins, losses, hints and invalid words.", clearCookie);}
 
 function clearCookie(){try{document.cookie = "twordleStats=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";}catch(e){}
 try{localStorage.removeItem("twordleStats");}catch(e){}
