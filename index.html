@@ -1582,6 +1582,9 @@ document.getElementById("playagain").style.display = "inline-block";
 return;}
 
 function concede(){if(gameover){return;}
+showaddword = false;
+pendingcustomword = "";
+pendinggameover = false;
 finalizeScore();
 clearInterval(timerinterval);
 gameover = true;
