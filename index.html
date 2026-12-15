@@ -1636,6 +1636,8 @@ updateProfileButton();
 
 document.getElementById("playagain").style.display = "none";
 
+wordhistory = [];
+document.getElementById("wordInfoPanel").innerHTML = "";
 document.getElementById("guess").value = firstguess ? firstguess.toUpperCase() : "";
 
 setMessage("");
@@ -1651,8 +1653,6 @@ if(firstguess){submitGuess();}
 
 updateProfileWords();
 updateSidePanels();
-wordhistory = [];
-document.getElementById("wordInfoPanel").innerHTML = "";
 document.getElementById("possibleWords").innerHTML = "";
 startTimer();
 beep(523,0.10,"sine", 0.02);
