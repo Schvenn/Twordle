@@ -1084,10 +1084,7 @@ highscore = Number(data.highscore) || 0;}catch(e){}}}
 function confirmCheat(){if(cheatEnabled){toggleCheat();
 return;}
 
-if(lastCheatTurn === turn){toggleCheat();
-return;}
-
-if(turn === 0 && totalHints == 0){toggleCheat();
+if(lastCheatTurn === turn || (turn === 0 && totalHints == 0)){toggleCheat();
 return;}
 
 const cheatcost = (turn === 0) ? 10 : turn * 10;
