@@ -1090,7 +1090,6 @@ return;}
 const cheatcost = (turn === 0) ? 10 : turn * 10;
 showConfirmDialog("Use Cheat?", `This will cost ${cheatcost} points.`, toggleCheat);}
 
-
 function toggleCheat(){if(gameover){return;}
 if(!cheatEnabled){previousProfileEnabled = profileEnabled;
 cheatEnabled = true;
@@ -1101,11 +1100,14 @@ document.getElementById("profilePanel").style.display = "none";
 updateProfileButton();
 setMessage("Player Profile turned off.","notice");}
 
-if(lastCheatTurn !== turn){totalCheats++;
-if(turn > 0){penaltyscore += turn * 10;}
-else if(totalHints > 0){penaltyscore += 10;}
+if(lastCheatTurn !== turn){if(turn > 0){totalCheats++;
+penaltyscore += turn * 10;
 lastCheatTurn = turn;
 updateLiveScore();}
+else if(totalHints > 0){totalCheats++;
+penaltyscore += 10;
+lastCheatTurn = turn;
+updateLiveScore();}}
 
 beep(500,0.05,"triangle",0.03);
 setTimeout(()=>beep(700,0.05,"triangle",0.03),50);
