@@ -21,7 +21,7 @@ Twordle though, is very, very different, because it:
 - Allows saving of a default first word.
 - Uses a much larger dictionary.
 - Allows selection between 3 different dictionary levels.
-- It allows the user to add words to a custom dictionary.
+- Allows the user to add words to a custom dictionary.
 - Incorporates a full dictionary with definitions and example usage for every word.
 - Allows the user to customize definitions and examples.
 - Provides and interactive keyboard.
