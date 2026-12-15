@@ -1091,7 +1091,8 @@ if(turn === 0 && totalHints == 0){toggleCheat();
 return;}
 
 const cheatcost = (turn === 0) ? 10 : turn * 10;
-showConfirmDialog("Use Cheat?", `This will cost ${cheatcost} points.`, toggleCheat);+}
+showConfirmDialog("Use Cheat?", `This will cost ${cheatcost} points.`, toggleCheat);}
+
 
 function toggleCheat(){if(gameover){return;}
 if(!cheatEnabled){previousProfileEnabled = profileEnabled;
