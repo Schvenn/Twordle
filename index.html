@@ -1963,11 +1963,10 @@ const colors = scoreGuess(guess,demoword);
 updateWordPanel(guess);
 board.push({word:guess.toUpperCase(), colors:colors, revealed:[false,false,false,false,false]});
 board.activeRow = board.length - 1;
+updateKeyboard(guess,colors);
 renderBoard();
 revealRow(board.length - 1);
 await new Promise(resolve=>setTimeout(resolve,1200));
-updateKeyboard(guess,colors);
-renderBoard();
 
 if(guess === demoword){setMessage(`<div>🤖 Solved!<br>${demoword.toUpperCase()}</div>`,"solved");
 await new Promise(resolve => setTimeout(resolve, 2000));
