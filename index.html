@@ -1950,9 +1950,12 @@ let candidates = [...dictionary];
 let demoturn = 0;
 setMessage("<div>🤖 Demonstration Mode<br><small>Press any key or click to play</small></div>","notice");
 
-while(demoturn < 6 && demomode){const guesspool = demoturn >= 4 ? candidates : candidates.filter(word => {const entry = getWordEntry(word);
+while(demoturn < 6 && demomode){const starters = ["slate","round","wimpy"];
+let guess;
+if(demoturn < starters.length && candidates.includes(starters[demoturn])){guess = starters[demoturn];}
+else{const guesspool = candidates.filter(word=>{const entry = getWordEntry(word);
 return entry && entry[3] === 1;});
-const guess = guesspool.length ? guesspool[Math.floor(Math.random() * guesspool.length)] : candidates[Math.floor(Math.random() * candidates.length)];
+guess = guesspool.length ? guesspool[Math.floor(Math.random() * guesspool.length)] : candidates[Math.floor(Math.random() * candidates.length)];}
 document.getElementById("guess").value = "";
 
 for(const letter of guess){if(!demomode){return;}
