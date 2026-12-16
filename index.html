@@ -1453,10 +1453,7 @@ wins++;
 totalWinTurns += board.length;
 updateProfile("win");
 updateStats();
-beep(523,0.08,"triangle");
-setTimeout(() => beep(659,0.08,"triangle"),80);
-setTimeout(() => beep(784,0.10,"triangle"),160);
-setTimeout(() => beep(1047,0.35,"square"),250);
+playWinSound();
 return;}
 turn++;
 
@@ -1853,6 +1850,11 @@ function specialKeySound(){beep(600,0.01,"triangle");}
 function playInvalidActionSound(){beep(220,0.04,"square",0.03);
 setTimeout(() => beep(180,0.05,"square",0.03),40);}
 
+function playWinSound(){beep(523,0.08,"triangle");
+setTimeout(()=>beep(659,0.08,"triangle"),80);
+setTimeout(()=>beep(784,0.10,"triangle"),160);
+setTimeout(()=>beep(1047,0.35,"square"),250);}
+
 function playLoseSound(){if(!soundenabled){return;}
 const ctx = new AudioContext();
 const osc = ctx.createOscillator();
@@ -1973,7 +1975,8 @@ renderBoard();
 revealRow(board.length - 1);
 await new Promise(resolve=>setTimeout(resolve,1200));
 
-if(guess === demoword){setMessage(`<div>🤖 Solved!<br>${demoword.toUpperCase()}</div>`,"solved");
+if(guess === demoword){playWinSound();
+setMessage(`<div>🤖 Solved!<br>${demoword.toUpperCase()}</div>`,"solved");
 await new Promise(resolve => setTimeout(resolve, 2000));
 break;}
 candidates = candidates.filter(word => {const test = scoreGuess(guess,word);
@@ -1985,7 +1988,8 @@ await new Promise(resolve => setTimeout(resolve, 1000));}
 
 if(!demomode){break;}
 
-if(demoturn >= 6){setMessage(`<div>🤖 Failed.<br>Answer: ${demoword.toUpperCase()}</div>`,"error");}
+if(demoturn >= 6){playLoseSound();
+setMessage(`<div>🤖 Failed.<br>Answer: ${demoword.toUpperCase()}</div>`,"error");}
 await new Promise(resolve => setTimeout(resolve, 3000));}}
 
 updatescale();
