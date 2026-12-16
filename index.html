@@ -1083,7 +1083,9 @@ highscore = Number(data.highscore) || 0;}catch(e){}}}
 
 
 // ------------------------ CHEAT -----------------------------------------------------------------
-function confirmCheat(){if(gameover){return;}
+function confirmCheat(){if(gameover){playInvalidActionSound();
+return;}
+
 if(cheatEnabled){toggleCheat();
 return;}
 
@@ -1093,8 +1095,7 @@ return;}
 const cheatcost = (turn === 0) ? 10 : turn * 10;
 showConfirmDialog("Use Cheat?", `This will cost ${cheatcost} points.`, toggleCheat);}
 
-function toggleCheat(){if(gameover){return;}
-if(!cheatEnabled){previousProfileEnabled = profileEnabled;
+function toggleCheat(){if(!cheatEnabled){previousProfileEnabled = profileEnabled;
 cheatEnabled = true;
 
 if(profileEnabled){profileEnabled = false;
@@ -1139,14 +1140,13 @@ document.getElementById("possibleWords").innerHTML = "<b>" + matches.length + (m
 
 
 // ------------------------ HINT & UNDO -----------------------------------------------------------
-function confirmHint(){if(gameover){return;}
+function confirmHint(){if(gameover || turn === 0){playInvalidActionSound();
+return;}
 if (totalHints >= 4){setMessage("No more hints available.","warning");
 return;}
 showConfirmDialog("Use Hint?", `This will cost ${penalty((totalHints + 1) * 10)} points.`, giveHint);}
 
-function giveHint(){if(gameover){return;}
-
-let revealed = [];
+function giveHint(){let revealed = [];
 for(let i=0;i<5;i++){if(hintedPositions.includes(i) || board.some(row => row.colors[i] === "green")){revealed.push(i);}}
 
 for(let i=0;i<4;i++){if(!revealed.includes(i)){hintedPositions.push(i);
@@ -1159,7 +1159,8 @@ updatePossibleWords();
 setMessage("Hint revealed.","notice");
 return;}}}
 
-function confirmUndo(){if(gameover){return;}
+function confirmUndo(){if(gameover || turn === 0){playInvalidActionSound();
+return;}
 if(board.length === 0){return;}
 showConfirmDialog("Undo Last Guess?", `This will cost ${penalty(15)} points.`, undo);}
 
@@ -1560,11 +1561,13 @@ updateProfile("loss");
 document.getElementById("playagain").style.display = "inline-block";
 return;}
 
-function confirmConcede(){if(gameover){return;}
+function confirmConcede(){if(gameover){playInvalidActionSound();
+return;}
+
 if(board.length === 0){return;}
 showConfirmDialog("Concede Game?", "Are you sure you want to concede this game?", concede);}
 
-function concede(){if(gameover){return;}
+function concede(){if(gameover || turn === 0){return;}
 showaddword = false;
 pendingcustomword = "";
 pendinggameover = false;
@@ -1842,6 +1845,12 @@ osc.stop(audiocontext.currentTime + duration);
 osc.onended = ()=>{osc.disconnect();
 gain.disconnect();};}
 
+function playClickSound(){if(!soundenabled){return;}
+beep(1200,0.01,"triangle");}
+
+function playInvalidActionSound(){beep(220,0.04,"square",0.03);
+setTimeout(()=>beep(180,0.05,"square",0.03),40);}
+
 function playLoseSound(){if(!soundenabled){return;}
 const ctx = new AudioContext();
 const osc = ctx.createOscillator();
@@ -1855,9 +1864,6 @@ gain.gain.setValueAtTime(0.03,ctx.currentTime);
 gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.75);
 osc.start();
 osc.stop(ctx.currentTime + 0.75);}
-
-function playClickSound(){if(!soundenabled){return;}
-beep(1200,0.01,"triangle");}
 
 
 // ------------------------ EVENT LISTENERS -------------------------------------------------------
