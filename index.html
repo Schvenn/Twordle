@@ -1874,15 +1874,13 @@ beep(250,0.01,"square");
 return;}
 
 if(e.key.length === 1) beep(800,0.01,"triangle");
-if(e.key === "Backspace") specialKeySound();
-if(e.key === "Delete") specialKeySound();
+if(e.key === "Backspace" || e.key === "Delete") specialKeySound();
 
 if(e.key === "Enter"){if(gameover){newGame();}
 else{submitGuess();}}});
 
 document.getElementById("saveGuess").addEventListener("keydown",e=>{if(e.key.length === 1) beep(800,0.01,"triangle");
-if(e.key === "Backspace") specialKeySound();
-if(e.key === "Delete") specialKeySound();
+if(e.key === "Backspace" || e.key === "Delete") specialKeySound();
 
 if(e.key === "Enter"){saveGuess();}});
 
