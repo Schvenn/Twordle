@@ -827,7 +827,7 @@ function toggleCustomDictionary(){const popup = document.getElementById("customD
 popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
 function deleteCustomWord(word){pendingdeleteword = word;
-showConfirmDialog("Remove Custom Word?", `Are you sure you want to remove <b>${word.toUpperCase()}</b> from your custom dictionary?`, ()=>{delete customdictionary[pendingdeleteword];
+showConfirmDialog("Remove Custom Word?", `Are you sure you want to remove <b>${word.toUpperCase()}</b> from your custom dictionary?`, () => {delete customdictionary[pendingdeleteword];
 updateCustomDictionary();
 pendingdeleteword = "";
 refreshCustomDictionary();});}
@@ -975,7 +975,7 @@ else{timer.style.color = "#7cff7c";}}
 function startTimer(){clearInterval(timerinterval);
 timerremaining = 60;
 updateTimer();
-timerinterval = setInterval(()=>{if(gameover){clearInterval(timerinterval);
+timerinterval = setInterval(() => {if(gameover){clearInterval(timerinterval);
 return;}
 
 if(timerremaining > 0){timerremaining--;
@@ -1072,7 +1072,7 @@ try{document.cookie = "twordleScores=" + encodeURIComponent(scores) + "; max-age
 function loadScores(){let scores = null;
 try{scores = localStorage.getItem("twordleScores");}catch(e){}
 
-if(!scores){const cookie = document.cookie.split("; ").find(row=>row.startsWith("twordleScores="));
+if(!scores){const cookie = document.cookie.split("; ").find(row => row.startsWith("twordleScores="));
 
 if(cookie){scores = decodeURIComponent(
 cookie.substring("twordleScores=".length));}}
@@ -1115,8 +1115,8 @@ lastCheatTurn = turn;
 updateLiveScore();}}
 
 beep(500,0.05,"triangle",0.03);
-setTimeout(()=>beep(700,0.05,"triangle",0.03),50);
-setTimeout(()=>beep(900,0.08,"triangle",0.03),100);
+setTimeout(() => beep(700,0.05,"triangle",0.03),50);
+setTimeout(() => beep(900,0.08,"triangle",0.03),100);
 
 document.getElementById("cheatPanel").style.display = "block";}
 
@@ -1170,8 +1170,8 @@ function undo(){totalUndos++;
 penaltyscore += 15;
 updateLiveScore();
 beep(1000,0.03,"triangle", 0.03);
-setTimeout(()=>beep(850,0.03,"triangle", 0.03),30);
-setTimeout(()=>beep(700,0.05,"triangle", 0.03),60);
+setTimeout(() => beep(850,0.03,"triangle", 0.03),30);
+setTimeout(() => beep(700,0.05,"triangle", 0.03),60);
 board.pop();
 usedWords.pop();
 rebuildScore();
@@ -1224,7 +1224,7 @@ loadCustomDictionary();
 firstguess = "";
 try{firstguess = localStorage.getItem("twordleFirstGuess") || "";}catch(e){}
 
-if(!firstguess){const cookie = document.cookie.split("; ").find(row=>row.startsWith("twordleFirstGuess="));
+if(!firstguess){const cookie = document.cookie.split("; ").find(row => row.startsWith("twordleFirstGuess="));
 if(cookie){firstguess = decodeURIComponent(cookie.substring("twordleFirstGuess=".length));}}
 document.getElementById("saveGuess").value = firstguess.toUpperCase();}
 
@@ -1267,14 +1267,14 @@ html += "</table><br>";
 
 html += "<hr><h3>Words Without a Win:</h3>";
 html += "<table border='1' style='width:100%; border-collapse:collapse; text-align:center;'>";
-const nowinwords = Object.entries(profile).filter(([word,data])=>{const wins = data.counts.slice(0,6).reduce((a,b)=>a+b,0);
-const losses = data.counts.slice(6,12).reduce((a,b)=>a+b,0);
-return wins === 0 && losses > 0;}).map(([word])=>word.toUpperCase()).sort();
+const nowinwords = Object.entries(profile).filter(([word,data]) => {const wins = data.counts.slice(0,6).reduce((a,b) => a+b,0);
+const losses = data.counts.slice(6,12).reduce((a,b) => a+b,0);
+return wins === 0 && losses > 0;}).map(([word]) => word.toUpperCase()).sort();
 html += nowinwords.length ? nowinwords.join(", ") : "None";
 
 document.getElementById("profileWords").innerHTML = html;
 
-document.querySelectorAll(".profileword").forEach(cell=>{cell.addEventListener("click",()=>{if(gameover){return;}
+document.querySelectorAll(".profileword").forEach(cell => {cell.addEventListener("click",() => {if(gameover){return;}
 const guessinput = document.getElementById("guess");
 guessinput.value = "";
 guessinput.value = cell.dataset.word.toUpperCase();
@@ -1378,7 +1378,7 @@ return;}
 if(usedWords.includes(guess)){setMessage(`${guess.toUpperCase()} has already been guessed.`,"notice");
 document.getElementById("guess").value = "";
 beep(300,0.12,"square", 0.02);
-setTimeout(()=>beep(200,0.12,"square", 0.02),100);
+setTimeout(() => beep(200,0.12,"square", 0.02),100);
 return;}
 
 if(!isValidWord(guess)){pendingcustomword = guess;
@@ -1398,7 +1398,7 @@ return;};
 setMessage(`${guess.toUpperCase()} is not in this dictionary. ${5 - invalidWords} invalid guesses remaining. `,
 "warning");
 document.getElementById("guess").value = "";
-setTimeout(()=>beep(200,0.12,"square",0.02),100);
+setTimeout(() => beep(200,0.12,"square",0.02),100);
 beep(150,0.25,"sawtooth",0.02);
 return;}
 
@@ -1454,9 +1454,9 @@ totalWinTurns += board.length;
 updateProfile("win");
 updateStats();
 beep(523,0.08,"triangle");
-setTimeout(()=>beep(659,0.08,"triangle"),80);
-setTimeout(()=>beep(784,0.10,"triangle"),160);
-setTimeout(()=>beep(1047,0.35,"square"),250);
+setTimeout(() => beep(659,0.08,"triangle"),80);
+setTimeout(() => beep(784,0.10,"triangle"),160);
+setTimeout(() => beep(1047,0.35,"square"),250);
 return;}
 turn++;
 
@@ -1540,7 +1540,7 @@ for(const i of hintedPositions){if(word[i] !== answer[i]){return false;}}
 return true;}
 
 function revealRow(rowindex){const row = board[rowindex];
-for(let i = 0; i < 5; i++){setTimeout(()=>{
+for(let i = 0; i < 5; i++){setTimeout(() => {
 row.revealed[i] = true;
 
 if(row.colors[i] === "green"){beep(900,0.04,"triangle",0.02);}
@@ -1645,15 +1645,15 @@ updateSidePanels();
 document.getElementById("possibleWords").innerHTML = "";
 startTimer();
 beep(523,0.10,"sine", 0.02);
-setTimeout(()=>beep(784,0.15,"sine", 0.02),100);}
+setTimeout(() => beep(784,0.15,"sine", 0.02),100);}
 
 
 // ------------------------ SHARE -----------------------------------------------------------------
 
 function playCopySound(){beep(700,0.03,"triangle");
-setTimeout(()=>beep(850,0.03,"triangle"),40);
-setTimeout(()=>beep(1000,0.03,"triangle"),80);
-setTimeout(()=>beep(1200,0.06,"triangle"),120);}
+setTimeout(() => beep(850,0.03,"triangle"),40);
+setTimeout(() => beep(1000,0.03,"triangle"),80);
+setTimeout(() => beep(1200,0.06,"triangle"),120);}
 
 function imageToast(text = "🖼️ Creating image...",duration = 1500){let popup = document.getElementById("imageStatus");
 playCopySound();
@@ -1678,7 +1678,7 @@ popup.style.transform = "translate(-50%,-50%)";
 popup.textContent = text;
 popup.style.display = "block";
 clearTimeout(popup.hideTimer);
-popup.hideTimer = setTimeout(()=>{popup.style.display = "none";},duration);}
+popup.hideTimer = setTimeout(() => {popup.style.display = "none";},duration);}
 
 function buildShareText(finalscore){let text = `TWORDLE\n${finalscore} points${promode ? "\nPRO MODE" : ""}\n\n`;;
 for(const row of board){for(let i = 0;i < 5;i++){text += row.colors[i] === "green" ? "🟢" : row.colors[i] === "yellow" ? "🟡" : "🔴";}
@@ -1777,7 +1777,7 @@ html += "</div>";}
 
 document.getElementById("keyboard").innerHTML = html;
 
-document.querySelectorAll("#keyboard .key").forEach(key=>{key.addEventListener("click",()=>{
+document.querySelectorAll("#keyboard .key").forEach(key => {key.addEventListener("click",() => {
 if(gameover){return;}
 const input = document.getElementById("guess");
 const keytext = key.textContent;
@@ -1842,7 +1842,7 @@ gain.gain.value = volume;
 osc.start();
 gain.gain.exponentialRampToValueAtTime(0.0001, audiocontext.currentTime + duration);
 osc.stop(audiocontext.currentTime + duration);
-osc.onended = ()=>{osc.disconnect();
+osc.onended = () => {osc.disconnect();
 gain.disconnect();};}
 
 function playClickSound(){if(!soundenabled){return;}
@@ -1851,7 +1851,7 @@ beep(1200,0.01,"triangle");}
 function specialKeySound(){beep(600,0.01,"triangle");}
 
 function playInvalidActionSound(){beep(220,0.04,"square",0.03);
-setTimeout(()=>beep(180,0.05,"square",0.03),40);}
+setTimeout(() => beep(180,0.05,"square",0.03),40);}
 
 function playLoseSound(){if(!soundenabled){return;}
 const ctx = new AudioContext();
@@ -1869,7 +1869,7 @@ osc.stop(ctx.currentTime + 0.75);}
 
 
 // ------------------------ EVENT LISTENERS -------------------------------------------------------
-document.getElementById("guess").addEventListener("keydown",e=>{const input = e.target;
+document.getElementById("guess").addEventListener("keydown",e => {const input = e.target;
 if(input.value.length >= 5 && e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey){e.preventDefault();
 beep(250,0.01,"square");
 return;}
@@ -1880,27 +1880,27 @@ if(e.key === "Backspace" || e.key === "Delete") specialKeySound();
 if(e.key === "Enter"){if(gameover){newGame();}
 else{submitGuess();}}});
 
-document.getElementById("saveGuess").addEventListener("keydown",e=>{if(e.key.length === 1) beep(800,0.01,"triangle");
+document.getElementById("saveGuess").addEventListener("keydown",e => {if(e.key.length === 1) beep(800,0.01,"triangle");
 if(e.key === "Backspace" || e.key === "Delete") specialKeySound();
 
 if(e.key === "Enter"){saveGuess();}});
 
-document.getElementById("definitionPopup").addEventListener("click",e=>{if(e.target.id === "definitionPopup"){toggleDefinition();}});
+document.getElementById("definitionPopup").addEventListener("click",e => {if(e.target.id === "definitionPopup"){toggleDefinition();}});
 
-document.addEventListener("click",e=>{if(e.target.closest("button") && !ismobile){document.getElementById("guess").focus();}});
+document.addEventListener("click",e => {if(e.target.closest("button") && !ismobile){document.getElementById("guess").focus();}});
 
-document.addEventListener("click",e=>{if(e.target.matches("button")){playClickSound();}});
+document.addEventListener("click",e => {if(e.target.matches("button")){playClickSound();}});
 
-document.getElementById("board").addEventListener("click",()=>{playClickSound();
+document.getElementById("board").addEventListener("click",() => {playClickSound();
 document.getElementById("guess").focus();});
 
-if(window.visualViewport){window.visualViewport.addEventListener("resize",()=>{document.body.classList.toggle("keyboardOpen",window.visualViewport.height < window.innerHeight * 0.75);});}
+if(window.visualViewport){window.visualViewport.addEventListener("resize",() => {document.body.classList.toggle("keyboardOpen",window.visualViewport.height < window.innerHeight * 0.75);});}
 
 window.addEventListener("resize", updatescale);
 
 
 // ------------------------ INITIALIZATION --------------------------------------------------------
-if("serviceWorker" in navigator){window.addEventListener("load",async ()=>{const registration = await navigator.serviceWorker.register("./sw.js");
+if("serviceWorker" in navigator){window.addEventListener("load",async () => {const registration = await navigator.serviceWorker.register("./sw.js");
 registration.update();});}
 
 async function loadVersion(){try{const response = await fetch("./sw.js");
@@ -1939,7 +1939,8 @@ document.addEventListener("keydown", stopDemo, {once:true});
 
 while(demomode){board = [];
 keyboard = {};
-usedWords = [];
+wordhistory = [];
+document.getElementById("wordInfoPanel").innerHTML = "";
 turn = 0;
 gameover = false;
 buildKeyboard();
@@ -1955,28 +1956,29 @@ document.getElementById("guess").value = "";
 for(const letter of guess){if(!demomode){return;}
 document.getElementById("guess").value += letter.toUpperCase();
 beep(800,0.01,"triangle");
-await new Promise(resolve=>setTimeout(resolve,100));}
-await new Promise(resolve=>setTimeout(resolve,300));
+await new Promise(resolve=>setTimeout(resolve,100 + Math.random() * 250));}
+await new Promise(resolve=>setTimeout(resolve,300 + Math.random() * 750)););
 const colors = scoreGuess(guess,demoword);
+updateWordPanel(guess);
 board.push({word:guess.toUpperCase(), colors:colors, revealed:[true,true,true,true,true]});
 updateKeyboard(guess,colors);
 renderBoard();
 
 if(guess === demoword){setMessage(`🤖 Solved: ${demoword.toUpperCase()}`,"solved");
-await new Promise(resolve=>setTimeout(resolve,2000));
+await new Promise(resolve => setTimeout(resolve,2000));
 break;}
-candidates = candidates.filter(word=>{
+candidates = candidates.filter(word => {
 const test = scoreGuess(guess,word);
 
 for(let i = 0;i < 5;i++){if(test[i] !== colors[i]){return false;}}
 return true;});
 demoturn++;
-await new Promise(resolve=>setTimeout(resolve,1000));}
+await new Promise(resolve => setTimeout(resolve,1000));}
 
 if(!demomode){break;}
 
 if(demoturn >= 6){setMessage(`🤖 Failed. Answer: ${demoword.toUpperCase()}`,"error");}
-await new Promise(resolve=>setTimeout(resolve,3000));}}
+await new Promise(resolve => setTimeout(resolve,3000));}}
 
 updatescale();
 initialize();
