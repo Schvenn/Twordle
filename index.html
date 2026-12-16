@@ -1930,8 +1930,7 @@ updateProfileWords();
 if(firstload){playDemo();
 return;}}
 
-function stopDemo(){if(!demomode){return;}
-demomode = false;
+function stopDemo(){demomode = false;
 document.removeEventListener("click", stopDemo);
 document.removeEventListener("keydown", stopDemo);
 newGame();}
@@ -1990,7 +1989,7 @@ if(!demomode){break;}
 
 if(demoturn >= 6){playLoseSound();
 setMessage(`<div>🤖 Failed.<br>Answer: ${demoword.toUpperCase()}</div>`,"error");
-demomode = false;}}}
+return;}}}
 
 updatescale();
 initialize();
