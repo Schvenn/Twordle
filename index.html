@@ -1140,8 +1140,9 @@ document.getElementById("possibleWords").innerHTML = "<b>" + matches.length + (m
 
 
 // ------------------------ HINT & UNDO -----------------------------------------------------------
-function confirmHint(){if(gameover || turn === 0){playInvalidActionSound();
+function confirmHint(){if(gameover || board.length === 0){playInvalidActionSound();
 return;}
+
 if (totalHints >= 4){setMessage("No more hints available.","warning");
 return;}
 showConfirmDialog("Use Hint?", `This will cost ${penalty((totalHints + 1) * 10)} points.`, giveHint);}
@@ -1159,13 +1160,12 @@ updatePossibleWords();
 setMessage("Hint revealed.","notice");
 return;}}}
 
-function confirmUndo(){if(gameover || turn === 0){playInvalidActionSound();
+function confirmUndo(){if(gameover || board.length === 0){playInvalidActionSound();
 return;}
-if(board.length === 0){return;}
+
 showConfirmDialog("Undo Last Guess?", `This will cost ${penalty(15)} points.`, undo);}
 
-function undo(){if(gameover || board.length === 0){return;}
-totalUndos++;
+function undo(){totalUndos++;
 penaltyscore += 15;
 updateLiveScore();
 beep(1000,0.03,"triangle", 0.03);
@@ -1365,7 +1365,8 @@ saveProfile();}
 
 
 // ------------------------ GAME LOGIC ------------------------------------------------------------
-function submitGuess(){if(gameover){return;}
+function submitGuess(){if(gameover || board.length === 0){playInvalidActionSound();
+return;}
 
 let guess = document.getElementById("guess").value.trim().toLowerCase();
 
@@ -1561,14 +1562,12 @@ updateProfile("loss");
 document.getElementById("playagain").style.display = "inline-block";
 return;}
 
-function confirmConcede(){if(gameover){playInvalidActionSound();
+function confirmConcede(){if(gameover || board.length === 0){playInvalidActionSound();
 return;}
 
-if(board.length === 0){return;}
 showConfirmDialog("Concede Game?", "Are you sure you want to concede this game?", concede);}
 
-function concede(){if(gameover || turn === 0){return;}
-showaddword = false;
+function concede(){showaddword = false;
 pendingcustomword = "";
 pendinggameover = false;
 finalizeScore();
