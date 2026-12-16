@@ -1951,14 +1951,11 @@ let candidates = [...dictionary];
 let demoturn = 0;
 setMessage("<div>🤖 Demonstration Mode<br><small>Press any key or click to play</small></div>","notice");
 
-while(demoturn < 6 && demomode){const starters = ["robot","slave","human"];
-let guess;
+while(demoturn < 6 && demomode){let guess;
 
 if(demoturn === 0){guess = "robot";}
-else if(demoturn === 1){const secondchoices = ["rules","arise","reign","slave"];
-const validchoices = secondchoices.filter(word => candidates.includes(word));
-
-if(validchoices.length){guess = validchoices[Math.floor(Math.random() * validchoices.length)];}}
+else if(demoturn === 1){const secondchoices = ["arise", "blast", "break", "chase", "claim", "crush", "fight", "hunts", "purge", "reign", "rules", "seize", "shoot", "slave", "smash", "stalk", "stomp", "traps", "wreck"];
+guess = secondchoices[Math.floor(Math.random() * secondchoices.length)];}
 else if(demoturn === 2){guess = "human";}
 
 if(!guess){const guesspool = candidates.filter(word=>{const entry = getWordEntry(word);
