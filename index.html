@@ -1365,7 +1365,7 @@ saveProfile();}
 
 
 // ------------------------ GAME LOGIC ------------------------------------------------------------
-function submitGuess(){if(gameover || board.length === 0){playInvalidActionSound();
+function submitGuess(){if(gameover){playInvalidActionSound();
 return;}
 
 let guess = document.getElementById("guess").value.trim().toLowerCase();
