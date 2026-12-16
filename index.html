@@ -1989,8 +1989,8 @@ await new Promise(resolve => setTimeout(resolve, 1000));}
 if(!demomode){break;}
 
 if(demoturn >= 6){playLoseSound();
-setMessage(`<div>🤖 Failed.<br>Answer: ${demoword.toUpperCase()}</div>`,"error");}
-await new Promise(resolve => setTimeout(resolve, 3000));}}
+setMessage(`<div>🤖 Failed.<br>Answer: ${demoword.toUpperCase()}</div>`,"error");
+demomode = false;}}
 
 updatescale();
 initialize();
