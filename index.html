@@ -1948,7 +1948,7 @@ renderBoard();
 const demoword = dictionary[Math.floor(Math.random() * dictionary.length)];
 let candidates = [...dictionary];
 let demoturn = 0;
-setMessage("🤖 Demonstration Mode<br><small>Press any key or click to play</small>","notice");
+setMessage("<div>🤖 Demonstration Mode<br><small>Press any key or click to play</small></div>","notice");
 
 while(demoturn < 6 && demomode){const guess = candidates[Math.floor(Math.random() * candidates.length)];
 document.getElementById("guess").value = "";
@@ -1956,19 +1956,19 @@ document.getElementById("guess").value = "";
 for(const letter of guess){if(!demomode){return;}
 document.getElementById("guess").value += letter.toUpperCase();
 beep(800,0.01,"triangle");
-await new Promise(resolve => setTimeout(resolve, 100 + Math.random() * 250));}
-await new Promise(resolve => setTimeout(resolve, 300 + Math.random() * 750));
+const delay = Math.random() < 0.15 ? 800 + Math.random() * 700 : 150 + Math.random() * 250;
+await new Promise(resolve => setTimeout(resolve, delay));}
+await new Promise(resolve => setTimeout(resolve, 500 + Math.random() * 1500));
 const colors = scoreGuess(guess,demoword);
 updateWordPanel(guess);
 board.push({word:guess.toUpperCase(), colors:colors, revealed:[true,true,true,true,true]});
 updateKeyboard(guess,colors);
 renderBoard();
 
-if(guess === demoword){setMessage(`🤖 Solved: ${demoword.toUpperCase()}`,"solved");
+if(guess === demoword){setMessage(`<div>🤖 Solved!<br>${demoword.toUpperCase()}</div>`,"solved");
 await new Promise(resolve => setTimeout(resolve, 2000));
 break;}
-candidates = candidates.filter(word => {
-const test = scoreGuess(guess,word);
+candidates = candidates.filter(word => {const test = scoreGuess(guess,word);
 
 for(let i = 0;i < 5;i++){if(test[i] !== colors[i]){return false;}}
 return true;});
@@ -1977,7 +1977,7 @@ await new Promise(resolve => setTimeout(resolve, 1000));}
 
 if(!demomode){break;}
 
-if(demoturn >= 6){setMessage(`🤖 Failed. Answer: ${demoword.toUpperCase()}`,"error");}
+if(demoturn >= 6){setMessage(`<div>🤖 Failed.<br>Answer: ${demoword.toUpperCase()}</div>`,"error");}
 await new Promise(resolve => setTimeout(resolve, 3000));}}
 
 updatescale();
