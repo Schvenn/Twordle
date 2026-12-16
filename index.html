@@ -1961,7 +1961,11 @@ await new Promise(resolve => setTimeout(resolve, delay));}
 await new Promise(resolve => setTimeout(resolve, 500 + Math.random() * 1500));
 const colors = scoreGuess(guess,demoword);
 updateWordPanel(guess);
-board.push({word:guess.toUpperCase(), colors:colors, revealed:[true,true,true,true,true]});
+board.push({word:guess.toUpperCase(), colors:colors, revealed:[false,false,false,false,false]});
+board.activeRow = board.length - 1;
+renderBoard();
+revealRow(board.length - 1);
+await new Promise(resolve=>setTimeout(resolve,1200));
 updateKeyboard(guess,colors);
 renderBoard();
 
