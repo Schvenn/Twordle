@@ -1943,8 +1943,7 @@ break;}
 candidates = candidates.filter(word=>{const test = scoreGuess(guess,word);
 return JSON.stringify(test) === JSON.stringify(colors);});
 demoturn++;}
-await new Promise(resolve=>setTimeout(resolve,3000));
-newGame();}
+await new Promise(resolve=>setTimeout(resolve,3000));}
 
 updatescale();
 initialize();
