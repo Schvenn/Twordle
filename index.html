@@ -1782,7 +1782,7 @@ const input = document.getElementById("guess");
 const keytext = key.textContent;
 
 if(keytext === "←"){input.value = input.value.slice(0,-1);
-beep(600,0.01,"triangle");
+specialKeySound();
 return;}
 
 if(keytext === "↵"){submitGuess();
@@ -1847,6 +1847,8 @@ gain.disconnect();};}
 function playClickSound(){if(!soundenabled){return;}
 beep(1200,0.01,"triangle");}
 
+function specialKeySound(){beep(600,0.01,"triangle");}
+
 function playInvalidActionSound(){beep(220,0.04,"square",0.03);
 setTimeout(()=>beep(180,0.05,"square",0.03),40);}
 
@@ -1872,15 +1874,15 @@ beep(250,0.01,"square");
 return;}
 
 if(e.key.length === 1) beep(800,0.01,"triangle");
-if(e.key === "Backspace") beep(600,0.01,"triangle");
-if(e.key === "Delete") beep(600,0.01,"triangle");
+if(e.key === "Backspace") specialKeySound();
+if(e.key === "Delete") specialKeySound();
 
 if(e.key === "Enter"){if(gameover){newGame();}
 else{submitGuess();}}});
 
 document.getElementById("saveGuess").addEventListener("keydown",e=>{if(e.key.length === 1) beep(800,0.01,"triangle");
-if(e.key === "Backspace") beep(600,0.01,"triangle");
-if(e.key === "Delete") beep(600,0.01,"triangle");
+if(e.key === "Backspace") specialKeySound();
+if(e.key === "Delete") specialKeySound();
 
 if(e.key === "Enter"){saveGuess();}});
 
