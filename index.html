@@ -1968,7 +1968,7 @@ const delay = demoturn === 0 ? 120 + Math.random() * 80 : (Math.random() < 0.15 
 await new Promise(resolve => setTimeout(resolve, delay));}
 await new Promise(resolve => setTimeout(resolve, demoturn === 0 ? 200 : 500 + Math.random() * 1500 ));
 const colors = scoreGuess(guess,demoword);
-if(demoturn === 2) {updateWordPanel(guess);}
+if(demoturn === 1 || demoturn === 2) {updateWordPanel(guess);}
 board.push({word:guess.toUpperCase(), colors:colors, revealed:[false,false,false,false,false]});
 board.activeRow = board.length - 1;
 updateKeyboard(guess,colors);
