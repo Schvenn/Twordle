@@ -1952,7 +1952,7 @@ let candidates = [...dictionary];
 let demoturn = 0;
 setMessage("<div>🤖 Demonstration Mode<br><small>Press any key or click to play</small></div>","notice");
 
-while(demoturn < 6 && demomode){const starters = ["slate","round","wimpy"];
+while(demoturn < 6 && demomode){const starters = ["robot","slave","human"];
 let guess;
 if(demoturn < starters.length && candidates.includes(starters[demoturn])){guess = starters[demoturn];}
 else{const guesspool = candidates.filter(word=>{const entry = getWordEntry(word);
