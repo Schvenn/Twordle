@@ -1170,6 +1170,8 @@ showConfirmDialog("Use Hint?", `This will cost ${penalty((totalHints + 1) * 10)}
 function giveHint(){let revealed = [];
 for(let i=0;i<5;i++){if(hintedPositions.includes(i) || board.some(row => row.colors[i] === "green")){revealed.push(i);}}
 
+if(revealed.length >= 4){setMessage("Only one letter remains. No hints available.","error"); return;}
+
 for(let i=0;i<4;i++){if(!revealed.includes(i)){hintedPositions.push(i);
 penaltyscore += penalty((totalHints + 1) * 10);
 updateLiveScore();
