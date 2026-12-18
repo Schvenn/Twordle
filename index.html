@@ -2070,9 +2070,9 @@ document.getElementById("guess").value = "";
 for(const letter of guess){if(!demomode){return;}
 document.getElementById("guess").value += letter.toUpperCase();
 beep(800,0.01,"triangle");
-const delay = demoturn === 0 ? 120 + Math.random() * 80 : (Math.random() < 0.15 ? 800 + Math.random() * 700 : 150 + Math.random() * 250);
+const delay = (demoturn === 0 || demoturn === 2) ? 0 : (Math.random() < 0.15 ? 800 + Math.random() * 700 : 150 + Math.random() * 250);
 await new Promise(resolve => setTimeout(resolve, delay));}
-await new Promise(resolve => setTimeout(resolve, demoturn === 0 ? 200 : 500 + Math.random() * 1500 ));
+await new Promise(resolve => setTimeout(resolve, (demoturn === 0 || demoturn === 2) ? 0 : 500 + Math.random() * 1500));
 const colors = scoreGuess(guess,demoword);
 if(demoturn === 1 || demoturn === 2) {updateWordPanel(guess);}
 board.push({word:guess.toUpperCase(), colors:colors, revealed:[false,false,false,false,false]});
