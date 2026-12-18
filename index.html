@@ -181,6 +181,13 @@ input{width:120px; height:35px; font-size:26px; text-transform:uppercase; text-a
 button{padding:8px 8px; font-size:14px; font-weight:bold; cursor:pointer; background:#449; color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.4); border:1px solid rgba(255,255,255,.05); border-radius:8px;}
 button:active,.key:active{transform:scale(0.95);}
 
+#macroButtons{display:none; justify-content:center; flex-wrap:wrap; gap:8px; margin:-5px 0 12px;}
+#macroButtons button{background:#944466; border:1px solid #bb6688; color:#fff; min-width:75px;}
+#macroButtons button:hover{background:#b3557d;}
+#saveGuess2,#saveGuess3,#saveGuess4{background:#223355; border:1px solid #4466aa; border-radius:6px; color:#fff; margin-top:5px;}
+#savedGuessFields{display:grid; grid-template-columns:55px 120px; gap:5px; align-items:center; margin-top:10px;}
+#savedGuessFields label{font-size:12px; color:#aaa; font-weight:bold;}
+
 #keyboard{max-width:700px; margin:auto;}
 .keyrow{margin-top:5px;}
 .key{display:inline-block; width:32px; padding:10px 0; margin:2px; border-radius:6px; background:#818384; font-weight:bold; cursor:pointer; user-select:none;}
@@ -506,8 +513,13 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <hr>
 <div><button id="profileButton" onclick="toggleProfile()">🔴 Player Profile</button><br></div>
 <hr>
-<div><input id="saveGuess" maxlength="5" autocomplete="off"><br>
-<span class="sectionLink" id="firstGuess" onclick="saveGuess()">📌 Save First Guess</span></div>
+<div id="savedGuessFields">
+<label for="saveGuess">First Guess:</label><input id="saveGuess" maxlength="5" autocomplete="off">
+<label for="saveGuess2">Macro 1:</label><input id="saveGuess2" maxlength="5" autocomplete="off">
+<label for="saveGuess3">Macro 2:</label><input id="saveGuess3" maxlength="5" autocomplete="off">
+<label for="saveGuess4">Macro 3:</label><input id="saveGuess4" maxlength="5" autocomplete="off">
+</div>
+<div><span class="sectionLink" id="firstGuess" onclick="saveGuesses()">📌 Save Guesses</span></div>
 <hr>
 <div><span class="sectionLink" onclick="confirmClearStats()">⛔ Clear Stats</span></div>
 <div><span class="sectionLink" id="profileConfirm" onclick="confirmClearProfile()">⛔ Clear Profile</span></div>
@@ -535,6 +547,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div id="message"></div>
 <div id="board"></div>
 
+<div id="macroButtons"></div>
 <div id="controls"><button id="concedeButton" onclick="confirmConcede()">Concede</button> <input id="guess" maxlength="5" autocomplete="off"> <button onclick="submitGuess()">Guess</button> <button id="lookupButton" onclick="lookupThisWord()">Lookup</button></div>
 <div id="secondaryButtons"><button id="hintButton" onclick="confirmHint()">Hint</button><button id="evaluateButton" onclick="evaluateGuess()">Evaluate</button><button id="cheatButton" onclick="confirmCheat()">🔴 Cheat</button><button id="undoButton" onclick="confirmUndo()">Undo</button></div>
 <div id="keyboard"></div>
@@ -590,6 +603,10 @@ let editingdefinition = false;
 let customdictionary = {};
 let showaddword = false;
 let learnword = "";
+let firstguess = "";
+let savedguesses = ["","","",""];
+let lastinputtime = 0;
+let replacementmode = false;
 let addwordfromdictionary = false;
 let pendinggameover = false;
 let pendingcustomword = "";
@@ -1218,15 +1235,28 @@ if(!data){const cookie = document.cookie.split("; ").find(row => row.startsWith(
 if(cookie){data = decodeURIComponent(cookie.substring("twordleProfile=".length));}}
 
 if(data){try{profile = JSON.parse(data);}catch(e){profile = {};}}
-
 loadCustomDictionary();
-
 firstguess = "";
 try{firstguess = localStorage.getItem("twordleFirstGuess") || "";}catch(e){}
 
 if(!firstguess){const cookie = document.cookie.split("; ").find(row => row.startsWith("twordleFirstGuess="));
+
 if(cookie){firstguess = decodeURIComponent(cookie.substring("twordleFirstGuess=".length));}}
-document.getElementById("saveGuess").value = firstguess.toUpperCase();}
+savedguesses = [firstguess,"","",""];
+let macros = null;
+try{macros = localStorage.getItem("twordleMacroGuesses");}catch(e){}
+
+if(!macros){const cookie = document.cookie.split("; ").find(row => row.startsWith("twordleMacroGuesses="));
+
+if(cookie){macros = decodeURIComponent(cookie.substring("twordleMacroGuesses=".length));}}
+
+if(macros){try{const values = JSON.parse(macros);
+
+if(Array.isArray(values)){for(let i = 1;i < 4;i++){savedguesses[i] = /^[a-z]{5}$/i.test(values[i] || "") ? values[i].toLowerCase() : "";}}}
+catch(e){}}
+
+for(let i = 0;i < 4;i++){document.getElementById(i === 0 ? "saveGuess" : `saveGuess${i + 1}`).value = savedguesses[i].toUpperCase();}
+renderMacroButtons();}
 
 function confirmClearProfile(){showConfirmDialog("Clear Player Profile?", "This will permanently erase all your word tracking, wins, and losses.", clearProfile);}
 
@@ -1236,6 +1266,8 @@ try{document.cookie = "twordleScores=; expires=Thu, 01 Jan 1970 00:00:00 UTC; pa
 try{localStorage.removeItem("twordleScores");}catch(e){}
 try{document.cookie = "twordleFirstGuess=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";}catch(e){}
 try{localStorage.removeItem("twordleFirstGuess");}catch(e){}
+try{document.cookie = "twordleMacroGuesses=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";}catch(e){}
+try{localStorage.removeItem("twordleMacroGuesses");}catch(e){}
 
 location.reload();}
 
@@ -1292,28 +1324,62 @@ if(result === "win"){profile[word].counts[i]++;}
 if(result === "loss"){profile[word].counts[i + 6]++;}}}
 
 
-// ------------------------ FIRST GUESS -----------------------------------------------------------
-function saveGuess(){const guess = document.getElementById("saveGuess").value.toLowerCase().trim();
+// ------------------------ SAVED GUESSES ---------------------------------------------------------
+function saveGuesses(){const guesses = [];
 
-if(!guess){if(firstguess){showConfirmDialog("Clear Saved First Guess?", `Are you sure you want to clear "${firstguess.toUpperCase()}"?`, clearFirstGuess);}
+for(let i = 0;i < 4;i++){const input = document.getElementById(i === 0 ? "saveGuess" : `saveGuess${i + 1}`);
+const guess = input.value.toLowerCase().trim();
+
+if(guess && !/^[a-z]{5}$/.test(guess)){setMessage(`Guess ${i + 1} must be a five-letter word.`,"warning");
 return;}
 
-if(!/^[a-z]{5}$/.test(guess)){setMessage("Enter a valid five-letter word.");
+if(guess && !dictionary.includes(guess)){setMessage(`${guess.toUpperCase()} is not in the dictionary.`,"warning");
+return;}
+guesses.push(guess);}
+
+const cleared = guesses.some((guess,i) => !guess && savedguesses[i]);
+
+if(cleared){showConfirmDialog("Clear Saved Guesses?", "Empty fields will erase their previously saved guesses. Continue?", () => persistGuesses(guesses));
 return;}
 
-if(!dictionary.includes(guess)){setMessage("That word is not in the dictionary.");
+persistGuesses(guesses);}
+
+function persistGuesses(guesses){savedguesses = [...guesses];
+firstguess = savedguesses[0];
+const macros = JSON.stringify(savedguesses);
+try{if(firstguess){localStorage.setItem("twordleFirstGuess",firstguess);}
+else{localStorage.removeItem("twordleFirstGuess");}
+localStorage.setItem("twordleMacroGuesses",macros);}catch(e){}
+
+try{if(firstguess){document.cookie = "twordleFirstGuess=" + encodeURIComponent(firstguess) + "; max-age=31536000; path=/; SameSite=Lax";}
+else{document.cookie = "twordleFirstGuess=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";}
+document.cookie = "twordleMacroGuesses=" + encodeURIComponent(macros) + "; max-age=31536000; path=/; SameSite=Lax";}catch(e){}
+renderMacroButtons();
+const count = savedguesses.filter(Boolean).length;
+setMessage(count ? `${count} saved ${count === 1 ? "guess" : "guesses"} updated.` : "All saved guesses cleared.","notice");}
+
+function renderMacroButtons(){const container = document.getElementById("macroButtons");
+container.innerHTML = "";
+
+for(let i = 1;i < 4;i++){if(!savedguesses[i]){continue;}
+const button = document.createElement("button");
+button.type = "button";
+button.textContent = savedguesses[i].toUpperCase();
+button.title = `Autoplay Guess ${i + 1}`;
+button.addEventListener("click",() => playMacro(i));
+container.appendChild(button);}
+container.style.display = container.children.length ? "flex" : "none";}
+
+function playMacro(index){if(demomode){stopDemo();}
+
+if(gameover){playInvalidActionSound();
 return;}
+const word = savedguesses[index];
 
-try{localStorage.setItem("twordleFirstGuess",guess);}catch(e){}
-try{document.cookie = "twordleFirstGuess=" + encodeURIComponent(guess) + "; max-age=31536000; path=/; SameSite=Lax";}catch(e){}
-firstguess = guess;
-setMessage(`First guess saved: ${guess.toUpperCase()}`);}
-
-function clearFirstGuess(){try{localStorage.removeItem("twordleFirstGuess");}catch(e){}
-try{document.cookie = "twordleFirstGuess=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";}catch(e){}
-firstguess = "";
-document.getElementById("saveGuess").value = "";
-setMessage("Saved first guess cleared.","notice");}
+if(!word){return;}
+document.getElementById("guess").value = word.toUpperCase();
+resetPlaceholderInput();
+submitGuess();}
 
 
 // ------------------------ STATS -----------------------------------------------------------------
@@ -1625,6 +1691,7 @@ document.getElementById("playagain").style.display = "none";
 wordhistory = [];
 document.getElementById("wordInfoPanel").innerHTML = "";
 document.getElementById("guess").value = firstguess ? firstguess.toUpperCase() : "";
+resetPlaceholderInput();
 
 setMessage("");
 showaddword = false;
@@ -1758,36 +1825,61 @@ a.click();
 URL.revokeObjectURL(url);},"image/png");}
 
 
+// ------------------------ SMART PLACEHOLDERS ----------------------------------------------------
+function resetPlaceholderInput(){lastinputtime = performance.now();
+replacementmode = false;}
+
+function replacePlaceholder(letter){const input = document.getElementById("guess");
+const index = input.value.indexOf("?");
+
+if(index < 0){return false;}
+input.value = input.value.substring(0,index) + letter.toUpperCase() + input.value.substring(index + 1);
+replacementmode = input.value.includes("?");
+lastinputtime = performance.now();
+input.setSelectionRange(input.value.length,input.value.length);
+beep(800,0.01,"triangle");
+return true;}
+
+function addGuessLetter(letter){const input = document.getElementById("guess");
+const now = performance.now();
+
+if(letter !== "?" && input.value.includes("?") && (replacementmode || now - lastinputtime >= 500)){replacePlaceholder(letter);
+return;}
+
+if(input.value.length >= 5){beep(250,0.01,"square");
+return;}
+input.value += letter.toUpperCase();
+lastinputtime = now;
+replacementmode = false;
+beep(800,0.01,"triangle");}
+
+
 // ------------------------ KEYBOARD --------------------------------------------------------------
 
-function buildKeyboard(){const rows = ["QWERTYUIOP",
-"ASDFGHJKL?",
-"←ZXCVBNM↵"];
+function buildKeyboard(){const rows = ["QWERTYUIOP", "ASDFGHJKL?", "←ZXCVBNM↵"];
 let html = "";
 
 for(const row of rows){html += '<div class="keyrow">';
 
 for(const letter of row){const special = letter === "←" || letter === "↵" ? " special" : "";
-
 html += `<span class="key${special}" id="key-${letter}">${letter}</span>`;}
 html += "</div>";}
-
 document.getElementById("keyboard").innerHTML = html;
-
 document.querySelectorAll("#keyboard .key").forEach(key => {key.addEventListener("click",() => {
+
 if(gameover){return;}
 const input = document.getElementById("guess");
 const keytext = key.textContent;
 
 if(keytext === "←"){input.value = input.value.slice(0,-1);
+resetPlaceholderInput();
 specialKeySound();
 return;}
 
 if(keytext === "↵"){submitGuess();
 return;}
 
-if(input.value.length < 5){input.value += keytext.toLowerCase();
-beep(800,0.01,"triangle");}});});}
+addGuessLetter(keytext);});});}
 
 function renderBoard(){const boardDiv = document.getElementById("board");
 let html = "";
@@ -1872,20 +1964,35 @@ osc.stop(ctx.currentTime + 0.75);}
 
 // ------------------------ EVENT LISTENERS -------------------------------------------------------
 document.getElementById("guess").addEventListener("keydown",e => {const input = e.target;
-if(input.value.length >= 5 && e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey){e.preventDefault();
+const replacement = /^[a-z]$/i.test(e.key) && input.value.includes("?") && (replacementmode || performance.now() - lastinputtime >= 1000);
+
+if(input.value.length >= 5 && e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey && !replacement){e.preventDefault();
 beep(250,0.01,"square");
 return;}
 
-if(e.key.length === 1) beep(800,0.01,"triangle");
-if(e.key === "Backspace" || e.key === "Delete") specialKeySound();
+if(e.key.length === 1 && !replacement){beep(800,0.01,"triangle");}
 
-if(e.key === "Enter"){if(gameover){newGame();}
+if(e.key === "Backspace" || e.key === "Delete"){specialKeySound();}
+
+if(e.key === "Enter"){e.preventDefault();
+
+if(gameover){newGame();}
 else{submitGuess();}}});
 
-document.getElementById("saveGuess").addEventListener("keydown",e => {if(e.key.length === 1) beep(800,0.01,"triangle");
-if(e.key === "Backspace" || e.key === "Delete") specialKeySound();
+document.getElementById("guess").addEventListener("beforeinput",e => {const input = e.target;
+if(e.inputType !== "insertText" || !e.data || !/^[a-z]$/i.test(e.data)){return;}
 
-if(e.key === "Enter"){saveGuess();}});
+if(input.value.includes("?") && (replacementmode || performance.now() - lastinputtime >= 1000)){e.preventDefault();
+replacePlaceholder(e.data);}});
+
+document.getElementById("guess").addEventListener("input",() => {lastinputtime = performance.now();
+replacementmode = false;});
+
+["saveGuess","saveGuess2","saveGuess3","saveGuess4"].forEach(id => {document.getElementById(id).addEventListener("keydown",e => {if(e.key.length === 1){beep(800,0.01,"triangle");}
+
+if(e.key === "Backspace" || e.key === "Delete"){specialKeySound();}
+
+if(e.key === "Enter"){saveGuesses();}});});
 
 document.getElementById("definitionPopup").addEventListener("click",e => {if(e.target.id === "definitionPopup"){toggleDefinition();}});
 
@@ -1964,7 +2071,7 @@ document.getElementById("guess").value = "";
 for(const letter of guess){if(!demomode){return;}
 document.getElementById("guess").value += letter.toUpperCase();
 beep(800,0.01,"triangle");
-const delay = (demoturn === 0 || demoturn === 2) ? 120 + Math.random() * 80 : (Math.random() < 0.15 ? 800 + Math.random() * 700 : 150 + Math.random() * 250);
+const delay = demoturn === 0 ? 120 + Math.random() * 80 : (Math.random() < 0.15 ? 800 + Math.random() * 700 : 150 + Math.random() * 250);
 await new Promise(resolve => setTimeout(resolve, delay));}
 await new Promise(resolve => setTimeout(resolve, demoturn === 0 ? 200 : 500 + Math.random() * 1500 ));
 const colors = scoreGuess(guess,demoword);
