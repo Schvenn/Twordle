@@ -1163,10 +1163,13 @@ document.getElementById("possibleWords").innerHTML = "<b>" + matches.length + (m
 function confirmHint(){if(gameover || board.length === 0){playInvalidActionSound();
 return;}
 
-if (totalHints >= 4){setMessage("No more hints available.","warning");
+if(totalHints >= 4){setMessage("No more hints available.","warning");
 return;}
 
-if(revealed.length >= 4){setMessage("Only one letter remains. No hints available.","error"); return;}
+let revealed = [];
+for(let i=0;i<5;i++){if(hintedPositions.includes(i) || board.some(row => row.colors[i] === "green")){revealed.push(i);}}
+
+if(revealed.length >= 4){setMessage("Only one letter remains. No hints available.","warning"); return;}
 
 showConfirmDialog("Use Hint?", `This will cost ${penalty((totalHints + 1) * 10)} points.`, giveHint);}
 
