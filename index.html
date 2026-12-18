@@ -1527,7 +1527,7 @@ turn++;
 
 if(turn >= 6){finalizeScore();
 clearInterval(timerinterval);
-setMessage(`Answer: ${answer.toUpperCase()}${definitionLink(answer)}`, "error");
+setMessage(`Answer: ${answer.toUpperCase()} ${definitionLink(answer)}`, "error");
 
 playLoseSound();
 
@@ -1617,7 +1617,7 @@ if(i === 4){board.activeRow = -1;}},i * 200);}}
 function loseGameInvalidWords(){finalizeScore();
 clearInterval(timerinterval);
 showaddword = false;
-setMessage(`Too many invalid words. Answer: ${answer.toUpperCase()}${definitionLink(answer)}`, "error");
+setMessage(`Too many invalid words. Answer: ${answer.toUpperCase()} ${definitionLink(answer)}`, "error");
 document.getElementById("guess").value = "";
 gameover = true;
 losses++;
@@ -1645,7 +1645,7 @@ updateStats();
 
 document.getElementById("playagain").style.display = "inline-block";
 
-setMessage(`Conceded. Answer: ${answer.toUpperCase()}${definitionLink(answer)}`,"error");
+setMessage(`Conceded. Answer: ${answer.toUpperCase()} ${definitionLink(answer)}`,"error");
 
 cheatEnabled = true;
 document.getElementById("profilePanel").style.display = "none";
@@ -2039,11 +2039,8 @@ updateProfileWords();
 if(firstload){playDemo();
 return;}}
 
-function stopDemo(){demomode = false;
-document.removeEventListener("click", stopDemo);
-document.removeEventListener("keydown", stopDemo);
-newGame();}
 
+// ------------------------ DEMO ------------------------------------------------------------------
 async function playDemo(){document.addEventListener("click", stopDemo, {once:true});
 document.addEventListener("keydown", stopDemo, {once:true});
 
@@ -2099,8 +2096,14 @@ await new Promise(resolve => setTimeout(resolve, 1000));}
 if(!demomode){break;}
 
 if(demoturn >= 6){playLoseSound();
-setMessage(`<div>🤖 Failed.<br>Answer: ${demoword.toUpperCase()}</div>`,"error");
+setMessage(`<div>🤖 Failed.<br>Answer: ${demoword.toUpperCase() ${definitionLink(answer)}}</div>`,"error");
 return;}}}
+
+function stopDemo(){demomode = false;
+document.removeEventListener("click", stopDemo);
+document.removeEventListener("keydown", stopDemo);
+newGame();}
+
 
 updatescale();
 initialize();
