@@ -2096,7 +2096,7 @@ await new Promise(resolve => setTimeout(resolve, 1000));}
 if(!demomode){break;}
 
 if(demoturn >= 6){playLoseSound();
-setMessage(`<div>🤖 Failed.<br>Answer: ${demoword.toUpperCase()} ${definitionLink(answer)}</div>`,"error");
+setMessage(`<div>🤖 Failed.<br>Answer: ${demoword.toUpperCase()} ${definitionLink(demoword)}</div>`,"error");
 return;}}}
 
 function stopDemo(){demomode = false;
