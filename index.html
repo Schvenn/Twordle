@@ -316,8 +316,8 @@ Solve the word for 100 points.</p>
 <li>That bonus decreases by 10 points each turn.</li></ul></p>
 
 <p><b>⏱️ Timer Bonus:</b><br>
-<ul><li>You get a 30 point bonus for solving the word within the first 10 seconds.</li>
-<li>That bonus decreases by 5 points every 10 seconds.</li></ul></p>
+<ul><li>You get a 30 point bonus for solving the word within the first 15 seconds.</li>
+<li>That bonus decreases by 5 points every 15 seconds.</li></ul></p>
 
 
 <p><b>⭐ Word Bonuses:</b><br>
@@ -643,7 +643,7 @@ let penaltyscore = 0;
 let grayletteruses = {};
 let progressscore = 0;
 let positionvalues = [0,0,0,0,0];
-let timerremaining = 60;
+let timerremaining = 90;
 let timerinterval = null;
 let gameswon = 0;
 let totalscore = 0;
@@ -992,7 +992,7 @@ else if(timerremaining <= 30){timer.style.color = "#ffd56f";}
 else{timer.style.color = "#7cff7c";}}
 
 function startTimer(){clearInterval(timerinterval);
-timerremaining = 60;
+timerremaining = 90;
 updateTimer();
 timerinterval = setInterval(() => {if(gameover){clearInterval(timerinterval);
 return;}
@@ -1001,7 +1001,7 @@ if(timerremaining > 0){timerremaining--;
 updateTimer();}},1000);}
 
 function getTimeBonus(){if(timerremaining <= 0){return 0;}
-return Math.ceil(timerremaining / 10) * 5;}
+return Math.ceil(timerremaining / 15) * 5;}
 
 function scoreGuess(guess, answerWord){let colors = ["gray","gray","gray","gray","gray"];
 let remaining = answerWord.split("");
