@@ -569,7 +569,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div><span class="sectionLink" id="editCustomDictionary" onclick="modifyCustomDictionary()">📝 My Dictionary</span></div>
 <div><span class="sectionLink" onclick="viewDictionary()">📖 Browse Dictionary</span></div>
 <hr>
-<div>Select Dictionary: </select><span id="dictionaryHelpButton" onclick="togglePopup('dictionaryHelpPopup')" title="Dictionary Help">❔</span><select id="dictionarySelect" onchange="confirmDictionaryChange()">
+<div>Select Dictionary:<span id="dictionaryHelpButton" onclick="togglePopup('dictionaryHelpPopup')" title="Dictionary Help">❔</span><select id="dictionarySelect" onchange="confirmDictionaryChange()">
 <option value="1">Standard Dictionary</option>
 <option value="2">Extended Dictionary</option>
 <option value="3">Extreme Dictionary</option>
@@ -1779,8 +1779,7 @@ text += "\n";}
 text += "\nhttps://twordle.schvenn.ca\n";
 return text;}
 
-function showShare(){playClickSound();
-document.getElementById("shareText").value = sharetext;
+function showShare(){document.getElementById("shareText").value = sharetext;
 togglePopup('sharePopup');}
 
 async function copyShare(){try{await navigator.clipboard.writeText(sharetext);
@@ -2051,7 +2050,7 @@ document.getElementById("dictionarySelect").value = savedDictionary;
 await loadVersion();
 await loadDefinitions();
 if(promode){currentDictionary = 3;}
-currentDictionary = Number(localStorage.getItem("twordleDictionary") || 2);
+currentDictionary = Number(localStorage.getItem("twordleDictionary") || 1);
 dictionary = buildDictionary(currentDictionary);
 
 loadStats();
