@@ -235,10 +235,10 @@ input{width:120px; height:28px; font-size:26px; line-height:28px;}
 <div></div>
 </div>
 
-<div id="helpPopup" onclick="if(event.target===this)toggleHelp()">
+<div id="helpPopup" onclick="if(event.target===this)togglePopup('helpPopup')">
 <div id="helpContent">
 <div class="popupHeader">
-<button onclick="toggleHelp()">✕</button>
+<button onclick="togglePopup('helpPopup')">✕</button>
 <h2>How to Play Twordle <span id="versionLabel"></span></h2>
 </div>
 <div class="popupBody">
@@ -275,9 +275,9 @@ input{width:120px; height:28px; font-size:26px; line-height:28px;}
 </div>
 </div>
 
-<div id="proPopup" onclick="if(event.target===this)toggleProHelp()">
+<div id="proPopup" onclick="if(event.target===this)togglePopup('proPopup')">
 <div id="proContent">
-<div class="popupHeader"><h2>How to Play Pro Mode</h2><button onclick="toggleProHelp()">✕</button></div>
+<div class="popupHeader"><h2>How to Play Pro Mode</h2><button onclick="togglePopup('proPopup')">✕</button></div>
 <div class="popupBody">
 <p>So, you want a challenge?</p>
 <p>Pro Mode removes every safety net and leaves you alone with the puzzle.</p>
@@ -302,9 +302,9 @@ There is no mercy.</p>
 </div>
 </div>
 
-<div id="scorePopup" onclick="if(event.target===this)toggleScore()">
+<div id="scorePopup" onclick="if(event.target===this)togglePopup('scorePopup')">
 <div id="scoreContent">
-<div class="popupHeader"><button onclick="toggleScore()">✕</button>
+<div class="popupHeader"><button onclick="togglePopup('scorePopup')">✕</button>
 <h2>Scoring</h2>
 </div>
 <div class="popupBody">
@@ -345,11 +345,11 @@ So, keep penalties in mind if you want to keep your average score up, because th
 </div>
 </div>
 
-<div id="dictionaryHelpPopup" onclick="if(event.target===this)toggleDictionaryHelp()">
+<div id="dictionaryHelpPopup" onclick="if(event.target===this)togglePopup('dictionaryHelpPopup')">
 <div id="dictionaryHelpContent">
 <div class="popupHeader">
 <h2>📚 Dictionary Levels</h2>
-<button onclick="toggleDictionaryHelp()">✕</button>
+<button onclick="togglePopup('dictionaryHelpPopup')">✕</button>
 </div>
 <div class="popupBody">
 
@@ -382,7 +382,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 
 <div id="definitionPopup">
 <div id="definitionContent">
-<button onclick="toggleDefinition()">X</button>
+<button onclick="togglePopup('definitionPopup')">X</button>
 <h2 id="definitionWord"></h2>
 <div id="definitionType"></div>
 <div id="definitionText"></div>
@@ -452,13 +452,13 @@ So, keep penalties in mind if you want to keep your average score up, because th
 </div>
 </div>
 
-<div id="sharePopup" onclick="if(event.target===this)toggleShare()">
+<div id="sharePopup" onclick="if(event.target===this)togglePopup('sharePopup')">
 <div id="confirmContent">
 <h3>Share Result</h3>
 <textarea id="shareText"></textarea>
 <br><br>
 <button onclick="copyShare()">📋 Copy</button>
-<button onclick="toggleShare()">Close</button>
+<button onclick="togglePopup('sharePopup')">Close</button>
 </div>
 </div>
 
@@ -472,10 +472,10 @@ So, keep penalties in mind if you want to keep your average score up, because th
 
 <div id="layout">
 <div id="statsPanel">
-<div id="helpButton" onclick="toggleHelp()">Help ?</div> | <div id="soundButton" onclick="toggleSound()">🔊</div>| <div id="scoreButton" onclick="toggleScore()">🏆</div><br>
+<div id="helpButton" onclick="togglePopup('helpPopup')">Help ?</div> | <div id="soundButton" onclick="toggleSound()">🔊</div>| <div id="scoreButton" onclick="togglePopup('scorePopup')">🏆</div><br>
 
 <div id="proModeContainer">
-<div id="proModeLink" onclick="toggleProHelp()">Pro Mode</div>
+<div id="proModeLink" onclick="togglePopup('proPopup')">Pro Mode</div>
 <label class="switch">
 <input type="checkbox" id="proMode" onchange="togglePro()">
 <span class="slider"></span>
@@ -569,7 +569,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div><span class="sectionLink" id="editCustomDictionary" onclick="modifyCustomDictionary()">📝 My Dictionary</span></div>
 <div><span class="sectionLink" onclick="viewDictionary()">📖 Browse Dictionary</span></div>
 <hr>
-<div>Select Dictionary: </select><span id="dictionaryHelpButton" onclick="toggleDictionaryHelp()" title="Dictionary Help">❔</span><select id="dictionarySelect" onchange="confirmDictionaryChange()">
+<div>Select Dictionary: </select><span id="dictionaryHelpButton" onclick="togglePopup('dictionaryHelpPopup')" title="Dictionary Help">❔</span><select id="dictionarySelect" onchange="confirmDictionaryChange()">
 <option value="1">Standard Dictionary</option>
 <option value="2">Extended Dictionary</option>
 <option value="3">Extreme Dictionary</option>
@@ -940,9 +940,9 @@ function toggleSection(header,id){let section = document.getElementById(id);
 section.classList.toggle("collapsed");
 header.innerHTML = (section.classList.contains("collapsed") ? "► " : "▼ ") + header.innerHTML.substring(2);}
 
-function toggleHelp(){playClickSound();
-const popup=document.getElementById("helpPopup");
-popup.style.display=popup.style.display==="flex"?"none":"flex";}
+function togglePopup(id){playClickSound();
+const popup = document.getElementById(id);
+popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
 function toggleSound(){if(soundenabled) playClickSound();
 soundenabled = !soundenabled;
@@ -951,18 +951,6 @@ if(soundenabled) playClickSound();
 updateSoundButton();}
 
 function updateSoundButton(){document.getElementById("soundButton").textContent = soundenabled ? "🔊" : "🔇";}
-
-function toggleProHelp(){playClickSound();
-const popup = document.getElementById("proPopup");
-popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
-
-function toggleScore(){playClickSound();
-const popup=document.getElementById("scorePopup");
-popup.style.display=popup.style.display==="flex"?"none":"flex";}
-
-function toggleDictionaryHelp(){playClickSound();
-const popup = document.getElementById("dictionaryHelpPopup");
-popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
 function showDefinition(word){playClickSound();
 const entry = getWordEntry(word);
@@ -979,24 +967,16 @@ document.getElementById("definitionType").textContent = types[type] || "";
 document.getElementById("definitionText").innerHTML = definition || "Definition unavailable.";
 document.getElementById("definitionExample").textContent = example ? `Example: ${example}` : "";
 definitionlink.innerHTML = `<hr><div class="definitionLookupRow"><a href="https://www.thefreedictionary.com/${word}" target="_blank" rel="noopener noreferrer">Look up ${word.toUpperCase()} ↗</a>
-<span class="modifyDefinitionLink" onclick="confirmdefinitionoverride=true;toggleDefinition();showAddWordPopup('${word.toLowerCase()}',true)">Modify Definition ✏️</span></div>`;}
+<span class="modifyDefinitionLink" onclick="confirmdefinitionoverride=true;togglePopup('definitionPopup');showAddWordPopup('${word.toLowerCase()}',true)">Modify Definition ✏️</span></div>`;}
 else{document.getElementById("definitionText").innerHTML = `Definition unavailable.<br><br>
-<span class="addWordLink" onclick="toggleDefinition();showAddWordPopup('${word.toLowerCase()}')">➕ Add a definition for this word</span>`;
+<span class="addWordLink" onclick="togglePopup('definitionPopup');showAddWordPopup('${word.toLowerCase()}')">➕ Add a definition for this word</span>`;
 definitionlink.innerHTML =`<hr><a href="https://www.thefreedictionary.com/${word}" target="_blank" rel="noopener noreferrer">Look up ${word} ↗</a>`;}
 
 document.getElementById("definitionPopup").style.display = "flex";}
 
-function toggleDefinition(){playClickSound();
-const popup = document.getElementById("definitionPopup");
-popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
-
 function definitionLink(word){return ` <span class="setMessageLink" onclick="showDefinition('${word}')"> 📖</span>`;}
 
-function toggleShare(){const popup = document.getElementById("sharePopup");
-popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
-
 function updateSidePanels(){document.getElementById("panelContainer").style.display = (profileEnabled || cheatEnabled) ? "block" : "none";}
-
 
 // ------------------------ PRO MODE --------------------------------------------------------------
 function togglePro(){promode = document.getElementById("proMode").checked;
@@ -1801,11 +1781,11 @@ return text;}
 
 function showShare(){playClickSound();
 document.getElementById("shareText").value = sharetext;
-toggleShare();}
+togglePopup('sharePopup');}
 
 async function copyShare(){try{await navigator.clipboard.writeText(sharetext);
 playCopySound();
-toggleShare();}
+togglePopup('sharePopup');}
 catch(e){setMessage("Unable to copy result.","error");}}
 
 function buildBoardImage(){const canvas = document.createElement("canvas");
@@ -2041,7 +2021,7 @@ if(e.key === "Backspace" || e.key === "Delete"){specialKeySound();}
 
 if(e.key === "Enter"){saveGuesses();}});});
 
-document.getElementById("definitionPopup").addEventListener("click",e => {if(e.target.id === "definitionPopup"){toggleDefinition();}});
+document.getElementById("definitionPopup").addEventListener("click",e => {if(e.target.id === "definitionPopup"){togglePopup('definitionPopup');}});
 
 document.addEventListener("click",e => {if(e.target.closest("button") && !ismobile){document.getElementById("guess").focus();}});
 
