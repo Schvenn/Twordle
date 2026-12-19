@@ -1851,7 +1851,7 @@ return true;}
 function addGuessLetter(letter){const input = document.getElementById("guess");
 const now = performance.now();
 
-if(letter !== "?" && input.value.includes("?") && (replacementmode || now - lastinputtime >= 1000)){replacePlaceholder(letter);
+if(letter !== "?" && input.value.length === 5 && input.value.includes("?") && (replacementmode || now - lastinputtime >= 2000)){replacePlaceholder(letter);
 return;}
 
 if(input.value.length >= 5){beep(250,0.01,"square");
