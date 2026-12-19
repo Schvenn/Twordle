@@ -1990,7 +1990,7 @@ else{submitGuess();}}});
 document.getElementById("guess").addEventListener("beforeinput",e => {const input = e.target;
 if(e.inputType !== "insertText" || !e.data || !/^[a-z]$/i.test(e.data)){return;}
 
-if(input.value.includes("?") && (replacementmode || performance.now() - lastinputtime >= 1000)){e.preventDefault();
+if(input.value.includes("?") && (replacementmode || performance.now() - lastinputtime >= 2000)){e.preventDefault();
 replacePlaceholder(e.data);}});
 
 document.getElementById("guess").addEventListener("input",() => {lastinputtime = performance.now();
