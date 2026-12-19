@@ -1972,7 +1972,7 @@ osc.stop(ctx.currentTime + 0.75);}
 
 // ------------------------ EVENT LISTENERS -------------------------------------------------------
 document.getElementById("guess").addEventListener("keydown",e => {const input = e.target;
-const replacement = /^[a-z]$/i.test(e.key) && input.value.includes("?") && (replacementmode || performance.now() - lastinputtime >= 1000);
+const replacement = /^[a-z]$/i.test(e.key) && input.value.includes("?") && (replacementmode || performance.now() - lastinputtime >= 2000);
 
 if(input.value.length >= 5 && e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey && !replacement){e.preventDefault();
 beep(250,0.01,"square");
