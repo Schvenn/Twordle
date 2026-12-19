@@ -35,15 +35,15 @@ th{background:#227; font-weight:bold;}
 #layout{align-items:start;}
 
 #helpButton,#scoreButton{color:#ff0000; font-size:16px; font-weight:bold;}
-#helpButton,#soundButton,#scoreButton{display:inline-block; cursor:pointer;}
+#helpButton,#soundButton,#scoreButton, #dictionaryHelpButton{display:inline-block; cursor:pointer;}
 [id$="Popup"]{display:none; position:fixed; inset:0; background:rgba(0,0,0,.8); justify-content:center; align-items:center; box-sizing:border-box; z-index:1100; padding:5px;}
 [id$="Content"]{position:relative; background:#222; border:1px solid #555; border-radius:8px; padding:25px; max-width:400px; width:100%; max-height:85vh; overflow-y:auto; box-sizing:border-box; text-align:left; line-height:1.5;}
 #customDictionaryContent,#dictionaryContent{max-width:600px;}
-#helpContent h2, #proContent h2{padding-left:20px; text-align:left; margin-top:0;}
+#helpContent h2, #proContent h2, #dictionaryHelpContent h2{padding-left:20px; text-align:left; margin-top:0;}
 #scoreContent h2,#definitionContent h2,#customDictionaryContent h2,#dictionaryContent h2{text-align:center; margin-top:0;}
-#helpContent button, #proContent button, #scoreContent button,#definitionContent button{position:absolute; top:10px; right:10px; padding:4px 9px;}
+#helpContent button, #proContent button, #scoreContent button,#definitionContent button, #dictionaryHelpContent button{position:absolute; top:10px; right:10px; padding:4px 9px;}
 #customDictionaryContent button.close,#dictionaryContent button.close{position:absolute; top:10px; right:10px;}
-#helpContent, #proContent, #scoreContent{display:flex; flex-direction:column; padding:0;}
+#helpContent, #proContent, #scoreContent, #dictionaryHelpContent{display:flex; flex-direction:column; padding:0;}
 
 .submitDictionary{cursor:pointer; font-weight:bold; color:#7db4ff}
 .submitDictionary::before{content:"@"; color:#ff3333; font-size:22px; font-weight:bold; margin-right:6px; vertical-align:middle;}
@@ -345,6 +345,41 @@ So, keep penalties in mind if you want to keep your average score up, because th
 </div>
 </div>
 
+<div id="dictionaryHelpPopup" onclick="if(event.target===this)toggleDictionaryHelp()">
+<div id="dictionaryHelpContent">
+<div class="popupHeader">
+<h2>📚 Dictionary Levels</h2>
+<button onclick="toggleDictionaryHelp()">✕</button>
+</div>
+<div class="popupBody">
+
+<p>Twordle offers four dictionary levels, ranging from familiar, everyday words to obscure vocabulary.</p>
+
+<h3>Standard Dictionary</h3>
+<p>This dictionary contains the most common and recognizable five-letter words. It is ideal for casual play and learning strategies, but is approximately twice the size of the word lists used by similar games.</p>
+
+<h3>Extended Dictionary</h3>
+<p>At more than double the size again, this dictionary includes everything in Standard, plus less common words, striking a good balance between accessibility and challenge.</p>
+
+<h3>Extreme Dictionary</h3>
+<p>Weighing in at over 20,000 words, this dictionary uses every available word, including rare, technical, archaic, and unusual vocabulary; made for experienced players who are looking for a serious challenge.</p>
+
+<h3>Obscuria Insane!</h3>
+<p>You must be a masochist to use this dictionary, because it only contains the rarest and most obscure words from the dictionary. Expect unfamiliar vocabulary and exceptionally difficult puzzles.</p>
+
+<h3>How Dictionaries Work</h3>
+<ul>
+<li>The selected dictionary determines which words can appear as answers.</li>
+<li>However, all four dictionaries accept guesses from the full word database.</li>
+<li>Changing dictionaries immediately starts a new game.</li>
+<li>Pro Mode automatically uses the Extreme Dictionary.</li>
+<li>There is no need to make a Pro mode with the Obscuria dictionary, because it already offers an extreme layer of challenge.</li>
+</ul>
+
+</div>
+</div>
+</div>
+
 <div id="definitionPopup">
 <div id="definitionContent">
 <button onclick="toggleDefinition()">X</button>
@@ -534,7 +569,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div><span class="sectionLink" id="editCustomDictionary" onclick="modifyCustomDictionary()">📝 My Dictionary</span></div>
 <div><span class="sectionLink" onclick="viewDictionary()">📖 Browse Dictionary</span></div>
 <hr>
-<div>Select Dictionary: <select id="dictionarySelect" onchange="confirmDictionaryChange()">
+<div>Select Dictionary: </select><span id="dictionaryHelpButton" onclick="toggleDictionaryHelp()" title="Dictionary Help">❔</span><select id="dictionarySelect" onchange="confirmDictionaryChange()">
 <option value="1">Standard Dictionary</option>
 <option value="2">Extended Dictionary</option>
 <option value="3">Extreme Dictionary</option>
@@ -924,6 +959,10 @@ popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 function toggleScore(){playClickSound();
 const popup=document.getElementById("scorePopup");
 popup.style.display=popup.style.display==="flex"?"none":"flex";}
+
+function toggleDictionaryHelp(){playClickSound();
+const popup = document.getElementById("dictionaryHelpPopup");
+popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
 function showDefinition(word){playClickSound();
 const entry = getWordEntry(word);
