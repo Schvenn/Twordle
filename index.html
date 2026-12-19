@@ -282,7 +282,7 @@ input{width:120px; height:28px; font-size:26px; line-height:28px;}
 <p>So, you want a challenge?</p>
 <p>Pro Mode removes every safety net and leaves you alone with the puzzle.</p>
 
-<ul><li>The full SOWPODS Extreme dictionary is always in effect.</li>
+<ul><li>The full extreme dictionary is always in effect.</li>
 <li>Cheat, Hint, Lookup, and Undo are disabled.</li>
 <li>Browsing dictionaries is disabled.</li>
 <li>All penalties are doubled.</li>
@@ -535,9 +535,9 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div><span class="sectionLink" onclick="viewDictionary()">📖 Browse Dictionary</span></div>
 <hr>
 <div>Select Dictionary: <select id="dictionarySelect" onchange="confirmDictionaryChange()">
-<option value="1">Basic Dictionary</option>
-<option value="2">Standard Dictionary</option>
-<option value="3">SOWPODS Extreme</option>
+<option value="1">Standard Dictionary</option>
+<option value="2">Extended Dictionary</option>
+<option value="3">Extreme Dictionary</option>
 <option value="4">Obscuria Insane!</option>
 </select>
 <hr>
@@ -677,7 +677,7 @@ function changeDictionary(){currentDictionary = Number(pendingDictionary);
 localStorage.setItem("twordleDictionary", currentDictionary);
 dictionary = buildDictionary(currentDictionary);
 newGame();
-const names = {1:"Basic", 2:"Standard", 3:"SOWPODS Extreme", 4:"Obscuria Insane!"};
+const names = {1:"Standard", 2:"Extended", 3:"Extreme", 4:"Obscuria"};
 setMessage(`${names[currentDictionary]} dictionary loaded (${dictionary.length.toLocaleString()} words).`, "notice");
 pendingDictionary = null;}
 
