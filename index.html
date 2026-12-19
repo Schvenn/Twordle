@@ -495,7 +495,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 
 <div class="sectionLink" onclick="showLearnWord()">Learn a word 🎓</div>
 
-<div class="sectionTitle" onclick="toggleSection(this,'statisticsSection')">▼ STATISTICS</div>
+<div class="sectionTitle" id="statisticsHeader" onclick="toggleSection(this,'statisticsSection')">▼ STATISTICS</div>
 <div id="statisticsSection">
 <div class="recordRow">
 <div class="statBox winBox">
@@ -569,7 +569,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div><span class="sectionLink" id="editCustomDictionary" onclick="modifyCustomDictionary()">📝 My Dictionary</span></div>
 <div><span class="sectionLink" onclick="viewDictionary()">📖 Browse Dictionary</span></div>
 <hr>
-<div>Select Dictionary:<span id="dictionaryHelpButton" onclick="togglePopup('dictionaryHelpPopup')" title="Dictionary Help">❔</span><select id="dictionarySelect" onchange="confirmDictionaryChange()">
+<div>Select 📚 Dictionary:<span id="dictionaryHelpButton" onclick="togglePopup('dictionaryHelpPopup')" title="Dictionary Help">❔</span><select id="dictionarySelect" onchange="confirmDictionaryChange()">
 <option value="1">Standard Dictionary</option>
 <option value="2">Extended Dictionary</option>
 <option value="3">Extreme Dictionary</option>
@@ -711,6 +711,8 @@ return words;}
 function changeDictionary(){currentDictionary = Number(pendingDictionary);
 localStorage.setItem("twordleDictionary", currentDictionary);
 dictionary = buildDictionary(currentDictionary);
+loadStats();
+loadScores();
 newGame();
 const names = {1:"Standard", 2:"Extended", 3:"Extreme", 4:"Obscuria"};
 setMessage(`${names[currentDictionary]} dictionary loaded (${dictionary.length.toLocaleString()} words).`, "notice");
@@ -993,6 +995,8 @@ document.getElementById("dictionarySelect").value = "3";}
 else{currentDictionary = 1;
 dictionary = buildDictionary(1);
 document.getElementById("dictionarySelect").value = "1";}
+loadStats();
+loadScores();
 newGame();}
 
 
@@ -1101,19 +1105,21 @@ score = finalscore;
 updateScoreBoard(score);
 return {score: finalscore,timebonus: timebonus, perfectgame: perfectgame};}
 
-function saveScores(){const scores = JSON.stringify({gameswon:gameswon,
-totalscore:totalscore,
-highscore:highscore});
-try{localStorage.setItem("twordleScores",scores);}catch(e){}
-try{document.cookie = "twordleScores=" + encodeURIComponent(scores) + "; max-age=31536000; path=/; SameSite=Lax";}catch(e){}}
+function saveScores(){const scores = JSON.stringify({gameswon:gameswon,totalscore:totalscore,highscore:highscore});
+const key = scoresKey();
+try{localStorage.setItem(key,scores);}catch(e){}
+try{document.cookie = key + "=" + encodeURIComponent(scores) + "; max-age=31536000; path=/; SameSite=Lax";}catch(e){}}
 
-function loadScores(){let scores = null;
-try{scores = localStorage.getItem("twordleScores");}catch(e){}
+function loadScores(){gameswon = 0;
+totalscore = 0;
+highscore = 0;
+const key = scoresKey();
+let scores = null;
+try{scores = localStorage.getItem(key);}catch(e){}
 
-if(!scores){const cookie = document.cookie.split("; ").find(row => row.startsWith("twordleScores="));
+if(!scores){const cookie = document.cookie.split("; ").find(row => row.startsWith(key + "="));
 
-if(cookie){scores = decodeURIComponent(
-cookie.substring("twordleScores=".length));}}
+if(cookie){scores = decodeURIComponent(cookie.substring(key.length + 1));}}
 
 if(scores){try{const data = JSON.parse(scores);
 gameswon = Number(data.gameswon) || 0;
@@ -1128,7 +1134,7 @@ return;}
 if(cheatEnabled){toggleCheat();
 return;}
 
-if(lastCheatTurn === turn || (turn === 0 && totalHints == 0)){toggleCheat();
+if(lastCheatTurn === turn || (turn === 0 && hintedPositions.length == 0)){toggleCheat();
 return;}
 
 const cheatcost = (turn === 0) ? 10 : turn * 10;
@@ -1147,7 +1153,7 @@ if(lastCheatTurn !== turn){if(turn > 0){totalCheats++;
 penaltyscore += turn * 10;
 lastCheatTurn = turn;
 updateLiveScore();}
-else if(totalHints > 0){totalCheats++;
+else if(hintedPositions.length > 0){totalCheats++;
 penaltyscore += 10;
 lastCheatTurn = turn;
 updateLiveScore();}}
@@ -1182,7 +1188,7 @@ document.getElementById("possibleWords").innerHTML = "<b>" + matches.length + (m
 function confirmHint(){if(gameover || board.length === 0){playInvalidActionSound();
 return;}
 
-if(totalHints >= 4){setMessage("No more hints available.","warning");
+if(hintedPositions.length >= 4){setMessage("No more hints available.","warning");
 return;}
 
 let revealed = [];
@@ -1190,13 +1196,13 @@ for(let i=0;i<5;i++){if(hintedPositions.includes(i) || board.some(row => row.col
 
 if(revealed.length >= 4){setMessage("Only one letter remains. No hints available.","warning"); return;}
 
-showConfirmDialog("Use Hint?", `This will cost ${penalty((totalHints + 1) * 10)} points.`, giveHint);}
+showConfirmDialog("Use Hint?", `This will cost ${penalty((hintedPositions.length + 1) * 10)} points.`, giveHint);}
 
 function giveHint(){let revealed = [];
 for(let i=0;i<5;i++){if(hintedPositions.includes(i) || board.some(row => row.colors[i] === "green")){revealed.push(i);}}
 
 for(let i=0;i<4;i++){if(!revealed.includes(i)){hintedPositions.push(i);
-penaltyscore += penalty((totalHints + 1) * 10);
+penaltyscore += penalty(hintedPositions.length * 10);
 updateLiveScore();
 totalHints++;
 updateStats();
@@ -1285,17 +1291,14 @@ catch(e){}}
 for(let i = 0;i < 4;i++){document.getElementById(i === 0 ? "saveGuess" : `saveGuess${i + 1}`).value = savedguesses[i].toUpperCase();}
 renderMacroButtons();}
 
-function confirmClearProfile(){showConfirmDialog("Clear Player Profile?", "This will permanently erase all your word tracking, wins, and losses.", clearProfile);}
+function confirmClearProfile(){showConfirmDialog("Clear Player Profile?", "This will permanently erase your word tracking and saved guesses.", clearProfile);}
 
 function clearProfile(){try{document.cookie = "twordleProfile=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";}catch(e){}
 try{localStorage.removeItem("twordleProfile");}catch(e){}
-try{document.cookie = "twordleScores=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";}catch(e){}
-try{localStorage.removeItem("twordleScores");}catch(e){}
 try{document.cookie = "twordleFirstGuess=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";}catch(e){}
 try{localStorage.removeItem("twordleFirstGuess");}catch(e){}
 try{document.cookie = "twordleMacroGuesses=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";}catch(e){}
 try{localStorage.removeItem("twordleMacroGuesses");}catch(e){}
-
 location.reload();}
 
 function ensureProfileWord(word){if(!profile[word]){profile[word] = {date:"", counts:[0,0,0,0,0,0,0,0,0,0,0,0]};}}
@@ -1410,14 +1413,31 @@ submitGuess();}
 
 
 // ------------------------ STATS -----------------------------------------------------------------
-function saveStats(){const stats = JSON.stringify({wins:wins,losses:losses,totalHints:totalHints,totalInvalidWords:totalInvalidWords,totalWinTurns:totalWinTurns,totalCheats:totalCheats,totalUndos:totalUndos});
-try{localStorage.setItem("twordleStats",stats);}catch(e){console.warn("Unable to save TWORDLE stats to localStorage.");}
-try{document.cookie = "twordleStats=" + encodeURIComponent(stats) + "; max-age=31536000; path=/; SameSite=Lax";}catch(e){console.warn("Unable to save TWORDLE stats cookie.");}}
+function statsKey(){return currentDictionary === 1 ? "twordleStats" : `twordleStats${currentDictionary}`;}
 
-function loadStats(){let stats = null;
-try{stats = localStorage.getItem("twordleStats");}catch(e){}
-if(!stats){const cookie = document.cookie.split("; ").find(row => row.startsWith("twordleStats="));
-if(cookie){stats = decodeURIComponent(cookie.substring("twordleStats=".length));}}
+function scoresKey(){return currentDictionary === 1 ? "twordleScores" : `twordleScores${currentDictionary}`;}
+
+function resetStats(){wins = 0;
+losses = 0;
+totalWinTurns = 0;
+totalHints = 0;
+totalInvalidWords = 0;
+totalCheats = 0;
+totalUndos = 0;}
+
+function saveStats(){const stats = JSON.stringify({wins:wins,losses:losses,totalHints:totalHints,totalInvalidWords:totalInvalidWords,totalWinTurns:totalWinTurns,totalCheats:totalCheats,totalUndos:totalUndos});
+const key = statsKey();
+try{localStorage.setItem(key,stats);}catch(e){console.warn("Unable to save TWORDLE stats to localStorage.");}
+try{document.cookie = key + "=" + encodeURIComponent(stats) + "; max-age=31536000; path=/; SameSite=Lax";}catch(e){console.warn("Unable to save TWORDLE stats cookie.");}}
+
+function loadStats(){resetStats();
+const key = statsKey();
+let stats = null;
+try{stats = localStorage.getItem(key);}catch(e){}
+
+if(!stats){const cookie = document.cookie.split("; ").find(row => row.startsWith(key + "="));
+if(cookie){stats = decodeURIComponent(cookie.substring(key.length + 1));}}
+
 if(stats){try{const data = JSON.parse(stats);
 wins = Number(data.wins) || 0;
 losses = Number(data.losses) || 0;
@@ -1427,33 +1447,29 @@ totalInvalidWords = Number(data.totalInvalidWords) || 0;
 totalCheats = Number(data.totalCheats) || 0;
 totalUndos = Number(data.totalUndos) || 0;}catch(e){console.warn("Unable to load TWORDLE stats.");}}}
 
-function confirmClearStats(){showConfirmDialog("Clear Statistics?", "This will permanently erase all your wins, losses, hints and invalid words.", clearCookie);}
+function confirmClearStats(){showConfirmDialog("Clear Statistics?", "This will permanently erase statistics for ALL dictionaries.", clearCookie);}
 
-function clearCookie(){try{document.cookie = "twordleStats=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";}catch(e){}
-try{localStorage.removeItem("twordleStats");}catch(e){}
+function clearCookie(){for(let i = 1;i <= 4;i++){for(const prefix of ["twordleStats","twordleScores"]){const key = i === 1 ? prefix : `${prefix}${i}`;
+try{localStorage.removeItem(key);}catch(e){}
+try{document.cookie = key + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";}catch(e){}}}
 location.reload();}
 
+function updateStatisticsHeader(){const names = {1:"STANDARD",2:"EXTENDED",3:"EXTREME",4:"OBSCURIA"};
+const header = document.getElementById("statisticsHeader");
+header.innerHTML = `${document.getElementById("statisticsSection").classList.contains("collapsed") ? "►" : "▼"} ${names[currentDictionary]} 📚 STATISTICS`;}
+
 function updateStats(){document.getElementById("wins").textContent = wins;
-
 document.getElementById("losses").textContent = losses;
-
-document.getElementById("winavg").textContent = wins? (totalWinTurns / wins).toFixed(1): "0";
-
+document.getElementById("winavg").textContent = wins ? (totalWinTurns / wins).toFixed(1) : "0";
 document.getElementById("hintcount").textContent = totalHints;
-
 document.getElementById("currentWord").textContent = answer.split("").map((letter,i) => hintedPositions.includes(i) || board.some(row => row.colors[i] === "green") ? letter.toUpperCase() : "_").join("");
-
 document.getElementById("invalidcount").textContent = totalInvalidWords;
-
 const total = wins + losses;
-
 document.getElementById("winpct").textContent = total ? Math.round(wins / total * 100) : 0;
-
 document.getElementById("cheatcount").textContent = totalCheats;
-
 document.getElementById("undocount").textContent = totalUndos;
-
 saveStats();
+updateStatisticsHeader();
 updateProfileWords();
 saveProfile();}
 
@@ -1697,7 +1713,6 @@ grayletteruses = {};
 board = [];
 keyboard = {};
 usedWords = [];
-totalHints = 0;
 invalidWords = 0;
 turn = 0;
 gameover = false;
@@ -2056,6 +2071,7 @@ dictionary = buildDictionary(currentDictionary);
 loadStats();
 loadScores();
 loadProfile();
+updateStatisticsHeader();
 updateProfileButton();
 document.getElementById("profilePanel").style.display = profileEnabled ? "block" : "none";
 updateProfileWords();
