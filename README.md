@@ -18,9 +18,10 @@ Twordle though, is very, very different, because it:
 - Has hidden Easter eggs for studious players.
 - Adds a "learn a word" feature for teaching the player a new word every game.
 - Provides player statistics and a player profile.
+- Separates statistics by dictionary used.
 - Allows saving of a default first word.
 - Uses a much larger dictionary.
-- Allows selection between 3 different dictionary levels.
+- Allows selection between 4 different dictionary levels.
 - Allows the user to add words to a custom dictionary.
 - Incorporates a full dictionary with definitions and example usage for every word.
 - Allows the user to customize definitions and examples.
@@ -45,3 +46,20 @@ Twordle though, is very, very different, because it:
 - Is hosted on GitHub for full code transparency.
 - Is provided under the MIT permissive license.
 <img width="1439" height="1274" alt="image" src="https://github.com/user-attachments/assets/56a9c6f5-096a-4243-9f94-a5734920f610" />
+
+---
+# TwordleWeb
+
+Also included is a TworldeWeb PowerShell module for playing the game locally, starting and stopping the web server and several tools for updating the dictionary:
+
+```
+Usage: TwordleWeb (start | stop | -help | -remove "word" | -type "word" "type" | -level "word" # | -update "file.json")
+
+start                   to start a local instance of Twordle using a Python web server.
+stop                    to stop the local instance of Twordle.
+-help                   to see this screen.
+-remove "word"          to remove a word from Definitions.json.
+-type "word" "type"     to update the type of a word (noun, verb, adjective, interjection, adverb, plural, preposition, pronoun, participle, conjunction).
+-level "word" #         to update the commonality of a word, with 1 being the easiest, 3 being the most obscure.
+-update "file.json"     to import changes from a file, adding new words and updating existing.
+```
