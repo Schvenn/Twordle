@@ -1551,6 +1551,7 @@ const perfectgame = result.perfectgame;
 totalscore += finalscore;
 clearInterval(timerinterval);
 if(finalscore >= highscore) {launchFireworks(3000);}
+else{playWinSound();}
 if(finalscore > highscore){highscore = finalscore;}
 gameswon++;
 saveScores();
@@ -1567,7 +1568,6 @@ wins++;
 totalWinTurns += board.length;
 updateProfile("win");
 updateStats();
-playWinSound();
 return;}
 turn++;
 
@@ -2228,8 +2228,7 @@ renderBoard();
 revealRow(board.length - 1);
 await new Promise(resolve=>setTimeout(resolve,1200));
 
-if(guess === demoword){playWinSound();
-launchFireworks(3000);
+if(guess === demoword){launchFireworks(3000);
 setMessage(`<div>🤖 Solved!<br>${demoword.toUpperCase()}</div>`,"solved");
 await new Promise(resolve => setTimeout(resolve, 5000));
 break;}
