@@ -2090,14 +2090,10 @@ osc.stop(ctx.currentTime + 0.75);}
 function playFireworkLaunch(){if(!soundenabled){return;}
 if(audiocontext.state === "suspended"){audiocontext.resume();}
 const now = audiocontext.currentTime;
-const notes = [[587.33,0.00,0.15],
-[493.88,0.15,0.15],
+const notes = [[493.88,0.00,0.30],
 [587.33,0.30,0.15],
 [493.88,0.45,0.15],
-[587.33,0.60,0.15],
-[493.88,0.75,0.25],
-[587.33,1.00,0.15],
-[783.99,1.15,0.60]]
+[783.99,0.60,0.60]]
 
 for(const [freq,offset,duration] of notes){const start = now + offset;
 const end = start + duration;
@@ -2125,7 +2121,6 @@ osc.stop(end);
 osc.onended = () => {osc.disconnect(); partial.disconnect();};}
 filter.connect(gain);
 gain.connect(audiocontext.destination);}}
-
 
 function playFireworkExplosion(){if(!soundenabled){return;}
 const now = audiocontext.currentTime;
