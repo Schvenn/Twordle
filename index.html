@@ -198,6 +198,8 @@ button:active,.key:active{transform:scale(0.95);}
 
 #playagain{display:none; margin-top:15px;}
 
+#fireworksCanvas {position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; display: none;}
+
 #footerArea{margin-top:20px; text-align:left; padding-bottom:20px; font-size:8px;}
 
 @media(max-width:1000px){body{padding:5px;}
@@ -607,6 +609,8 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div id="wordInfoPanel"></div>
 </div>
 </div>
+
+<canvas id="fireworksCanvas"></canvas>
 
 <div id="footerArea">
 <div class="sectionTitle" onclick="toggleSection(this,'footer')">► Twordle ©</div>
@@ -1546,6 +1550,7 @@ const perfectgame = result.perfectgame;
 
 totalscore += finalscore;
 clearInterval(timerinterval);
+if(finalscore >= highscore) {launchFireworks(3000);}
 if(finalscore > highscore){highscore = finalscore;}
 gameswon++;
 saveScores();
@@ -1754,8 +1759,88 @@ beep(523,0.10,"sine", 0.02);
 setTimeout(() => beep(784,0.15,"sine", 0.02),100);}
 
 
-// ------------------------ SHARE -----------------------------------------------------------------
 
+// ------------------------ FIREWORKS -------------------------------------------------------------
+
+function launchFireworks(duration = 3000) {const canvas = document.getElementById("fireworksCanvas");
+const ctx = canvas.getContext("2d");
+const particles = [];
+const rockets = [];
+const start = performance.now();
+let previous = start;
+let next = start;
+canvas.style.display = "block";
+playFireworkLaunch();
+
+function resize() {const dpr = Math.min(window.devicePixelRatio || 1, 2);
+canvas.width = Math.round(window.innerWidth * dpr);
+canvas.height = Math.round(window.innerHeight * dpr);
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);}
+
+function random(min, max) {return min + Math.random() * (max - min);}
+
+function explode(x, y) {playFireworkExplosion();
+const hue = random(0, 360);
+
+for (let i = 0; i < 100; i++) {const angle = Math.PI * 2 * i / 100 + random(-0.04, 0.04);
+const speed = random(1.5, 4.5);
+particles.push({x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1, decay: random(0.009, 0.02), hue: hue + random(-15, 15), size: random(1, 2.5)});}}
+
+function launch() {const width = window.innerWidth;
+const height = window.innerHeight;
+rockets.push({sx: random(width * 0.15, width * 0.85), sy: height + 5, tx: random(width * 0.15, width * 0.85), ty: random(height * 0.12, height * 0.55), progress: 0, speed: random(0.014, 0.023)});}
+
+function animate(now) {const dt = Math.min((now - previous) / 16.67, 2);
+previous = now;
+ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+if (now - start < duration && now >= next) {launch();
+launch;
+launch;
+next = now + random(120, 250);}
+ctx.globalCompositeOperation = "lighter";
+
+for (let i = rockets.length - 1; i >= 0; i--) {const r = rockets[i];
+r.progress = Math.min(1, r.progress + r.speed * dt);
+const ease = 1 - (1 - r.progress) ** 2;
+const x = r.sx + (r.tx - r.sx) * ease;
+const y = r.sy + (r.ty - r.sy) * ease;
+ctx.fillStyle = "#ffffff";
+ctx.beginPath();
+ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+ctx.fill();
+
+if (r.progress >= 1) {explode(r.tx, r.ty);
+rockets.splice(i, 1);}}
+
+for (let i = particles.length - 1; i >= 0; i--) {const p = particles[i];
+p.x += p.vx * dt;
+p.y += p.vy * dt;
+p.vy += 0.045 * dt;
+p.vx *= Math.pow(0.991, dt);
+p.vy *= Math.pow(0.991, dt);
+p.life -= p.decay * dt;
+
+if (p.life <= 0) {particles.splice(i, 1);
+continue;}
+
+ctx.fillStyle = `hsla(${p.hue},100%,65%,${p.life})`;
+ctx.beginPath();
+ctx.arc(p.x, p.y, p.size * p.life + 0.25, 0, Math.PI * 2);
+ctx.fill();}
+ctx.globalCompositeOperation = "source-over";
+
+if (now - start < duration || rockets.length || particles.length) {
+requestAnimationFrame(animate);}
+else {canvas.style.display = "none";
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+window.removeEventListener("resize", resize);}}
+resize();
+window.addEventListener("resize", resize);
+requestAnimationFrame(animate);}
+
+
+// ------------------------ SHARE -----------------------------------------------------------------
 function playCopySound(){beep(700,0.03,"triangle");
 setTimeout(() => beep(850,0.03,"triangle"),40);
 setTimeout(() => beep(1000,0.03,"triangle"),80);
@@ -2002,6 +2087,68 @@ gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.75);
 osc.start();
 osc.stop(ctx.currentTime + 0.75);}
 
+function playFireworkLaunch(){if(!soundenabled){return;}
+if(audiocontext.state === "suspended"){audiocontext.resume();}
+const now = audiocontext.currentTime;
+const notes = [[587.33,0.00,0.15],
+[493.88,0.15,0.15],
+[587.33,0.30,0.15],
+[493.88,0.45,0.15],
+[587.33,0.60,0.15],
+[493.88,0.75,0.25],
+[587.33,1.00,0.15],
+[783.99,1.15,0.60]]
+
+for(const [freq,offset,duration] of notes){const start = now + offset;
+const end = start + duration;
+const gain = audiocontext.createGain();
+const filter = audiocontext.createBiquadFilter();
+filter.type = "lowpass";
+filter.frequency.setValueAtTime(900,start);
+filter.frequency.exponentialRampToValueAtTime(2800,start + 0.04);
+filter.frequency.exponentialRampToValueAtTime(1100,end);
+gain.gain.setValueAtTime(0.0001,start);
+gain.gain.exponentialRampToValueAtTime(0.045,start + 0.025);
+gain.gain.setValueAtTime(0.035,Math.max(start + 0.03,end - 0.08));
+gain.gain.exponentialRampToValueAtTime(0.0001,end);
+
+for(const [harmonic,volume] of [[1,1],[2,0.45],[3,0.25],[4,0.12]]){
+const osc = audiocontext.createOscillator();
+const partial = audiocontext.createGain();
+osc.type = "sawtooth";
+osc.frequency.setValueAtTime(freq * harmonic,start);
+partial.gain.value = volume / 2;
+osc.connect(partial);
+partial.connect(filter);
+osc.start(start);
+osc.stop(end);
+osc.onended = () => {osc.disconnect(); partial.disconnect();};}
+filter.connect(gain);
+gain.connect(audiocontext.destination);}}
+
+
+function playFireworkExplosion(){if(!soundenabled){return;}
+const now = audiocontext.currentTime;
+const duration = 0.65;
+const buffer = audiocontext.createBuffer(1,Math.ceil(audiocontext.sampleRate * duration),audiocontext.sampleRate);
+const data = buffer.getChannelData(0);
+
+for(let i = 0;i < data.length;i++){data[i] = Math.random() * 2 - 1;}
+const source = audiocontext.createBufferSource();
+const filter = audiocontext.createBiquadFilter();
+const gain = audiocontext.createGain();
+source.buffer = buffer;
+filter.type = "lowpass";
+filter.frequency.setValueAtTime(1200,now);
+filter.frequency.exponentialRampToValueAtTime(120,now + duration);
+gain.gain.setValueAtTime(0.08,now);
+gain.gain.exponentialRampToValueAtTime(0.0001,now + duration);
+source.connect(filter);
+filter.connect(gain);
+gain.connect(audiocontext.destination);
+source.start(now);
+source.stop(now + duration);
+source.onended = () => {source.disconnect(); filter.disconnect(); gain.disconnect();};}
 
 // ------------------------ EVENT LISTENERS -------------------------------------------------------
 document.getElementById("guess").addEventListener("keydown",e => {const input = e.target;
