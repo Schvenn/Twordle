@@ -1770,7 +1770,6 @@ const start = performance.now();
 let previous = start;
 let next = start;
 canvas.style.display = "block";
-playFireworkLaunch();
 
 function resize() {const dpr = Math.min(window.devicePixelRatio || 1, 2);
 canvas.width = Math.round(window.innerWidth * dpr);
@@ -2087,42 +2086,6 @@ gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.75);
 osc.start();
 osc.stop(ctx.currentTime + 0.75);}
 
-function playFireworkLaunch(){if(!soundenabled){return;}
-if(audiocontext.state === "suspended"){audiocontext.resume();}
-const now = audiocontext.currentTime;
-const notes = [[587.33,0.0,0.15],
-[493.88,0.15,0.15],
-[587.33,0.30,0.25],
-[493.88,0.65,0.15],
-[783.99,0.80,0.35]]
-
-for(const [freq,offset,duration] of notes){const start = now + offset;
-const end = start + duration;
-const gain = audiocontext.createGain();
-const filter = audiocontext.createBiquadFilter();
-filter.type = "lowpass";
-filter.frequency.setValueAtTime(900,start);
-filter.frequency.exponentialRampToValueAtTime(2800,start + 0.04);
-filter.frequency.exponentialRampToValueAtTime(1100,end);
-gain.gain.setValueAtTime(0.0001,start);
-gain.gain.exponentialRampToValueAtTime(0.045,start + 0.025);
-gain.gain.setValueAtTime(0.035,Math.max(start + 0.03,end - 0.08));
-gain.gain.exponentialRampToValueAtTime(0.0001,end);
-
-for(const [harmonic,volume] of [[1,1],[2,0.45],[3,0.25],[4,0.12]]){
-const osc = audiocontext.createOscillator();
-const partial = audiocontext.createGain();
-osc.type = "sawtooth";
-osc.frequency.setValueAtTime(freq * harmonic,start);
-partial.gain.value = volume / 2;
-osc.connect(partial);
-partial.connect(filter);
-osc.start(start);
-osc.stop(end);
-osc.onended = () => {osc.disconnect(); partial.disconnect();};}
-filter.connect(gain);
-gain.connect(audiocontext.destination);}}
-
 function playFireworkExplosion(){if(!soundenabled){return;}
 const now = audiocontext.currentTime;
 const duration = 0.65;
@@ -2266,8 +2229,9 @@ revealRow(board.length - 1);
 await new Promise(resolve=>setTimeout(resolve,1200));
 
 if(guess === demoword){playWinSound();
+launchFireworks(3000);
 setMessage(`<div>🤖 Solved!<br>${demoword.toUpperCase()}</div>`,"solved");
-await new Promise(resolve => setTimeout(resolve, 2000));
+await new Promise(resolve => setTimeout(resolve, 5000));
 break;}
 candidates = candidates.filter(word => {const test = scoreGuess(guess,word);
 
