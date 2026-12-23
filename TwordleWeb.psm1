@@ -103,15 +103,19 @@ if ($null -eq $updates -or $updates -isnot [System.Collections.IDictionary]) {Wr
 $json = Read-Definitions
 
 if ($null -eq $json) {return}
-$updated = 0; $added = 0
+$updated = 0; $added = 0; $removed = 0
 
-foreach ($key in $updates.Keys) {if ($json.Contains($key)) {$updated++} else {$added++}
+foreach ($key in $updates.Keys) {if ($updates[$key][1] -ceq "REMOVE THIS.") {if ($json.Contains($key)) {$null = $json.Remove($key); $removed++}
+continue;}
+
+if ($json.Contains($key)) {$updated++} else {$added++}
 $json[$key] = $updates[$key]}
 
-if ($updated + $added -gt 0) {Save-Definitions $json}
+if ($updated + $added + $removed -gt 0) {Save-Definitions $json}
 Write-Host -f cyan "Updated entries: $updated"
 Write-Host -f cyan "Added entries: $added"
-Write-Host -f cyan "Total processed: $($updated + $added)"}
+Write-Host -f cyan "Removed entries: $removed"
+Write-Host -f cyan "Total processed: $($updated + $added + $removed)"}
 
 default {Show-Help
 if ($command) {Write-Host -f yellow "Unknown command: $command."}}}}
