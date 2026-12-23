@@ -107,6 +107,8 @@ input:checked + .slider{background:#2e7d32;}
 .slider:before{content:""; position:absolute; width:8px; height:8px; left:2px; top:2px; background:#fff; border-radius:50%; transition:.15s;}
 input:checked + .slider:before{transform:translateX(10px);}
 
+#guess::-webkit-search-cancel-button {appearance:none; width:15px; height:15px; cursor:pointer; background:red; position:relative; top:-5px; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='red' stroke-width='3' stroke-linecap='round' d='M5 5L19 19M19 5L5 19'/%3E%3C/svg%3E") center/contain no-repeat;}
+
 #statsPanel{text-align:left; line-height:1.4;}
 #statsPanel button, #statsPanel select, #statsPanel input{margin-top:4px; margin-bottom:4px;}
 
@@ -439,6 +441,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 </div>
 <br>
 <button onclick="addCustomWord()">Add Word</button>
+<button id="markRemovalButton" onclick="markForRemoval()" style="background:#922;display:none;">Mark for Removal</button>
 <button onclick="cancelAddWord()">Cancel</button>
 </div>
 </div>
@@ -587,7 +590,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div id="board"></div>
 
 <div id="macroButtons"></div>
-<div id="controls"><button id="concedeButton" onclick="confirmConcede()">Concede</button> <input id="guess" maxlength="5" autocomplete="off"> <button onclick="submitGuess()">Guess</button> <button id="lookupButton" onclick="lookupThisWord()">Lookup</button></div>
+<div id="controls"><button id="concedeButton" onclick="confirmConcede()">Concede</button> <input id="guess" type="search" maxlength="5" autocomplete="off"> <button onclick="submitGuess()">Guess</button> <button id="lookupButton" onclick="lookupThisWord()">Lookup</button></div>
 <div id="secondaryButtons"><button id="hintButton" onclick="confirmHint()">Hint</button><button id="evaluateButton" onclick="evaluateGuess()">Evaluate</button><button id="cheatButton" onclick="confirmCheat()">🔴 Cheat</button><button id="undoButton" onclick="confirmUndo()">Undo</button></div>
 <div id="keyboard"></div>
 
@@ -802,7 +805,8 @@ const entry = editmode ? getWordEntry(pendingcustomword) : null;
 document.getElementById("customWordType").value = entry ? types[entry[0]] : "noun";
 document.getElementById("customWordDefinition").value = entry ? entry[1] : "";
 document.getElementById("customWordExample").value = entry ? entry[2] : "";
-document.querySelector("#addWordPopup button").textContent = entry ? "Save Changes" : "Add Word";
+document.querySelector("#addWordPopup button").textContent = entry ? "Save" : "Add Word";
+document.getElementById("markRemovalButton").style.display = editmode && entry ? "inline-block" : "none";
 const help = document.getElementById("customWordHelp");
 help.innerHTML = '<a id="customWordLookup" href="https://www.thefreedictionary.com" target="_blank" rel="noopener noreferrer">Look up definition ↗</a>';
 const lookup = document.getElementById("customWordLookup");
@@ -820,6 +824,9 @@ lookup.textContent = "Look up definition ↗";}
 help.style.color = "#cccccc";
 document.getElementById("fifthinvalidword").style.display = pendinggameover ? "block" : "none";
 document.getElementById("addWordPopup").style.display = "flex";}
+
+function markForRemoval(){document.getElementById("customWordDefinition").value = "REMOVE THIS.";
+document.getElementById("customWordExample").value = "This word is marked for removal upon submission and review.";}
 
 function hideAddWordPopup(){confirmdefinitionoverride = false;
 document.getElementById("addWordPopup").style.display = "none";}
@@ -1573,7 +1580,7 @@ turn++;
 
 if(turn >= 6){finalizeScore();
 clearInterval(timerinterval);
-setMessage(`Answer: ${answer.toUpperCase()} ${definitionLink(answer)}`, "error");
+setMessage(`Answer: ${answer.toUpperCase()}&nbsp;&nbsp;${definitionLink(answer)}`, "error");
 
 playLoseSound();
 
