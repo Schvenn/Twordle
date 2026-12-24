@@ -983,6 +983,8 @@ confirmcallback = callback;
 document.getElementById("confirmDialog").style.display = "flex";}
 
 function closeConfirmDialog(){document.getElementById("confirmDialog").style.display = "none";
+if(pendingDictionary !== null){cancelDictionaryChange();
+pendingDictionary = null;}
 confirmcallback = null;}
 
 function confirmDialogYes(){if(confirmcallback){confirmcallback();}
@@ -2203,6 +2205,47 @@ source.stop(now + duration);
 source.onended = () => {source.disconnect(); filter.disconnect(); gain.disconnect();};}
 
 // ------------------------ EVENT LISTENERS -------------------------------------------------------
+// Game Board & Browse Dictionary Navigation
+document.addEventListener("keydown",e => {const popups = [...document.querySelectorAll('[id$="Popup"],#confirmDialog')].filter(p => getComputedStyle(p).display === "flex");
+const popup = popups[popups.length - 1];
+const browsing = document.getElementById("viewDictionaryPopup").style.display === "flex";
+const typing = ["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName) && e.target.id !== "guess";
+
+if(e.key === "Escape" && popup){e.preventDefault();
+e.stopImmediatePropagation();
+
+if(popup.id === "confirmDialog"){closeConfirmDialog();}
+else if(popup.id === "addWordPopup"){cancelAddWord();}
+else{popup.style.display = "none";}
+return;}
+
+if(e.ctrlKey || e.altKey || e.metaKey){return;}
+
+if(browsing && !typing){if(e.key === "Backspace"){e.preventDefault();
+e.stopImmediatePropagation();
+
+if(dictionarySearch.length > 1){dictionarySearch = dictionarySearch.slice(0,-1);
+scrollDictionaryTo(dictionarySearch);}
+else if(currentDictionaryLetter){viewDictionary();}
+return;}
+
+if(/^[a-z]$/i.test(e.key)){e.preventDefault();
+e.stopImmediatePropagation();
+
+if(!currentDictionaryLetter || currentDictionaryLetter === "ALL"){viewDictionary(e.key.toUpperCase());}
+else if(dictionarySearch.length < 3){dictionarySearch += e.key.toLowerCase();
+scrollDictionaryTo(dictionarySearch);}
+return;}}
+ 
+if(!["1","2","3","4","5"].includes(e.key) || e.repeat || gameover || promode || popup || typing){return;}
+e.preventDefault();
+e.stopImmediatePropagation();
+
+if(e.key === "5"){viewDictionary();}
+else if(e.key === "4"){fillKnownLetters();}
+else{playMacro(Number(e.key));}},true);
+
+// Guess Input: Typing, Sounds & Submission
 document.getElementById("guess").addEventListener("keydown",e => {const input = e.target;
 const replacement = /^[a-z]$/i.test(e.key) && input.value.length === 5 && input.value.includes("?") && (replacementmode || performance.now() - lastinputtime >= 2000);
 
@@ -2219,6 +2262,7 @@ if(e.key === "Enter"){e.preventDefault();
 if(gameover){newGame();}
 else{submitGuess();}}});
 
+// Smart Placeholder Replacement
 document.getElementById("guess").addEventListener("beforeinput",e => {const input = e.target;
 if(e.inputType !== "insertText" || !e.data || !/^[a-z]$/i.test(e.data)){return;}
 
@@ -2228,12 +2272,14 @@ replacePlaceholder(e.data);}});
 document.getElementById("guess").addEventListener("input",() => {lastinputtime = performance.now();
 replacementmode = false;});
 
+// Save Macros
 ["saveGuess","saveGuess2","saveGuess3","saveGuess4"].forEach(id => {document.getElementById(id).addEventListener("keydown",e => {if(e.key.length === 1){beep(800,0.01,"triangle");}
 
 if(e.key === "Backspace" || e.key === "Delete"){specialKeySound();}
 
 if(e.key === "Enter"){saveGuesses();}});});
 
+// Clicks
 document.getElementById("definitionPopup").addEventListener("click",e => {if(e.target.id === "definitionPopup"){togglePopup('definitionPopup');}});
 
 document.addEventListener("click",e => {if(e.target.closest("button") && !ismobile){document.getElementById("guess").focus();}});
@@ -2243,40 +2289,8 @@ document.addEventListener("click",e => {if(e.target.matches("button")){playClick
 document.getElementById("board").addEventListener("click",() => {playClickSound();
 document.getElementById("guess").focus();});
 
+// Resize
 if(window.visualViewport){window.visualViewport.addEventListener("resize",() => {document.body.classList.toggle("keyboardOpen",window.visualViewport.height < window.innerHeight * 0.75);});}
-
-document.addEventListener("keydown",e => {if(!["1","2","3","4"].includes(e.key) || e.ctrlKey || e.altKey || e.metaKey || e.repeat){return;}
-
-if(gameover || document.querySelector('[id$="Popup"][style*="display: flex"]') || document.getElementById("confirmDialog").style.display === "flex"){return;}
-
-if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName) && e.target.id !== "guess"){return;}
-e.preventDefault();
-e.stopImmediatePropagation();
-if(e.key === "4"){fillKnownLetters();}
-else{playMacro(Number(e.key));}},true);
-
-document.addEventListener("keydown",e => {
-if(document.getElementById("viewDictionaryPopup").style.display !== "flex"){return;}
-if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName) && e.target.id !== "guess"){return;}
-
-if(e.key === "Backspace"){e.preventDefault();
-e.stopPropagation();
-
-if(dictionarySearch.length > 1){dictionarySearch = dictionarySearch.slice(0,-1);
-scrollDictionaryTo(dictionarySearch);}
-else if(currentDictionaryLetter){viewDictionary();}
-return;}
-
-if(!/^[a-z]$/i.test(e.key)){return;}
-e.preventDefault();
-e.stopPropagation();
-
-if(!currentDictionaryLetter || currentDictionaryLetter === "ALL"){viewDictionary(e.key.toUpperCase());
-return;}
-
-if(dictionarySearch.length < 3){dictionarySearch += e.key.toLowerCase();
-scrollDictionaryTo(dictionarySearch);}},true);
-
 window.addEventListener("resize", updatescale);
 
 
@@ -2376,6 +2390,7 @@ document.removeEventListener("keydown", stopDemo);
 newGame();}
 
 
+// ------------------------ LAUNCH ----------------------------------------------------------------
 updatescale();
 initialize();
 </script>
