@@ -75,6 +75,7 @@ th{background:#227; font-weight:bold;}
 
 #dictionaryLetters{text-align:center;}
 .browseLetter:hover{cursor:pointer; text-decoration:underline;}
+.dictionaryactions{text-align:center;}
 
 #shareText{width:100%;height:180px;background:#111;color:#fff;border:1px solid #555;padding:5px;box-sizing:border-box;}
 
@@ -218,7 +219,7 @@ input{width:120px; height:28px; font-size:26px; line-height:28px;}
 .customdictionarywordtype, .dictionarywordtype{grid-area:type;}
 .customdictionarydefinition, .dictionarydefinition{grid-area:definition;}
 .customdictionaryexample, .dictionaryexample{grid-area:example;}
-.customdictionaryactions{grid-area:actions;}
+.customdictionaryactions,.dictionaryactions{grid-area:actions;}
 #gamePanel{order:1; min-width:0;}
 #board .tile{width:min(8vw,34px); height:min(8vw,34px); font-size:min(6vw,24px);}
 .tile{width:48px; height:48px; font-size:26px;}
@@ -641,6 +642,7 @@ let dictionary = [];
 let pendingDictionary = null;
 let currentDictionary = 2;
 let currentDictionaryLetter = "";
+let dictionarySearch = "";
 let definitions = {};
 let confirmdefinitionoverride = false;
 let editingdefinition = false;
@@ -740,7 +742,9 @@ function cancelDictionaryChange(){document.getElementById("dictionarySelect").va
 function toggleDictionary(){const popup = document.getElementById("viewDictionaryPopup");
 popup.style.display = popup.style.display === "flex" ? "none" : "flex";}
 
-function viewDictionary(letter = ""){let html = "";
+function viewDictionary(letter = ""){currentDictionaryLetter = letter;
+dictionarySearch = letter && letter !== "ALL" ? letter.toLowerCase() : "";
+let html = "";
 let navigation = "";
 const words = [...dictionary].sort().filter(word => !letter || letter === "ALL" || word[0].toUpperCase() === letter);
 document.getElementById("dictionaryCount").textContent = `${letter || "ALL"} (${words.length.toLocaleString()} ${words.length === 1 ? "word" : "words"})`;
@@ -751,17 +755,47 @@ for(let c = 65;c <= 90;c++){const l = String.fromCharCode(c);
 navigation += `<span class="browseLetter" onclick="viewDictionary('${l}')">${l}</span> `;
 
 if(c === 74 || c === 84){navigation += "<br>";}}
-navigation += `&nbsp;&nbsp;&nbsp;<span class="browseLetter" onclick="viewDictionary('ALL')">ALL</span></div>`;}
+navigation += `&nbsp;&nbsp;&nbsp;<span class="browseLetter" onclick="viewDictionary('ALL')">ALL</span>
+<p style="font-size:13px;color:#aaa;font-style:italic;margin-top:15px;">Type up to 3 letters to navigate to a matching pattern.</p></div>`;}
 else{navigation = `<div style="text-align:center;margin-bottom:15px;"><button onclick="viewDictionary()">◄ Letters</button></div>`;
 
-for(const word of (letter === "ALL" ? [...dictionary].sort() : words)){const entry = getWordEntry(word) || [];
-html += `<div class="dictionaryword"><div class="dictionarywordname">${word.toUpperCase()}</div>
+for(const word of words){const entry = getWordEntry(word) || [];
+html += `<div class="dictionaryword" id="dict-${word}">
+<div class="dictionarywordname">${word.toUpperCase()}</div>
 <div class="dictionarywordtype">${types[entry[0]] || ""}</div>
-<div>${entry[1] || ""}${entry[2] ? `<hr>${entry[2]}` : ""}</div></div>`;}}
+<div>${entry[1] || ""}${entry[2] ? `<hr>${entry[2]}` : ""}</div>
+<div class="dictionaryactions">
+<span class="profileword" onclick="editBrowseWord('${word}')">✏️</span>
+<span class="deletecustomword" onclick="deleteBrowseWord('${word}')">❌</span>
+</div></div>`;}}
 document.getElementById("dictionaryNavigation").innerHTML = navigation;
 document.getElementById("dictionaryList").innerHTML = html;
 
 if(document.getElementById("viewDictionaryPopup").style.display !== "flex"){toggleDictionary();}}
+
+function scrollDictionaryTo(prefix){const words = [...dictionary].sort().filter(word => currentDictionaryLetter === "ALL" || word.startsWith(currentDictionaryLetter.toLowerCase()));
+let match = "";
+
+for(let length = prefix.length;length >= 1;length--){match = words.find(word => word.startsWith(prefix.substring(0,length)));
+
+if(match){break;}}
+
+if(match){const list = document.getElementById("dictionaryList");
+const target = document.getElementById(`dict-${match}`);
+
+if(target){list.scrollTop += target.getBoundingClientRect().top - list.getBoundingClientRect().top;}}}
+
+function editBrowseWord(word){addwordfromdictionary = true;
+confirmdefinitionoverride = true;
+toggleDictionary();
+showAddWordPopup(word,true);}
+
+function deleteBrowseWord(word){showConfirmDialog("Mark Word for Removal?", `Mark <b>${word.toUpperCase()}</b> for removal from the dictionary?`, () => {
+const entry = getWordEntry(word) || [];
+customdictionary[word] = [entry[0] ?? 0, "REMOVE THIS.", "This word is marked for removal upon submission and review.", 2];
+updateCustomDictionary();
+viewDictionary(currentDictionaryLetter || "ALL");
+setMessage(`${word.toUpperCase()} marked for removal in My Dictionary.`, "notice");});}
 
 function selectLearnWord(){if(dictionary.length <= 1){learnword = "";
 return;}
@@ -884,7 +918,8 @@ hideAddWordPopup();
 setMessage(definitions[word] ? `${word.toUpperCase()} definition saved.`: `${word.toUpperCase()} added to your custom dictionary.`, "notice");
 
 if(addwordfromdictionary){addwordfromdictionary = false;
-modifyCustomDictionary();}
+refreshCustomDictionary();
+document.getElementById("customDictionaryPopup").style.display = "flex";}
 else if(document.getElementById("guess").value){submitGuess();}}
 
 function modifyCustomDictionary(){refreshCustomDictionary();
@@ -947,6 +982,7 @@ confirmcallback = null;}
 
 function confirmDialogYes(){if(confirmcallback){confirmcallback();}
 closeConfirmDialog();}
+
 
 // ------------------------ TOGGLES ---------------------------------------------------------------
 function toggleSection(header,id){let section = document.getElementById(id);
@@ -2158,6 +2194,28 @@ document.getElementById("board").addEventListener("click",() => {playClickSound(
 document.getElementById("guess").focus();});
 
 if(window.visualViewport){window.visualViewport.addEventListener("resize",() => {document.body.classList.toggle("keyboardOpen",window.visualViewport.height < window.innerHeight * 0.75);});}
+
+document.addEventListener("keydown",e => {
+if(document.getElementById("viewDictionaryPopup").style.display !== "flex"){return;}
+if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName) && e.target.id !== "guess"){return;}
+
+if(e.key === "Backspace"){e.preventDefault();
+e.stopPropagation();
+
+if(dictionarySearch.length > 1){dictionarySearch = dictionarySearch.slice(0,-1);
+scrollDictionaryTo(dictionarySearch);}
+else if(currentDictionaryLetter){viewDictionary();}
+return;}
+
+if(!/^[a-z]$/i.test(e.key)){return;}
+e.preventDefault();
+e.stopPropagation();
+
+if(!currentDictionaryLetter || currentDictionaryLetter === "ALL"){viewDictionary(e.key.toUpperCase());
+return;}
+
+if(dictionarySearch.length < 3){dictionarySearch += e.key.toLowerCase();
+scrollDictionaryTo(dictionarySearch);}},true);
 
 window.addEventListener("resize", updatescale);
 
