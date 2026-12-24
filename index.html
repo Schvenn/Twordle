@@ -179,7 +179,7 @@ input:checked + .slider:before{transform:translateX(10px);}
 .red{background:#210000;}
 .promask{background:#180024; border-color:#2f0045; color:transparent;}
 #guess{background:#223355; border:1px solid #4466aa; border-radius:6px; color:#fff;}
-input{width:120px; height:35px; font-size:26px; text-transform:uppercase; text-align:center;}
+input{width:130px; height:35px; font-size:26px; text-transform:uppercase; text-align:center;}
 
 button{padding:8px 8px; font-size:14px; font-weight:bold; cursor:pointer; background:#449; color:#fff; box-shadow:0 2px 10px rgba(0,0,0,.4); border:1px solid rgba(255,255,255,.05); border-radius:8px;}
 button:active,.key:active{transform:scale(0.95);}
@@ -1708,7 +1708,7 @@ if(i === 4){board.activeRow = -1;}},i * 200);}}
 function loseGameInvalidWords(){finalizeScore();
 clearInterval(timerinterval);
 showaddword = false;
-setMessage(`Too many invalid words. Answer: ${answer.toUpperCase()} ${definitionLink(answer)}`, "error");
+setMessage(`Too many invalid words. Answer: ${answer.toUpperCase()}&nbsp;&nbsp;${definitionLink(answer)}`, "error");
 document.getElementById("guess").value = "";
 gameover = true;
 losses++;
@@ -1736,7 +1736,7 @@ updateStats();
 
 document.getElementById("playagain").style.display = "inline-block";
 
-setMessage(`Conceded. Answer: ${answer.toUpperCase()} ${definitionLink(answer)}`,"error");
+setMessage(`Conceded. Answer: ${answer.toUpperCase()}&nbsp;&nbsp;${definitionLink(answer)}`,"error");
 
 cheatEnabled = true;
 document.getElementById("profilePanel").style.display = "none";
@@ -2318,7 +2318,7 @@ await new Promise(resolve => setTimeout(resolve, 1000));}
 if(!demomode){break;}
 
 if(demoturn >= 6){playLoseSound();
-setMessage(`<div>🤖 Failed.<br>Answer: ${demoword.toUpperCase()} ${definitionLink(demoword)}</div>`,"error");
+setMessage(`<div>🤖 Failed.<br>Answer: ${demoword.toUpperCase()}&nbsp;&nbsp;${definitionLink(demoword)}</div>`,"error");
 return;}}}
 
 function stopDemo(){demomode = false;
