@@ -185,8 +185,9 @@ button{padding:8px 8px; font-size:14px; font-weight:bold; cursor:pointer; backgr
 button:active,.key:active{transform:scale(0.95);}
 
 #macroButtons{display:none; justify-content:center; flex-wrap:wrap; gap:8px; margin:-5px 0 12px;}
-#macroButtons button{background:#944466; border:1px solid #bb6688; color:#fff; min-width:75px;}
+#macroButtons button{background:#944466; border:1px solid #bb6688; color:#fff; min-width:75px; position:relative; padding-left:10px;}
 #macroButtons button:hover{background:#b3557d;}
+#macroButtons button::before{content:attr(data-macro); position:absolute; top:2px; left:5px; font-size:9px; font-weight:normal; color:rgba(255,255,255,.5);}
 #saveGuess2,#saveGuess3,#saveGuess4{background:#223355; border:1px solid #4466aa; border-radius:6px; color:#fff; margin-top:5px;}
 #savedGuessFields{display:grid; grid-template-columns:55px 120px; gap:5px; align-items:center; margin-top:10px;}
 #savedGuessFields label{font-size:12px; color:#aaa; font-weight:bold;}
@@ -1441,6 +1442,7 @@ container.innerHTML = "";
 for(let i = 1;i < 4;i++){if(!savedguesses[i]){continue;}
 const button = document.createElement("button");
 button.type = "button";
+button.dataset.macro = i;
 button.textContent = savedguesses[i].toUpperCase();
 button.title = `Autoplay Guess ${i + 1}`;
 button.addEventListener("click",() => playMacro(i));
@@ -2194,6 +2196,15 @@ document.getElementById("board").addEventListener("click",() => {playClickSound(
 document.getElementById("guess").focus();});
 
 if(window.visualViewport){window.visualViewport.addEventListener("resize",() => {document.body.classList.toggle("keyboardOpen",window.visualViewport.height < window.innerHeight * 0.75);});}
+
+document.addEventListener("keydown",e => {if(!["1","2","3"].includes(e.key) || e.ctrlKey || e.altKey || e.metaKey || e.repeat){return;}
+
+if(gameover || document.querySelector('[id$="Popup"][style*="display: flex"]') || document.getElementById("confirmDialog").style.display === "flex"){return;}
+
+if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName) && e.target.id !== "guess"){return;}
+e.preventDefault();
+e.stopImmediatePropagation();
+playMacro(Number(e.key));},true);
 
 document.addEventListener("keydown",e => {
 if(document.getElementById("viewDictionaryPopup").style.display !== "flex"){return;}
