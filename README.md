@@ -21,11 +21,13 @@ Twordle though, is very, very different, because it:
 - Separates statistics by dictionary used.
 - Allows saving of a default first word.
 - Uses a much larger dictionary.
+- Allows dictionary browsing.
 - Allows selection between 4 different dictionary levels.
 - Allows the user to add words to a custom dictionary.
 - Incorporates a full dictionary with definitions and example usage for every word.
 - Allows the user to customize definitions and examples.
 - Provides an interactive keyboard.
+- Adds keyboard macros and navigation for speed play.
 - Adds a concede feature.
 - Adds a lookup feature to validate a play before making a guess.
 - Adds a hint feature to reveal letters in case the player gets stuck.
@@ -45,7 +47,9 @@ Twordle though, is very, very different, because it:
 - Does not advertise to you or track you.
 - Is hosted on GitHub for full code transparency.
 - Is provided under the MIT permissive license.
-<img width="1439" height="1274" alt="image" src="https://github.com/user-attachments/assets/56a9c6f5-096a-4243-9f94-a5734920f610" />
+
+<img width="1461" height="1290" alt="image" src="https://github.com/user-attachments/assets/9cb4c58a-eb39-4766-802b-06c518a73c7c" />
+
 
 ---
 # TwordleWeb
