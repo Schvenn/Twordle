@@ -43,8 +43,8 @@ body > #headerRow,body > #layout,body > #footerArea{position:relative;z-index:1}
 [id$="Content"]{position:relative; background:rgb(30 33 52 / 85%); border:1px solid #555; border-radius:8px; padding:25px; max-width:400px; width:100%; max-height:85vh; overflow-y:auto; box-sizing:border-box; text-align:left; line-height:1.5;}
 [id$="Content"]::before{content:"[ESC] to exit";position:absolute;top:5px;left:8px;font-size:9px;font-weight:normal;color:rgba(255,255,255,.45);pointer-events:none;}
 #customDictionaryContent,#dictionaryContent{max-width:600px;}
-#helpContent h2, #proContent h2, #dictionaryHelpContent h2{padding-left:20px; text-align:left; margin-top:0;}
-#scoreContent h2,#definitionContent h2,#customDictionaryContent h2,#dictionaryContent h2{text-align:center; margin-top:0;}
+#helpContent h2, #proContent h2, #dictionaryHelpContent h2{padding-left:20px; text-align:left; margin-top:10px; margin-bottom:10px;}
+#scoreContent h2,#definitionContent h2,#customDictionaryContent h2,#dictionaryContent h2{text-align:center; margin-top:0px; margin-bottom:10px;}
 #helpContent button, #proContent button, #scoreContent button,#definitionContent button, #dictionaryHelpContent button{position:absolute; top:10px; right:10px; padding:4px 9px;}
 #customDictionaryContent button.close,#dictionaryContent button.close{position:absolute; top:10px; right:10px;}
 #helpContent, #proContent, #scoreContent, #dictionaryHelpContent{display:flex; flex-direction:column; padding:0;}
@@ -55,7 +55,8 @@ body > #headerRow,body > #layout,body > #footerArea{position:relative;z-index:1}
 .submitDictionary::before{content:"@"; color:#ff3333; font-size:22px; font-weight:bold; margin-right:6px; vertical-align:middle;}
 
 .popupHeader{flex-shrink:0; background:rgb(30 33 52 / 85%); padding:5px; border-bottom:1px solid #444;}
-.popupBody{padding:25px; overflow-y:auto;}
+.popupHeader h2{margin-bottom:10px;}
+.popupBody{padding:0px 25px 25px;overflow-y:auto;}
 
 #confirmContent, #addWordContent{background:rgb(30 33 52 / 85%); border:1px solid #555; border-radius:8px; padding:10px; max-width:350px; width:100%; box-sizing:border-box; text-align:center;}
 
