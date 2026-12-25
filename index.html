@@ -15,6 +15,10 @@
 body{background:transparent; background:#030010; color:white; font-family: "Segoe UI", "Inter", sans-serif; text-align:center; margin:0; padding:20px;}
 
 #title{margin:0; font-family:Consolas,Monaco,"Courier New",monospace; font-size:42px; font-weight:700; letter-spacing:4px; color:#ffffff;}
+#titleW{display:inline-block;transform-origin:center;backface-visibility:visible;}
+#titleW.zapped{animation:wZap .8s linear;}
+@keyframes wZap{from{transform:rotateY(0deg);}to{transform:rotateY(1440deg);}}
+
 
 @keyframes titleReveal{0%{opacity:0; transform:translateY(-100px);} 60%{opacity:1; transform:translateY(8px);} 65%{transform:translateY(3px);} 75%{transform:translateY(-3px);} 85%{transform:translateY(3px);} 100%{opacity:1; transform:translateY(0);}}
 h1{animation:titleReveal .7s ease-out; margin-bottom:-10px;}
@@ -248,7 +252,7 @@ input{width:120px; height:28px; font-size:26px; line-height:28px;}
 
 <div id="headerRow">
 <div></div>
-<h1 id="title">TWORDLE</h1>
+<h1 id="title">T<span id="titleW">W</span>ORDLE</h1>
 <div></div>
 </div>
 
@@ -720,6 +724,9 @@ let saucer = null, nextSaucer = performance.now()+300000+Math.random()*300000;
 let swarm = [];
 let straggler = null;
 let stragglertime = 0;
+let lasersaucer = null;
+let lasertime = 0;
+let laserend = 0;
 
 function resize(){w = canvas.width = window.innerWidth;
 h = canvas.height = window.innerHeight;
@@ -854,7 +861,40 @@ function updateStraggler(now){if(!straggler || now < stragglertime){return;}
 straggler.x += straggler.speed;
 drawSaucer(straggler.x,straggler.y);
 
-if(straggler.x > w+60){straggler = null;}}
+if(straggler.x > w+60){straggler = null;
+spawnLaserSaucer(now);}}
+
+function spawnLaserSaucer(now){const title = document.getElementById("titleW").getBoundingClientRect();
+const targetx = title.left + title.width / 2;
+const targety = title.top + title.height / 2;
+const fromleft = Math.random() < .5;
+lasersaucer = {x:fromleft ? 25 : w - 25,y:Math.max(30,Math.min(h - 30,targety + 80 + Math.random() * 100)),targetx,targety};
+lasertime = now + 350;
+laserend = 0;}
+
+function updateLaserSaucer(now){if(!lasersaucer){return;}
+const s = lasersaucer;
+drawSaucer(s.x,s.y);
+
+if(now >= lasertime && !laserend){laserend = now + 800;
+const letter = document.getElementById("titleW");
+letter.classList.remove("zapped");
+void letter.offsetWidth;
+letter.classList.add("zapped");}
+
+if(laserend){if(now < laserend){ctx.save();
+ctx.strokeStyle = "#44ffcc";
+ctx.shadowColor = "#00ff88";
+ctx.shadowBlur = 18;
+ctx.lineWidth = 3;
+ctx.beginPath();
+ctx.moveTo(s.x,s.y);
+ctx.lineTo(s.targetx,s.targety);
+ctx.stroke();
+ctx.restore();}
+else{document.getElementById("titleW").classList.remove("zapped");
+lasersaucer = null;
+laserend = 0;}}}
 
 function draw(now){ctx.clearRect(0,0,w,h);
 stars.forEach(s=>{s.phase += s.speed;
@@ -865,7 +905,7 @@ ctx.fillStyle = `rgba(255,255,255,${alpha})`;
 ctx.fill();});
 
 if(swarm.length){updateSwarm(now);}
-else if(!straggler){if(now > nextSatellite){spawnSatellites(now);}
+else if(!straggler && !lasersaucer){if(now > nextSatellite){spawnSatellites(now);}
 
 satellites = satellites.filter(s=>{s.x += s.dx*s.speed;
 s.y += s.dy*s.speed;
@@ -887,6 +927,7 @@ updateSaucer(now);}
 if(now>=nextMeteor){spawnMeteor(now);}
 updateMeteors();
 updateStraggler(now);
+updateLaserSaucer(now);
 requestAnimationFrame(draw);}
 
 let leftat = 0;
