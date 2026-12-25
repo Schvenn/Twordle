@@ -2148,42 +2148,59 @@ canvas.height = 470;
 const ctx = canvas.getContext("2d");
 ctx.fillStyle = "#030010";
 ctx.fillRect(0,0,canvas.width,canvas.height);
+const stars = 85;
+for(let i = 0;i < stars;i++){const x = Math.random() * canvas.width;
+const y = Math.random() * canvas.height;
+const radius = Math.random() * 1.4 + 0.4;
+const alpha = Math.random() * 0.5 + 0.2;
+ctx.beginPath();
+ctx.arc(x,y,radius,0,Math.PI * 2);
+ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+ctx.fill();}
 ctx.fillStyle = "#ffffff";
-ctx.font = "bold 32px Segoe UI";
+ctx.font = 'bold 32px Consolas,Monaco,"Courier New",monospace';
 ctx.textAlign = "center";
-ctx.fillText("TWORDLE", canvas.width / 2, 40);
+ctx.textBaseline = "alphabetic";
+ctx.fillText("TWORDLE",canvas.width / 2,40);
 ctx.fillStyle = "#7cff7c";
-ctx.font = "bold 24px Segoe UI";
-ctx.fillText(`${score} POINTS`, canvas.width / 2, 75);
+ctx.font = 'bold 24px "Segoe UI",sans-serif';
+ctx.fillText(`${score} POINTS`,canvas.width / 2,75);
 const size = 50;
 const gap = 6;
-const boardwidth = (size * 5) + (gap * 4);
+const boardwidth = size * 5 + gap * 4;
 const startx = (canvas.width - boardwidth) / 2;
 let y = 90;
 
 for(const row of board){let x = startx;
 
-for(let i = 0;i < 5;i++){let color = "#3a3a3c";
+for(let i = 0;i < 5;i++){const color = row.colors[i];
+let background = "#030010";
+let border = "#3a3a3c";
 
-if(row.colors[i] === "green"){color = "#538d4e";}
-else if(row.colors[i] === "yellow"){color = "#b59f3b";}
-else if(row.colors[i] === "red"){color = "#210000";}
-ctx.fillStyle = color;
+if(color === "green"){background = "#538d4e";
+border = "#538d4e";}
+else if(color === "yellow"){background = "#b59f3b";
+border = "#b59f3b";}
+else if(color === "gray"){background = "rgba(128,128,128,0.10)";
+border = "rgba(128,128,128,0.50)";}
+else if(color === "red"){background = "#210000";}
 ctx.beginPath();
 ctx.roundRect(x,y,size,size,8);
+ctx.fillStyle = background;
 ctx.fill();
 ctx.lineWidth = 2;
-ctx.strokeStyle = "#555";
+ctx.strokeStyle = border;
 ctx.stroke();
 ctx.fillStyle = "#ffffff";
-ctx.font = "bold 28px Segoe UI";
+ctx.font = 'bold 28px "Segoe UI",sans-serif';
 ctx.textBaseline = "middle";
 ctx.textAlign = "center";
 ctx.fillText(row.word[i],x + size / 2,y + size / 2);
 x += size + gap;}
 y += size + gap;}
 ctx.fillStyle = "#888";
-ctx.font = "16px Segoe UI";
+ctx.font = '16px "Segoe UI",sans-serif';
+ctx.textBaseline = "alphabetic";
 ctx.fillText("twordle.schvenn.ca",canvas.width / 2,canvas.height - 20);
 return canvas;}
 
