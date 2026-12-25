@@ -711,7 +711,7 @@ function initStarfield(){const canvas = document.createElement("canvas");
 canvas.id = "starfield";
 document.body.prepend(canvas);
 const ctx = canvas.getContext("2d");
-let stars = [], satellites = [], meteors = [], w, h, nextSatellite = 0, nextMeteor = performance.now()+Math.random()*120000;
+let stars = [], satellites = [], meteors = [], w, h, nextSatellite = performance.now()+15000+Math.random()*30000, nextMeteor = performance.now()+45000+Math.random()*200000;
 let saucer = null, nextSaucer = performance.now()+300000+Math.random()*300000;
 
 function resize(){w = canvas.width = window.innerWidth;
@@ -801,7 +801,7 @@ const x = fromTop ? Math.random()*w : (fromLeft ? -10 : w+10);
 const y = fromTop ? -10 : Math.random()*h*.5;
 const tail = (10+Math.random()*10)*scale;
 meteors.push({x,y,dx,dy,speed,size,brightness,tail});
-nextMeteor = now+Math.random()*120000;}
+nextMeteor = now+45000+Math.random()*200000;}
 
 function updateMeteors(){meteors = meteors.filter(m=>{m.x+=m.dx*m.speed;
 m.y+=m.dy*m.speed;
