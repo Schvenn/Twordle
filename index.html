@@ -16,7 +16,9 @@ body{background:transparent; background:#030010; color:white; font-family: "Sego
 
 #title{margin:0; font-family:Consolas,Monaco,"Courier New",monospace; font-size:42px; font-weight:700; letter-spacing:4px; color:#ffffff;}
 #titleW{display:inline-block;transform-origin:center;backface-visibility:visible;}
+#titleW.crooked{transform:rotate(-12deg) translateY(3px);}
 #titleW.zapped{animation:wZap .8s linear;}
+#titleW.slightlyCrooked{transform:rotate(-8deg) translateY(1px);transition:transform .3s ease-in;}
 @keyframes wZap{from{transform:rotateY(0deg);}to{transform:rotateY(1440deg);}}
 
 
@@ -878,7 +880,7 @@ drawSaucer(s.x,s.y);
 
 if(now >= lasertime && !laserend){laserend = now + 800;
 const letter = document.getElementById("titleW");
-letter.classList.remove("zapped");
+letter.classList.remove("crooked","zapped")
 void letter.offsetWidth;
 letter.classList.add("zapped");}
 
@@ -892,9 +894,11 @@ ctx.moveTo(s.x,s.y);
 ctx.lineTo(s.targetx,s.targety);
 ctx.stroke();
 ctx.restore();}
-else{document.getElementById("titleW").classList.remove("zapped");
+else{const letter = document.getElementById("titleW");
+letter.classList.remove("zapped");
 lasersaucer = null;
-laserend = 0;}}}
+laserend = 0;
+setTimeout(() => {if(!letter.classList.contains("crooked") && !letter.classList.contains("zapped")){letter.classList.add("slightlyCrooked");}},1000);}}}
 
 function draw(now){ctx.clearRect(0,0,w,h);
 stars.forEach(s=>{s.phase += s.speed;
@@ -934,8 +938,10 @@ let leftat = 0;
 document.addEventListener("visibilitychange",() => {if(document.hidden){leftat = performance.now();
 return;}
 
-if(leftat && performance.now() - leftat >= 10000){satellites = [];
+if(leftat && performance.now() - leftat >= 5000){satellites = [];
 saucer = null;
+document.getElementById("titleW").classList.remove("slightlyCrooked");
+document.getElementById("titleW").classList.add("crooked");
 spawnSwarm();
 setTimeout(() => {swarm.forEach(s => s.escaping = true);},1000);}
 leftat = 0;});
