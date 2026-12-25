@@ -25,7 +25,7 @@ h1{animation:titleReveal .7s ease-out; margin-bottom:-10px;}
 th{background:#227; font-weight:bold;}
 
 #starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-body > *:not(#starfield):not(#fireworksCanvas){position:relative;z-index:1}
+body > #headerRow,body > #layout,body > #footerArea{position:relative;z-index:1}
 
 #message{width:320px; max-width:350px; min-height:42px; padding:5px 5px; margin:0 auto 10px auto; border-radius:10px; font-weight:600; text-align:center; background:#1a1d26; border:1px solid #303545; color:#e0e0e0; box-shadow:0 2px 8px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; text-align:center;}
 .solved{background:#162616!important; border-color:#4a8f4a; color:#9be59b!important;}
@@ -47,6 +47,8 @@ body > *:not(#starfield):not(#fireworksCanvas){position:relative;z-index:1}
 #helpContent button, #proContent button, #scoreContent button,#definitionContent button, #dictionaryHelpContent button{position:absolute; top:10px; right:10px; padding:4px 9px;}
 #customDictionaryContent button.close,#dictionaryContent button.close{position:absolute; top:10px; right:10px;}
 #helpContent, #proContent, #scoreContent, #dictionaryHelpContent{display:flex; flex-direction:column; padding:0;}
+
+.dictionaryShortcut sup{font-size:9px;color:rgba(255,255,255,.4);font-weight:normal;margin-left:3px;vertical-align:super;}
 
 .submitDictionary{cursor:pointer; font-weight:bold; color:#7db4ff}
 .submitDictionary::before{content:"@"; color:#ff3333; font-size:22px; font-weight:bold; margin-right:6px; vertical-align:middle;}
@@ -581,7 +583,7 @@ So, keep penalties in mind if you want to keep your average score up, because th
 <div id="dictionarySection" class="collapsed">
 <hr>
 <div><span class="sectionLink" id="editCustomDictionary" onclick="modifyCustomDictionary()">📝 My Dictionary</span></div>
-<div><span class="sectionLink" onclick="viewDictionary()">📖 Browse Dictionary</span></div>
+<div><span class="sectionLink dictionaryShortcut" onclick="viewDictionary()">📖<sup>5</sup>Browse Dictionary</span></div>
 <hr>
 <div>Select 📚 Dictionary:<span id="dictionaryHelpButton" onclick="togglePopup('dictionaryHelpPopup')" title="Dictionary Help">❔</span><select id="dictionarySelect" onchange="confirmDictionaryChange()">
 <option value="1">Standard Dictionary</option>
