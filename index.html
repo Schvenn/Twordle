@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <style>
-body{background:#030010; color:white; font-family: "Segoe UI", "Inter", sans-serif; text-align:center; margin:0; padding:20px;}
+body{background:transparent; background:#030010; color:white; font-family: "Segoe UI", "Inter", sans-serif; text-align:center; margin:0; padding:20px;}
 
 #title{margin:0; font-family:Consolas,Monaco,"Courier New",monospace; font-size:42px; font-weight:700; letter-spacing:4px; color:#ffffff;}
 
@@ -23,6 +23,9 @@ h1{animation:titleReveal .7s ease-out; margin-bottom:-10px;}
 .titleReset{animation:titleReset .7s ease-out;}
 
 th{background:#227; font-weight:bold;}
+
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+body > *:not(#starfield):not(#fireworksCanvas){position:relative;z-index:1}
 
 #message{width:320px; max-width:350px; min-height:42px; padding:5px 5px; margin:0 auto 10px auto; border-radius:10px; font-weight:600; text-align:center; background:#1a1d26; border:1px solid #303545; color:#e0e0e0; box-shadow:0 2px 8px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; text-align:center;}
 .solved{background:#162616!important; border-color:#4a8f4a; color:#9be59b!important;}
@@ -702,6 +705,160 @@ const types = ["noun", "verb", "adjective", "interjection", "adverb", "plural", 
 const typeids = {noun:0, verb:1, adjective:2, interjection:3, adverb:4, plural:5, preposition:6, pronoun:7, participle:8, conjunction:9};
 const audiocontext = new (window.AudioContext || window.webkitAudioContext)();
 const ismobile = navigator.maxTouchPoints > 0;
+
+// ------------------------ BACKGROUND STYLING ----------------------------------------------------
+function initStarfield(){const canvas = document.createElement("canvas");
+canvas.id = "starfield";
+document.body.prepend(canvas);
+const ctx = canvas.getContext("2d");
+let stars = [], satellites = [], meteors = [], w, h, nextSatellite = 0, nextMeteor = performance.now()+Math.random()*120000;
+let saucer = null, nextSaucer = performance.now()+300000+Math.random()*300000;
+
+function resize(){w = canvas.width = window.innerWidth;
+h = canvas.height = window.innerHeight;
+stars = Array.from({length:Math.floor(w*h/9000)},()=>({
+x:Math.random()*w, y:Math.random()*h, r:Math.random()*1.4+.4, brightness:Math.random()*.5+.4, phase :Math.random()*Math.PI*2, speed:Math.random()*.015+.005}));}
+
+function spawnSatellites(now){const angle = Math.random()*Math.PI*2;
+const dx = Math.cos(angle), dy = Math.sin(angle);
+const distance = Math.hypot(w,h);
+const cx = w/2 + (Math.random()-.5)*w*.5;
+const cy = h/2 + (Math.random()-.5)*h*.5;
+const train = Math.random() < .3;
+const count = train ? 5+Math.floor(Math.random()*9) : 1;
+const speed = .04+Math.random()*.04;
+const spacing = 18+Math.random()*12;
+const start = distance*.5+50;
+
+for(let i=0;i<count;i++){satellites.push({x:cx-dx*(start+i*spacing), y:cy-dy*(start+i*spacing), dx,dy, speed, brightness:.25+Math.random()*.2, radius:train ? 1.1 : 1.4});}
+nextSatellite = now+15000+Math.random()*30000;}
+
+function spawnSaucer(){const board = document.getElementById("board").getBoundingClientRect();
+const fromLeft = Math.random()<.5;
+const cx = w*(Math.random()<.5 ? .2+Math.random()*.2 : .6+Math.random()*.2);
+const cy = board.top+board.height/2;
+const angle = (Math.random()*30-15)*Math.PI/180;
+const dx = fromLeft ? Math.cos(angle) : -Math.cos(angle);
+const dy = Math.sin(angle);
+const distance = fromLeft ? cx+60 : w-cx+60;
+
+saucer = {x:fromLeft?-60:w+60, y:cy-dy*distance, dx,dy, speed:.5, phase:"approach", hover:Math.random()<.5, hoverUntil:0, cx,cy, originLeft:fromLeft, bob:0};}
+
+function drawSaucer(x,y){ctx.save();
+ctx.translate(x,y);
+ctx.shadowColor="rgba(100,255,220,.5)";
+ctx.shadowBlur=8;
+ctx.fillStyle="#667788";
+ctx.beginPath();
+ctx.ellipse(0,0,19,5,0,0,Math.PI*2);
+ctx.fill();
+ctx.fillStyle="#99bbcc";
+ctx.beginPath();
+ctx.ellipse(0,-4,10,7,0,Math.PI,Math.PI*2);
+ctx.fill();
+ctx.fillStyle="#44ffcc";
+
+for(let i=-12;i<=12;i+=8){ctx.beginPath();
+ctx.arc(i,1,1.5,0,Math.PI*2);
+ctx.fill();}
+ctx.restore();
+}
+
+function updateSaucer(now){if(!saucer)return;
+const s=saucer;
+
+if(s.phase==="approach"){s.x+=s.dx*s.speed;
+s.y+=s.dy*s.speed;
+
+if((s.originLeft && s.x>=s.cx)||(!s.originLeft && s.x<=s.cx)){if(s.hover){
+s.x=s.cx;s.y=s.cy;
+s.phase="hover";
+s.hoverUntil=now+3000+Math.random()*3000;}
+else{s.phase="cross";}}}
+else if(s.phase==="hover"){s.bob+=.05;
+
+if(now>=s.hoverUntil){s.phase="depart";
+s.dx=s.originLeft?-1:1;
+s.dy=0;
+s.speed=3;}}
+else if(s.phase==="depart"){s.speed=Math.min(s.speed*1.08,35);
+s.x+=s.dx*s.speed;}
+else if(s.phase==="cross"){s.x+=s.dx*s.speed;
+s.y+=s.dy*s.speed;}
+
+if(s.x<-80||s.x>w+80){saucer=null;return;}
+drawSaucer(s.x,s.y+(s.phase==="hover"?Math.sin(s.bob)*1.5:0));}
+
+function spawnMeteor(now){const fromTop = Math.random()<.4;
+const fromLeft = Math.random()<.5;
+const scale = 1+Math.random()*2;
+const size = (.7+Math.random()*.6)*scale;
+const brightness = .3+Math.random()*.3;
+const speed = 1.2+Math.random()*1.3;
+const angle = fromTop ? Math.PI/4+Math.random()*Math.PI/2 : (fromLeft ? -.5+Math.random() : Math.PI-.5+Math.random());
+const dx = Math.cos(angle), dy = Math.abs(Math.sin(angle));
+const x = fromTop ? Math.random()*w : (fromLeft ? -10 : w+10);
+const y = fromTop ? -10 : Math.random()*h*.5;
+const tail = (10+Math.random()*10)*scale;
+meteors.push({x,y,dx,dy,speed,size,brightness,tail});
+nextMeteor = now+Math.random()*120000;}
+
+function updateMeteors(){meteors = meteors.filter(m=>{m.x+=m.dx*m.speed;
+m.y+=m.dy*m.speed;
+
+if(m.x<-50||m.x>w+50||m.y>h+50)return false;
+const gradient=ctx.createLinearGradient(m.x,m.y,m.x-m.dx*m.tail,m.y-m.dy*m.tail);
+gradient.addColorStop(0,`rgba(230,240,255,${m.brightness*.9})`);
+gradient.addColorStop(.5,`rgba(200,220,255,${m.brightness*.5})`);
+gradient.addColorStop(1,"rgba(180,200,255,.02)");
+ctx.strokeStyle=gradient;
+ctx.lineWidth=m.size*1.2;
+ctx.lineCap="round";
+ctx.beginPath();
+ctx.moveTo(m.x,m.y);
+ctx.lineTo(m.x-m.dx*m.tail,m.y-m.dy*m.tail);
+ctx.stroke();
+ctx.beginPath();
+ctx.arc(m.x,m.y,m.size,0,Math.PI*2);
+ctx.fillStyle=`rgba(245,250,255,${m.brightness})`;
+ctx.shadowColor="rgba(200,220,255,.6)";
+ctx.shadowBlur=5;
+ctx.fill();
+ctx.shadowBlur=0;
+return true;});}
+
+function draw(now){ctx.clearRect(0,0,w,h);
+stars.forEach(s=>{s.phase += s.speed;
+const alpha = s.brightness*(.65+Math.sin(s.phase)*.35);
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+ctx.fill();});
+
+if(now > nextSatellite) spawnSatellites(now);
+
+satellites = satellites.filter(s=>{s.x += s.dx*s.speed;
+s.y += s.dy*s.speed;
+
+if(s.x < -Math.hypot(w,h) || s.x > w+Math.hypot(w,h) || s.y < -Math.hypot(w,h) || s.y > h+Math.hypot(w,h)) return false;
+ctx.beginPath();
+ctx.arc(s.x,s.y,s.radius,0,Math.PI*2);
+ctx.fillStyle = `rgba(220,235,255,${s.brightness})`;
+ctx.shadowColor = "rgba(180,210,255,.3)";
+ctx.shadowBlur = 3;
+ctx.fill();
+ctx.shadowBlur = 0;
+return true;});
+if(now>=nextSaucer && !saucer){spawnSaucer();nextSaucer=now+300000+Math.random()*300000;;}
+updateSaucer(now);
+if(now>=nextMeteor)spawnMeteor(now);
+updateMeteors();
+requestAnimationFrame(draw);}
+
+window.addEventListener("resize",resize);
+resize();
+requestAnimationFrame(draw);}
+
 
 // ------------------------ SIZING ----------------------------------------------------------------
 function updatescale(){const scale = Math.min(1, window.innerHeight / 890);
@@ -2236,7 +2393,7 @@ if(!currentDictionaryLetter || currentDictionaryLetter === "ALL"){viewDictionary
 else if(dictionarySearch.length < 3){dictionarySearch += e.key.toLowerCase();
 scrollDictionaryTo(dictionarySearch);}
 return;}}
- 
+
 if(!["1","2","3","4","5"].includes(e.key) || e.repeat || gameover || promode || popup || typing){return;}
 e.preventDefault();
 e.stopImmediatePropagation();
@@ -2307,6 +2464,7 @@ catch(e){}}
 
 async function initialize(){const savedDictionary = localStorage.getItem("twordleDictionary") || "1";
 document.getElementById("dictionarySelect").value = savedDictionary;
+initStarfield();
 await loadVersion();
 await loadDefinitions();
 if(promode){currentDictionary = 3;}
