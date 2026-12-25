@@ -40,7 +40,8 @@ body > #headerRow,body > #layout,body > #footerArea{position:relative;z-index:1}
 #helpButton,#scoreButton{color:#ff0000; font-size:16px; font-weight:bold;}
 #helpButton,#soundButton,#scoreButton, #dictionaryHelpButton{display:inline-block; cursor:pointer;}
 [id$="Popup"]{display:none; position:fixed; inset:0; background:rgba(0,0,0,.8); justify-content:center; align-items:center; box-sizing:border-box; z-index:1100; padding:5px;}
-[id$="Content"]{position:relative; background:#222; border:1px solid #555; border-radius:8px; padding:25px; max-width:400px; width:100%; max-height:85vh; overflow-y:auto; box-sizing:border-box; text-align:left; line-height:1.5;}
+[id$="Content"]{position:relative; background:rgb(30 33 52 / 85%); border:1px solid #555; border-radius:8px; padding:25px; max-width:400px; width:100%; max-height:85vh; overflow-y:auto; box-sizing:border-box; text-align:left; line-height:1.5;}
+[id$="Content"]::before{content:"[ESC] to exit";position:absolute;top:5px;left:8px;font-size:9px;font-weight:normal;color:rgba(255,255,255,.45);pointer-events:none;}
 #customDictionaryContent,#dictionaryContent{max-width:600px;}
 #helpContent h2, #proContent h2, #dictionaryHelpContent h2{padding-left:20px; text-align:left; margin-top:0;}
 #scoreContent h2,#definitionContent h2,#customDictionaryContent h2,#dictionaryContent h2{text-align:center; margin-top:0;}
