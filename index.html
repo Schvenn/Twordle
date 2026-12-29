@@ -724,6 +724,8 @@ const ctx = canvas.getContext("2d");
 let stars = [], satellites = [], meteors = [], w, h, nextSatellite = performance.now()+15000+Math.random()*30000, nextMeteor = performance.now()+45000+Math.random()*200000;
 let saucer = null, nextSaucer = performance.now()+300000+Math.random()*300000;
 let sparks = [];
+const waveheight = 5;
+const wavewidth = 100;
 let swarm = [];
 let straggler = null;
 let stragglertime = 0;
@@ -753,13 +755,14 @@ nextSatellite = now+15000+Math.random()*30000;}
 function spawnSaucer(){const board = document.getElementById("board").getBoundingClientRect();
 const fromLeft = Math.random()<.5;
 const cx = w*(Math.random()<.5 ? .2+Math.random()*.2 : .6+Math.random()*.2);
-const cy = board.top+board.height/2;
+const boardheight = board.height || 6*69;
+const cy = Math.max(waveheight+20,Math.min(h-waveheight-20,board.top+Math.random()*boardheight));
 const angle = (Math.random()*30-15)*Math.PI/180;
 const dx = fromLeft ? Math.cos(angle) : -Math.cos(angle);
 const dy = Math.sin(angle);
 const distance = fromLeft ? cx+60 : w-cx+60;
 
-saucer = {x:fromLeft?-60:w+60, y:cy-dy*distance, dx,dy, speed:.5, phase:"approach", hover:Math.random()<.5, hoverUntil:0, cx,cy, originLeft:fromLeft, bob:0, opacity:.3, targetopacity:.3, nextflicker:0, flickers:0, fits:0, maxfits:4+Math.floor(Math.random()*6), nextfit:0};}
+saucer = {x:fromLeft?-60:w+60, y:cy, dx,dy, speed:.5, phase:"approach", hover:Math.random()<.5, hoverUntil:0, hoverStart:0, startx:fromLeft?-60:w+60, lightsout:false, lightflicker:false, cx,cy, originLeft:fromLeft, bob:0, opacity:.3, targetopacity:.3, nextflicker:0, flickers:0, fits:0, maxfits:4+Math.floor(Math.random()*6), nextfit:0};}
 
 function drawSaucer(x,y,opacity=1){ctx.save();
 ctx.globalAlpha=opacity;
@@ -774,7 +777,7 @@ ctx.fillStyle="#99bbcc";
 ctx.beginPath();
 ctx.ellipse(0,-4,10,7,0,Math.PI,Math.PI*2);
 ctx.fill();
-ctx.fillStyle="#44ffcc";
+ctx.fillStyle=saucer?.lightsout || saucer?.lightflicker ? "#223344" : "#44ffcc";
 
 for(let i=-12;i<=12;i+=8){ctx.beginPath();
 ctx.arc(i,1,1.5,0,Math.PI*2);
@@ -800,9 +803,12 @@ return true;});}
 
 function updateSaucer(now){if(!saucer)return;
 const s=saucer;
+if(s.phase==="hover" && now>=s.hoverStart+250){s.lightsout=true;}
 
 const malfunction=s.hover && s.phase==="approach" && Math.abs(s.x-s.cx)<=100;
-const catastrophic=s.phase==="hover";
+const catastrophic=s.phase==="hover" && now<s.hoverStart+(s.hoverUntil-s.hoverStart)*.5;
+if((malfunction || catastrophic) && !s.lightsout){s.lightflicker=Math.random()<.8;}
+else{s.lightflicker=false;}
 
 if(Math.random()<(catastrophic?.24:malfunction?.12:0)){
 const angle=catastrophic?Math.random()*Math.PI*2:Math.atan2(-s.dy,-s.dx)+(Math.random()-.5)*90*Math.PI/180;
@@ -810,10 +816,11 @@ const speed=catastrophic?1+Math.random()*1:1+Math.random()*3;
 sparks.push({x:catastrophic?s.x:s.x-s.dx*15,y:catastrophic?s.y:s.y-s.dy*5,dx:Math.cos(angle)*speed,dy:Math.sin(angle)*speed,life:1,size:.5+Math.random()*.3,color:["blue","red","yellow"][Math.floor(Math.random()*3)]});}
 
 if(s.phase==="approach"){s.x+=s.dx*s.speed;
-s.y+=s.dy*s.speed;
+s.y=s.cy+Math.sin((s.x-s.startx)*2*Math.PI/wavewidth)*waveheight;
 
 if((s.originLeft && s.x>=s.cx)||(!s.originLeft && s.x<=s.cx)){if(s.hover){s.x=s.cx;s.y=s.cy;
 s.phase="hover";
+s.hoverStart=now;
 s.hoverUntil=now+3000+Math.random()*3000;}
 else{s.phase="cross";}}}
 else if(s.phase==="hover"){s.bob+=.05;
@@ -825,7 +832,7 @@ s.speed=3;}}
 else if(s.phase==="depart"){s.speed=Math.min(s.speed*1.08,35);
 s.x+=s.dx*s.speed;}
 else if(s.phase==="cross"){s.x+=s.dx*s.speed;
-s.y+=s.dy*s.speed;}
+s.y=s.cy+Math.sin((s.x-s.startx)*2*Math.PI/wavewidth)*waveheight;}
 
 if(s.x<-80||s.x>w+80){saucer=null;return;}
 if(s.phase==="hover"||s.phase==="depart"){s.opacity=1;}
