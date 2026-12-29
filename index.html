@@ -723,6 +723,7 @@ document.body.prepend(canvas);
 const ctx = canvas.getContext("2d");
 let stars = [], satellites = [], meteors = [], w, h, nextSatellite = performance.now()+15000+Math.random()*30000, nextMeteor = performance.now()+45000+Math.random()*200000;
 let saucer = null, nextSaucer = performance.now()+300000+Math.random()*300000;
+let sparks = [];
 let swarm = [];
 let straggler = null;
 let stragglertime = 0;
@@ -758,9 +759,10 @@ const dx = fromLeft ? Math.cos(angle) : -Math.cos(angle);
 const dy = Math.sin(angle);
 const distance = fromLeft ? cx+60 : w-cx+60;
 
-saucer = {x:fromLeft?-60:w+60, y:cy-dy*distance, dx,dy, speed:.5, phase:"approach", hover:Math.random()<.5, hoverUntil:0, cx,cy, originLeft:fromLeft, bob:0};}
+saucer = {x:fromLeft?-60:w+60, y:cy-dy*distance, dx,dy, speed:.5, phase:"approach", hover:Math.random()<.5, hoverUntil:0, cx,cy, originLeft:fromLeft, bob:0, opacity:.3, targetopacity:.3, nextflicker:0, flickers:0, fits:0, maxfits:4+Math.floor(Math.random()*6), nextfit:0};}
 
-function drawSaucer(x,y){ctx.save();
+function drawSaucer(x,y,opacity=1){ctx.save();
+ctx.globalAlpha=opacity;
 ctx.translate(x,y);
 ctx.shadowColor="rgba(100,255,220,.5)";
 ctx.shadowBlur=8;
@@ -777,17 +779,40 @@ ctx.fillStyle="#44ffcc";
 for(let i=-12;i<=12;i+=8){ctx.beginPath();
 ctx.arc(i,1,1.5,0,Math.PI*2);
 ctx.fill();}
+ctx.restore();}
+
+function updateSparks(){sparks = sparks.filter(p => {p.x += p.dx;
+p.y += p.dy;
+p.dy += .04;
+p.life -= .025;
+
+if(p.life<=0)return false;
+ctx.save();
+ctx.globalAlpha=Math.min(1,p.life*2);
+ctx.fillStyle=p.color==="blue"?"#55bbff":p.color==="red"?"#ff5555":"#ffff55";
+ctx.shadowColor=p.color==="blue"?"#00aaff":p.color==="red"?"#ff2222":"#ffff00";
+ctx.shadowBlur=8;
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+ctx.fill();
 ctx.restore();
-}
+return true;});}
 
 function updateSaucer(now){if(!saucer)return;
 const s=saucer;
 
+const malfunction=s.hover && s.phase==="approach" && Math.abs(s.x-s.cx)<=100;
+const catastrophic=s.phase==="hover";
+
+if(Math.random()<(catastrophic?.24:malfunction?.12:0)){
+const angle=catastrophic?Math.random()*Math.PI*2:Math.atan2(-s.dy,-s.dx)+(Math.random()-.5)*90*Math.PI/180;
+const speed=catastrophic?1+Math.random()*1:1+Math.random()*3;
+sparks.push({x:catastrophic?s.x:s.x-s.dx*15,y:catastrophic?s.y:s.y-s.dy*5,dx:Math.cos(angle)*speed,dy:Math.sin(angle)*speed,life:1,size:.5+Math.random()*.3,color:["blue","red","yellow"][Math.floor(Math.random()*3)]});}
+
 if(s.phase==="approach"){s.x+=s.dx*s.speed;
 s.y+=s.dy*s.speed;
 
-if((s.originLeft && s.x>=s.cx)||(!s.originLeft && s.x<=s.cx)){if(s.hover){
-s.x=s.cx;s.y=s.cy;
+if((s.originLeft && s.x>=s.cx)||(!s.originLeft && s.x<=s.cx)){if(s.hover){s.x=s.cx;s.y=s.cy;
 s.phase="hover";
 s.hoverUntil=now+3000+Math.random()*3000;}
 else{s.phase="cross";}}}
@@ -803,7 +828,15 @@ else if(s.phase==="cross"){s.x+=s.dx*s.speed;
 s.y+=s.dy*s.speed;}
 
 if(s.x<-80||s.x>w+80){saucer=null;return;}
-drawSaucer(s.x,s.y+(s.phase==="hover"?Math.sin(s.bob)*1.5:0));}
+if(s.phase==="hover"||s.phase==="depart"){s.opacity=1;}
+else if(malfunction){
+if(now>=s.nextflicker){
+s.targetopacity=s.targetopacity>.15?0:.3;
+s.nextflicker=now+15+Math.random()*35;}
+s.opacity+=(s.targetopacity-s.opacity)*.85;}
+else{s.opacity=.1;s.targetopacity=.1;}
+
+drawSaucer(s.x,s.y+(s.phase==="hover"?Math.sin(s.bob)*1.5:0),s.opacity);}
 
 function spawnMeteor(now){const fromTop = Math.random()<.4;
 const fromLeft = Math.random()<.5;
@@ -845,7 +878,7 @@ return true;});}
 
 function spawnSwarm(){const count = 20;
 swarm = Array.from({length:count},() => {const angle = Math.random() * Math.PI * 2;
-return {x:Math.random() * w,y:Math.random() * h,dx:Math.cos(angle),dy:Math.sin(angle),speed:0.5 + Math.random() * 1.5,escaping:false};});
+return {x:Math.random() * w,y:Math.random() * h,dx:Math.cos(angle),dy:Math.sin(angle),speed:0.5 + Math.random() * 1.5,escaping:false,opacity:.1+Math.random()*.9};});
 nextSaucer = performance.now()+300000+Math.random()*300000;}
 
 function updateSwarm(now){const hadswarm = swarm.length > 0;
@@ -854,7 +887,7 @@ s.x -= s.dx * s.speed;
 s.y -= s.dy * s.speed;}
 else{s.x += s.dx * s.speed;
 s.y += s.dy * s.speed;}
-drawSaucer(s.x,s.y);
+drawSaucer(s.x,s.y,s.opacity);
 return s.x > -60 && s.x < w+60 && s.y > -60 && s.y < h+60;});
 
 if(hadswarm && !swarm.length){stragglertime = now + 1000;
@@ -932,6 +965,7 @@ updateSaucer(now);}
 if(now>=nextMeteor){spawnMeteor(now);}
 updateMeteors();
 updateStraggler(now);
+updateSparks();
 updateLaserSaucer(now);
 requestAnimationFrame(draw);}
 
