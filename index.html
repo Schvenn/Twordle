@@ -722,7 +722,7 @@ canvas.id = "starfield";
 document.body.prepend(canvas);
 const ctx = canvas.getContext("2d");
 let stars = [], satellites = [], meteors = [], w, h, nextSatellite = performance.now()+15000+Math.random()*30000, nextMeteor = performance.now()+45000+Math.random()*200000;
-let saucer = null, nextSaucer = performance.now();//+300000+Math.random()*300000;
+let saucer = null, nextSaucer = performance.now()+300000+Math.random()*300000;
 let sparks = [];
 let swarm = [];
 let straggler = null;
