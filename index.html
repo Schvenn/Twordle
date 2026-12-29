@@ -846,7 +846,7 @@ return true;});}
 function spawnSwarm(){const count = 20;
 swarm = Array.from({length:count},() => {const angle = Math.random() * Math.PI * 2;
 return {x:Math.random() * w,y:Math.random() * h,dx:Math.cos(angle),dy:Math.sin(angle),speed:0.5 + Math.random() * 1.5,escaping:false};});
-nextSaucer = 0}
+nextSaucer = performance.now()+300000+Math.random()*300000;}
 
 function updateSwarm(now){const hadswarm = swarm.length > 0;
 swarm = swarm.filter(s => {if(s.escaping){s.speed = Math.min(Math.max(s.speed,5) * 1.2,50);
