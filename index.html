@@ -722,7 +722,7 @@ canvas.id = "starfield";
 document.body.prepend(canvas);
 const ctx = canvas.getContext("2d");
 let stars = [], satellites = [], meteors = [], w, h, nextSatellite = performance.now()+15000+Math.random()*30000, nextMeteor = performance.now()+45000+Math.random()*200000;
-let saucer = null, nextSaucer = performance.now()+300000+Math.random()*300000;
+let saucer = null, nextSaucer = performance.now();//+300000+Math.random()*300000;
 let sparks = [];
 let swarm = [];
 let straggler = null;
@@ -1756,43 +1756,14 @@ resetPlaceholderInput();
 submitGuess();}
 
 function fillKnownLetters(){if(demomode){stopDemo();}
-
 if(gameover){playInvalidActionSound();
 return;}
 const result = ["?","?","?","?","?"];
-const excluded = Array.from({length:5},() => new Set());
-const minimum = {};
-
-for(const row of board){const counts = {};
-
-for(let i = 0;i < 5;i++){const letter = row.word[i].toUpperCase();
-const color = row.colors[i];
-
-if(color === "green"){result[i] = letter;}
-else{excluded[i].add(letter);}
-
-if(color === "green" || color === "yellow"){counts[letter] = (counts[letter] || 0) + 1;}}
-
-for(const [letter,count] of Object.entries(counts)){minimum[letter] = Math.max(minimum[letter] || 0,count);}}
-
+for(const row of board){for(let i = 0;i < 5;i++){if(row.colors[i] === "green"){result[i] = row.word[i].toUpperCase();}}}
 for(const i of hintedPositions){result[i] = answer[i].toUpperCase();}
-
-let changed = true;
-while(changed){changed = false;
-
-for(const [letter,count] of Object.entries(minimum)){const placed = result.filter(value => value === letter).length;
-
-if(placed >= count){continue;}
-const positions = [];
-
-for(let i = 0;i < 5;i++){if(result[i] === "?" && !excluded[i].has(letter)){positions.push(i);}}
-
-if(positions.length === count - placed){for(const i of positions){result[i] = letter;}
-changed = true;}}}
 document.getElementById("guess").value = result.join("");
 resetPlaceholderInput();
 document.getElementById("guess").focus();}
-
 // ------------------------ STATS -----------------------------------------------------------------
 function statsKey(){return currentDictionary === 1 ? "twordleStats" : `twordleStats${currentDictionary}`;}
 
@@ -2087,7 +2058,6 @@ title.classList.remove("titleReset");
 void title.offsetWidth;
 title.classList.add("titleReset");}
 firstload = false;
-
 answer = dictionary[Math.floor(Math.random() * dictionary.length)];
 selectLearnWord();
 resetScore();
