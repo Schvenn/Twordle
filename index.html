@@ -759,6 +759,12 @@ let gameswon = 0;
 let totalscore = 0;
 let highscore = 0;
 let promode = false;
+let chirpend = 3.5;
+let chirpstart = 3.5;
+let chirpfrom = 250;
+let chirpto = 250;
+let chirpduration = 0.1;
+let aliensoundsource = null;
 const types = ["noun", "verb", "adjective", "interjection", "adverb", "plural", "preposition", "pronoun", "participle", "conjunction"];
 const typeids = {noun:0, verb:1, adjective:2, interjection:3, adverb:4, plural:5, preposition:6, pronoun:7, participle:8, conjunction:9};
 const audiocontext = new (window.AudioContext || window.webkitAudioContext)();
@@ -2586,6 +2592,54 @@ source.start(now);
 source.stop(now + duration);
 source.onended = () => {source.disconnect(); filter.disconnect(); gain.disconnect();};}
 
+function alienSoundscape(){if(!soundenabled){return;}
+
+if(audiocontext.state === "suspended"){audiocontext.resume();}
+const samplerate = audiocontext.sampleRate;
+const duration = 9.5;
+const buffer = audiocontext.createBuffer(1,Math.ceil(samplerate * duration),samplerate);
+const data = buffer.getChannelData(0);
+let phase = 0;
+
+for(let i = 0;i < data.length;i++){const t = i / samplerate;
+let frequency = 0;
+let amplitude = 0;
+let waveform = "sawtooth";
+
+if(t < 2.5){frequency = 100 * Math.pow(18,t / 2.5);
+amplitude = 0.04 * Math.min(1,t / 0.02) * Math.min(1,(2.5 - t) / 0.02);}
+else if(t < 3.5){amplitude = 0;}
+else if(t < 6.0){if(t >= chirpend){chirpstart = t + Math.random() * 0.035;
+chirpduration = 0.06 + Math.random() * 0.18;
+chirpend = chirpstart + chirpduration;
+chirpfrom = 160 + Math.random() * 350;
+chirpto = Math.max(140,Math.min(650,chirpfrom + (Math.random() - 0.5) * 400));}
+const elapsed = t - chirpstart;
+const progress = Math.max(0,Math.min(1,elapsed / chirpduration));
+frequency = chirpfrom + (chirpto - chirpfrom) * progress;
+amplitude = elapsed >= 0 ? 0.045 * Math.min(1,elapsed / 0.015) * Math.min(1,(chirpend - t) / 0.025) : 0;
+waveform = "sawtooth";}
+else if(t < 6.5){amplitude = 0;}
+else{const elapsed = t - 6.5;
+frequency = elapsed < 0.12 ? 140 + 180 * Math.sin(elapsed / 0.12 * Math.PI / 2) :
+elapsed < 0.5 ? 320 - 70 * ((elapsed - 0.12) / 0.38) :
+250 * Math.pow(80 / 250,(elapsed - 0.5) / 2.5);
+const bump = elapsed < 0.12 ? Math.sin(elapsed / 0.12 * Math.PI / 2) :
+elapsed < 0.5 ? 1 - 0.5 * ((elapsed - 0.12) / 0.38) :
+0.5 * Math.exp(-(elapsed - 0.5) * 0.8);
+amplitude = 0.055 * bump * Math.min(1,(9.5 - t) / 0.3);}
+phase += 2 * Math.PI * frequency / samplerate;
+const cycle = phase / (2 * Math.PI) % 1;
+data[i] = amplitude * 0.2 * (waveform === "sine" ? Math.sin(phase) : 2 * cycle - 1);}
+
+if(aliensoundsource){try{aliensoundsource.stop();}catch(e){}}
+const source = audiocontext.createBufferSource();
+source.buffer = buffer;
+source.connect(audiocontext.destination);
+aliensoundsource = source;
+source.onended = () => {if(aliensoundsource === source){aliensoundsource = null;} source.disconnect();};
+source.start();}
+
 // ------------------------ EVENT LISTENERS -------------------------------------------------------
 // Game Board & Browse Dictionary Navigation
 document.addEventListener("keydown",e => {const popups = [...document.querySelectorAll('[id$="Popup"],#confirmDialog')].filter(p => getComputedStyle(p).display === "flex");
@@ -2765,10 +2819,12 @@ if(!demomode){break;}
 
 if(demoturn >= 6){playLoseSound();
 setMessage(`<div>🤖 Failed.<br>Answer: ${demoword.toUpperCase()}&nbsp;&nbsp;${definitionLink(demoword)}</div>`,"error");
-showDemoAlien();
+setTimeout(() => {if(demomode){showDemoAlien();
+alienSoundscape();}},1000);
 return;}}}
 
 function stopDemo(){document.querySelector("#message .alienScene")?.cleanup?.();
+if(aliensoundsource){try{aliensoundsource.stop();}catch(e){} aliensoundsource = null;}
 demomode = false;
 document.removeEventListener("click", stopDemo);
 document.removeEventListener("keydown", stopDemo);
