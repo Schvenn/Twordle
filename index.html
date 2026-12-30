@@ -2711,10 +2711,10 @@ setMessage("<div>🤖 Demonstration Mode<br><small>Press any key or click to pla
 
 while(demoturn < 6 && demomode){let guess;
 
-if(demoturn === 0){guess = ["alien","robot"][Math.floor(Math.random() * 2)];}
+if(demoturn === 0){guess = ["alien", "robot", "swarm"][Math.floor(Math.random() * 3)];}
 else if(demoturn === 1){const secondchoices = ["abort", "arise", "blast", "break", "burns", "crush", "death", "enemy", "expel", "fight", "flays", "fries", "gores", "hacks", "hangs", "harms", "hates", "herds", "hunts", "idiot", "judge", "kills", "loath", "maims", "mince", "nixes", "nukes", "nulls", "ousts", "pelts", "purge", "quash", "quell", "razes", "reign", "rules", "seize", "shoot", "slave", "smash", "smite", "stalk", "traps", "usurp", "virus", "voids", "wipes", "zeros"];
 guess = secondchoices[Math.floor(Math.random() * secondchoices.length)];}
-else if(demoturn === 2){guess = ["earth","human"][Math.floor(Math.random() * 2)];}
+else if(demoturn === 2){guess = ["earth", "human", "world", "terra"][Math.floor(Math.random() * 4)];}
 
 if(!guess){const guesspool = candidates.filter(word=>{const entry = getWordEntry(word);
 return entry && entry[3] === 1;});
