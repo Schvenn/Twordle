@@ -253,10 +253,12 @@ border-radius:50% 50% 45% 45%; z-index:4; isolation:isolate; overflow:hidden;}
 .alien .body{position:absolute; top:54px; left:16px; width:28px; height:28px; background:radial-gradient(ellipse at 30% 25%,#aaff44,#65c900 60%,#286000); border-radius:40% 40% 50% 50%; z-index:2;}
 .alien .arm{position:absolute; top:54px; width:7px; height:29px; background:linear-gradient(90deg,#aaff44,#65c900 55%,#286000); border-radius:8px; z-index:2;}
 .alien .arm.left{left:14px; transform:rotate(25deg);}
-.alien .arm .fist{position:absolute; bottom:-3px; left:-5px; width:17px; height:16px; background:radial-gradient(circle at 30% 30%,#baff66,#65c900 65%,#286000); border-radius:35%;}
-.alien .arm.right{right:18px; top:56px; width:7px; height:30px; transform-origin:top center; z-index:3; animation:alienFist 10s linear 1 forwards;}
-.alien .arm.right .fist{width:10px; height:10px; left:-2px; bottom:-2px; border-radius:45%;}
-.alien .arm.left .fist{width:10px; height:10px; left:-2px; bottom:-2px; border-radius:45%;}
+.alien .arm.left .fist{position:absolute; width:10px; height:10px; left:-2px; bottom:-2px; border-radius:45%; background:radial-gradient(circle at 30% 30%,#baff66,#65c900 65%,#286000);}
+
+.alien .arm.right{right:18px; top:56px; width:7px; height:16px; transform-origin:top center; z-index:7; animation:alienShoulder 10s linear 1 forwards;}
+.alien .arm.right .forearm{position:absolute; top:12px; left:0; width:7px; height:17px; background:linear-gradient(90deg,#aaff44,#65c900 55%,#286000); border-radius:8px; transform-origin:top center; z-index:8; animation:alienElbow 10s linear 1 forwards;}
+.alien .arm.right .forearm .fist{position:absolute; bottom:-3px; left:-2px; width:10px; height:10px; border-radius:45%; background:radial-gradient(circle at 30% 30%,#baff66,#65c900 65%,#286000); z-index:9;}
+
 .alien .leg{position:absolute; top:76px; width:9px; height:12px; background:linear-gradient(90deg,#aaff44,#65c900 55%,#286000); border-radius:4px; z-index:1;}
 .alien .leg.left{left:19px; transform:rotate(12deg);}
 .alien .leg.right{right:19px; transform:rotate(-12deg);}
@@ -265,8 +267,9 @@ border-radius:50% 50% 45% 45%; z-index:4; isolation:isolate; overflow:hidden;}
 .alien .foot.right{right:12px; transform:rotate(15deg);}
 
 @keyframes alienAppear{0%,10%,90%,100%{opacity:0;} 30%,65%{opacity:1;}}
+@keyframes alienShoulder{0%,34.9%,60.1%,100%{transform:rotate(-20deg);} 38%{transform:rotate(-55deg);} 41%{transform:rotate(-50deg);} 44%{transform:rotate(-60deg);} 47%{transform:rotate(-50deg);} 50%{transform:rotate(-60deg);} 53%{transform:rotate(-50deg);} 56%{transform:rotate(-60deg);} 59%{transform:rotate(-55deg);} 60%{transform:rotate(-20deg);}}
 
-@keyframes alienFist{0%,34.9%,60.1%,100%{transform:rotate(-25deg);} 38%{transform:rotate(-115deg);} 41%{transform:rotate(-100deg);} 44%{transform:rotate(-120deg);} 47%{transform:rotate(-95deg);} 50%{transform:rotate(-125deg);} 53%{transform:rotate(-100deg);} 56%{transform:rotate(-120deg);} 59%{transform:rotate(-95deg);} 60%{transform:rotate(-25deg);}}
+@keyframes alienElbow{0%,34.9%,60.1%,100%{transform:rotate(0deg);} 38%{transform:rotate(-110deg);} 41%{transform:rotate(-95deg);} 44%{transform:rotate(-115deg);} 47%{transform:rotate(-90deg);} 50%{transform:rotate(-120deg);} 53%{transform:rotate(-95deg);} 56%{transform:rotate(-115deg);} 59%{transform:rotate(-90deg);} 60%{transform:rotate(0deg);}}
 
 @media(max-width:1000px){body{padding:5px;}
 #title{font-size:28px; letter-spacing:2px; line-height:16px;}
@@ -2484,7 +2487,7 @@ scene.innerHTML = `<div class="alienInnerSparks"></div>
 <div class="mouth"></div>
 </div>
 <div class="arm left"><div class="fist"></div></div>
-<div class="arm right"><div class="fist"></div></div>
+<div class="arm right"><div class="forearm"><div class="fist"></div></div></div>
 <div class="body"></div>
 <div class="leg left"></div>
 <div class="leg right"></div>
