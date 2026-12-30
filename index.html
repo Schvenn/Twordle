@@ -1808,14 +1808,25 @@ resetPlaceholderInput();
 submitGuess();}
 
 function fillKnownLetters(){if(demomode){stopDemo();}
+
 if(gameover){playInvalidActionSound();
 return;}
 const result = ["?","?","?","?","?"];
+
 for(const row of board){for(let i = 0;i < 5;i++){if(row.colors[i] === "green"){result[i] = row.word[i].toUpperCase();}}}
+
 for(const i of hintedPositions){result[i] = answer[i].toUpperCase();}
+const matches = dictionary.filter(word => wordMatchesBoard(word));
+
+if(matches.length > 0){for(let i = 0;i < 5;i++){if(result[i] !== "?"){continue;}
+const letter = matches[0][i];
+
+if(matches.every(word => word[i] === letter)){result[i] = letter.toUpperCase();}}}
 document.getElementById("guess").value = result.join("");
 resetPlaceholderInput();
 document.getElementById("guess").focus();}
+
+
 // ------------------------ STATS -----------------------------------------------------------------
 function statsKey(){return currentDictionary === 1 ? "twordleStats" : `twordleStats${currentDictionary}`;}
 
