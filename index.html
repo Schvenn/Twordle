@@ -34,6 +34,8 @@ th{background:#227; font-weight:bold;}
 body > #headerRow,body > #layout,body > #footerArea{position:relative;z-index:1}
 
 #message{width:320px; max-width:350px; min-height:42px; padding:5px 5px; margin:0 auto 10px auto; border-radius:10px; font-weight:600; text-align:center; background:rgb(26 29 38 / 75%); border:1px solid #303545; color:#e0e0e0; box-shadow:0 2px 8px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; text-align:center;}
+#message{position:relative;}
+#message .alienScene{position:absolute; right:25px; top:10px; width:110px; height:145px; scale:.5; transform-origin:top right; pointer-events:none;}
 .solved{background:rgb(22 38 22 / 75%)!important; border-color:#4a8f4a; color:#9be59b!important;}
 .error{background:rgb(42 20 20 / 75%)!important; border-color:#a94442; color:#ff8f8f!important;}
 .notice{background:rgb(24 35 56 / 75%)!important; border-color:#4667a6; color:#b9d3ff!important;}
@@ -222,6 +224,49 @@ button:active,.key:active{transform:scale(0.95);}
 #fireworksCanvas {position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; display: none;}
 
 #footerArea{margin-top:20px; text-align:left; padding-bottom:20px; font-size:8px;}
+
+.alienScene .alienInnerSparks{position:absolute; top:-40px; left:-20px; width:110px; height:145px; z-index:11; pointer-events:none; overflow:hidden; animation:alienSparkCycle 10s linear 1 forwards;}
+.alienScene .alienInnerSparks span{position:absolute; width:2px; height:2px; background:#80ffff; border-radius:50%; box-shadow:0 0 5px #00dfff; transition:transform .15s linear,opacity .1s linear;}
+@keyframes alienSparkCycle{0%,5%,30%,65%,95%,100%{opacity:0;} 10%,25%,70%,90%{opacity:1;}}
+@keyframes alienInnerFlicker{0%{opacity:.3; transform:translate(0,0) scale(.5);} 25%{opacity:1; transform:translate(3px,-2px) scale(1.5);} 50%{opacity:.5; transform:translate(-2px,3px) scale(.8);} 75%{opacity:1; transform:translate(2px,2px) scale(1.2);} 100%{opacity:.3; transform:translate(0,0) scale(.5);}}
+
+.alien .alienSwear{position:absolute; bottom:100px; left:35px; color:#ff0000; font:bold 18px monospace; white-space:nowrap; transform:rotate(-6deg); transform-origin:left bottom; text-shadow:0 0 4px #555555; z-index:10; pointer-events:none; animation:alienSwearPop 10s linear 1 forwards;}
+@keyframes alienSwearPop{0%,34.9%,60.1%,100%{opacity:0; transform:rotate(-6deg) scale(.6);} 35%,60%{opacity:1; transform:rotate(-6deg) scale(1);}}
+@keyframes alienMouth{0%,34.9%,60.1%,100%{height:3px; width:8px; left:26px;} 38%,44%,50%,56%{height:9px; width:10px; left:25px;} 41%,47%,53%,59%{height:3px; width:7px; left:26px;}}
+
+.alienScene{position:relative; width:60px; height:95px; scale:.25; transform-origin:top left; isolation:isolate;}
+.alien{position:relative; width:60px; height:95px; scale:1; transform-origin:top left; animation:alienAppear 10s linear 1 forwards; isolation:isolate;}
+.alien .antenna{position:absolute; top:0; width:3px; height:17px; background:linear-gradient(90deg,#aaff44,#3a8c00); border-radius:3px; z-index:1;}
+.alien .antenna.left{left:17px; transform:rotate(-25deg);}
+.alien .antenna.right{right:17px; transform:rotate(25deg);}
+.alien .antenna::after{content:""; position:absolute; top:-4px; left:-3px; width:9px; height:9px; background:radial-gradient(circle at 30% 30%,#baff66,#3a8c00); border-radius:50%;}
+.alien .head{position:absolute; top:10px; width:60px; height:48px; background:radial-gradient(ellipse at 30% 25%,#aaff44 0%,#7cfc00 45%,#3a8c00 100%);
+border-radius:50% 50% 45% 45%; z-index:4; isolation:isolate; overflow:hidden;}
+.alien .head::before,.alien .head::after{content:""; position:absolute; top:18px; width:29px; height:13px; background:#7cfc00; z-index:6;}
+.alien .head::before{left:3px; transform:rotate(50deg); transform-origin:right center;}
+.alien .head::after{right:3px; transform:rotate(-50deg); transform-origin:left center;}
+.alien .eye{position:absolute; top:15px; width:17px; height:23px; background:radial-gradient(ellipse at 30% 25%,#222,#000 75%); border-radius:50%; overflow:hidden;}
+.alien .eye.left{left:10px; transform:rotate(-15deg);}
+.alien .eye.right{right:10px; transform:rotate(15deg);}
+.alien .eye .pupil{position:absolute; top:8px; left:6px; width:5px; height:5px; background:#fff; border-radius:50%; z-index:10;}
+.alien .mouth{position:absolute; top:38px; left:26px; width:8px; height:3px; background:#286000; border-radius:50%; transform-origin:top center; animation:alienMouth 10s linear 1 forwards;}
+.alien .body{position:absolute; top:54px; left:16px; width:28px; height:28px; background:radial-gradient(ellipse at 30% 25%,#aaff44,#65c900 60%,#286000); border-radius:40% 40% 50% 50%; z-index:2;}
+.alien .arm{position:absolute; top:54px; width:7px; height:29px; background:linear-gradient(90deg,#aaff44,#65c900 55%,#286000); border-radius:8px; z-index:2;}
+.alien .arm.left{left:14px; transform:rotate(25deg);}
+.alien .arm .fist{position:absolute; bottom:-3px; left:-5px; width:17px; height:16px; background:radial-gradient(circle at 30% 30%,#baff66,#65c900 65%,#286000); border-radius:35%;}
+.alien .arm.right{right:18px; top:56px; width:7px; height:30px; transform-origin:top center; z-index:3; animation:alienFist 10s linear 1 forwards;}
+.alien .arm.right .fist{width:10px; height:10px; left:-2px; bottom:-2px; border-radius:45%;}
+.alien .arm.left .fist{width:10px; height:10px; left:-2px; bottom:-2px; border-radius:45%;}
+.alien .leg{position:absolute; top:76px; width:9px; height:12px; background:linear-gradient(90deg,#aaff44,#65c900 55%,#286000); border-radius:4px; z-index:1;}
+.alien .leg.left{left:19px; transform:rotate(12deg);}
+.alien .leg.right{right:19px; transform:rotate(-12deg);}
+.alien .foot{position:absolute; top:85px; width:14px; height:7px; background:linear-gradient(135deg,#aaff44,#65c900 55%,#286000); border-radius:50%; z-index:1;}
+.alien .foot.left{left:12px; transform:rotate(-15deg);}
+.alien .foot.right{right:12px; transform:rotate(15deg);}
+
+@keyframes alienAppear{0%,10%,90%,100%{opacity:0;} 30%,65%{opacity:1;}}
+
+@keyframes alienFist{0%,34.9%,60.1%,100%{transform:rotate(-25deg);} 38%{transform:rotate(-115deg);} 41%{transform:rotate(-100deg);} 44%{transform:rotate(-120deg);} 47%{transform:rotate(-95deg);} 50%{transform:rotate(-125deg);} 53%{transform:rotate(-100deg);} 56%{transform:rotate(-120deg);} 59%{transform:rotate(-95deg);} 60%{transform:rotate(-25deg);}}
 
 @media(max-width:1000px){body{padding:5px;}
 #title{font-size:28px; letter-spacing:2px; line-height:16px;}
@@ -2412,6 +2457,53 @@ if(showaddword)
 message.innerHTML = text + addwordhtml;
 message.className = type;}
 
+function showDemoAlien(){const message = document.getElementById("message");
+message.classList.add("demoAlienActive");
+
+const scene = document.createElement("div");
+scene.className = "alienScene";
+scene.innerHTML = `<div class="alienInnerSparks"></div>
+<div class="alien">
+<div class="alienSwear"></div>
+<div class="antenna left"></div>
+<div class="antenna right"></div>
+<div class="head">
+<div class="eye left"><div class="pupil"></div></div>
+<div class="eye right"><div class="pupil"></div></div>
+<div class="mouth"></div>
+</div>
+<div class="arm left"><div class="fist"></div></div>
+<div class="arm right"><div class="fist"></div></div>
+<div class="body"></div>
+<div class="leg left"></div>
+<div class="leg right"></div>
+<div class="foot left"></div>
+<div class="foot right"></div></div>`;
+message.querySelector("div").appendChild(scene);
+const container = scene.querySelector(".alienInnerSparks");
+const sparks = [];
+const randomCenter = max => (Math.random() + Math.random()) / 2 * max;
+
+for(let i = 0;i < 30;i++){const spark = document.createElement("span");
+spark.style.left = `${randomCenter(110)}px`;
+spark.style.top = `${randomCenter(145)}px`;
+container.appendChild(spark);
+sparks.push(spark);}
+const sparkinterval = setInterval(() => {sparks.forEach(spark => {
+spark.style.left = `${randomCenter(110)}px`;
+spark.style.top = `${randomCenter(145)}px`;
+spark.style.opacity = Math.random() > .2 ? 1 : 0;});},150);
+const symbols = "!@#$%&*?~^+=÷×§¶¤";
+const swear = scene.querySelector(".alienSwear");
+const swearinterval = setInterval(() => {
+swear.textContent = Array.from({length:5},() => symbols[Math.floor(Math.random() * symbols.length)]).join("");},120);
+const cleanup = () => {clearInterval(sparkinterval);
+clearInterval(swearinterval);
+scene.remove();
+message.classList.remove("demoAlienActive");};
+scene.cleanup = cleanup;
+setTimeout(cleanup,10000);}
+
 
 // ------------------------ AUDIO -----------------------------------------------------------------
 function beep(freq,duration,type="sine",volume=0.1){if(!soundenabled || (demomode && document.hidden)){return;}
@@ -2659,9 +2751,11 @@ if(!demomode){break;}
 
 if(demoturn >= 6){playLoseSound();
 setMessage(`<div>🤖 Failed.<br>Answer: ${demoword.toUpperCase()}&nbsp;&nbsp;${definitionLink(demoword)}</div>`,"error");
+showDemoAlien();
 return;}}}
 
-function stopDemo(){demomode = false;
+function stopDemo(){document.querySelector("#message .alienScene")?.cleanup?.();
+demomode = false;
 document.removeEventListener("click", stopDemo);
 document.removeEventListener("keydown", stopDemo);
 newGame();}
